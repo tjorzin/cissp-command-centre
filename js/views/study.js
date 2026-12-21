@@ -23,6 +23,7 @@ function renderList(ctx, domains, outline) {
   const { data } = ctx;
   return h('section', {},
     h('h2', {}, 'Study'),
+    navCard('course-link', '#/course', 'Deep Course', 'Every objective to the detail: interactive diagrams, the examiner\'s traps, recall and Board challenges.', data.courseIndex ? `${data.courseIndex.domains.reduce((n, d) => n + d.modules.length, 0)} modules` : null),
     navCard('cards-link', '#/cards', 'Flashcards', 'Key terms, exam traps and memory hooks, spaced for recall.', `${cardsQueue(ctx).queue.cards.length} due`),
     navCard('drills-link', '#/drills', 'Comparison drills', 'The pairs and sets CISSP likes to blur. Pick the term that fits each scenario.', data.drills ? `${data.drills.drills.length}` : null),
     navCard('labs-link', '#/labs', 'Labs', 'Hands-on exercises, day by day. Test environments only.', data.labs ? `${data.labs.labs.length}` : null),

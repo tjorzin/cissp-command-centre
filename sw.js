@@ -1,6 +1,6 @@
 // Service worker: app shell is cache-first (versioned); /data JSON is network-first
 // so new content arrives when online, with the cached copy used offline.
-const VERSION = 'v1.0.0';
+const VERSION = 'v1.1.0';
 const SHELL_CACHE = `cc-shell-${VERSION}`;
 const DATA_CACHE = 'cc-data';
 
@@ -30,6 +30,12 @@ const SHELL = [
   'js/views/drills.js',
   'js/views/labs.js',
   'js/views/car.js',
+  'js/views/course.js',
+  'js/engine/course.js',
+  'data/course/index.json',
+  'data/course/d1.json',
+  'data/course/d2.json',
+  'data/course/d3.json',
   'js/engine/car.js',
   'data/lessons.json',
   'data/drills.json',

@@ -1,0 +1,1497 @@
+{
+ "domain": 2,
+ "overview": {
+  "summary": [
+   "Domain 2 is about knowing what you have, how valuable it is, who is responsible for it, and protecting it through its whole life from creation to destruction. It is 10% of the 2024 outline and rises to 12% in 2027.",
+   "Most questions turn on three ideas: classification drives protection; the owner decides and the custodian implements; and data must be protected in every state and destroyed in a way that matches its sensitivity and the media it sits on.",
+   "The 2027 outline spells out handling requirements (physical, digital, destruction, encryption), adds data and asset management policies, asset retention and retirement, and CNAPP for cloud workloads."
+  ],
+  "mindset": "Protection follows value. Classify first, then let the owner set handling rules, then apply controls in proportion. When disposing, think about the media type and the data's sensitivity, and keep evidence.",
+  "map": {
+   "type": "cycle",
+   "title": "The data lifecycle",
+   "caption": "Every stage needs controls. Tap a stage; the order challenge starts at Create.",
+   "ordered": true,
+   "centre": "Classify and own",
+   "centreDetail": "Classification and an accountable owner apply at every stage, not just at creation.",
+   "steps": [
+    {
+     "label": "Create / collect",
+     "detail": "Classify at creation. Collect only what is needed, with a lawful basis for personal data."
+    },
+    {
+     "label": "Store",
+     "detail": "Protect at rest: access control, encryption, location rules, backups."
+    },
+    {
+     "label": "Use",
+     "detail": "Protect in use: least privilege, DLP, secure processing, confidential computing."
+    },
+    {
+     "label": "Share",
+     "detail": "Protect in transit and with third parties: TLS, contracts, DRM, transfer rules."
+    },
+    {
+     "label": "Archive",
+     "detail": "Retain per policy and law; keep it retrievable and protected."
+    },
+    {
+     "label": "Destroy",
+     "detail": "Sanitise according to sensitivity and media type; record evidence."
+    }
+   ]
+  }
+ },
+ "modules": [
+  {
+   "id": "2.1",
+   "title": "Classifying information and assets",
+   "hook": "You cannot protect everything equally and you should not try. Classification tells everyone how much each piece of information matters and therefore how to handle it.",
+   "sections": [
+    {
+     "heading": "Data classification",
+     "topic": "Data classification",
+     "body": [
+      "Classification assigns information to a level based on the harm its compromise would cause: to confidentiality, integrity and availability, and to the organisation, individuals or the nation. The level then drives handling: who may access it, how it is labelled, stored, transmitted, and destroyed.",
+      "Government schemes typically use Top Secret, Secret, Confidential and Unclassified (with variations by country). Commercial schemes are usually three to five levels such as Confidential (or Restricted), Private, Sensitive or Internal, and Public. The names matter less than having few enough levels that people use them correctly, clear criteria for each, and an owner who decides."
+     ],
+     "points": [
+      "Process: identify the owner; define criteria (value, sensitivity, legal requirements, age, useful life, personal association); classify; label; apply handling controls; review and declassify when value or sensitivity changes.",
+      "The data owner classifies, not IT and not the user who happens to hold it.",
+      "Aggregation: combining lower-classified items can create information that deserves a higher level.",
+      "Over-classification wastes money and trains people to ignore labels; under-classification exposes data.",
+      "Classification can change over time: a quarterly result is highly confidential until it is published, then public."
+     ],
+     "example": "A retailer classifies its next-season pricing strategy as Confidential (board and pricing team only), customer loyalty data as Restricted personal data (named roles, encrypted, privacy law applies), store procedures as Internal, and promotional prices as Public once the campaign launches."
+    },
+    {
+     "heading": "Asset classification",
+     "topic": "Asset classification",
+     "body": [
+      "Assets (hardware, software, systems, facilities, people, services) are classified too, usually by the highest classification of the information they store, process or transmit, and by their criticality to business processes. A laptop holding Restricted data is a Restricted asset; a server that runs the tills is critical regardless of the data's label.",
+      "Asset classification decides physical protection, hardening level, monitoring, backup priority and disposal method. It depends on an accurate inventory (2.3), because you cannot classify what you do not know you have."
+     ],
+     "points": [
+      "System high: a system is protected to the level of the most sensitive data it handles.",
+      "Criticality (availability need, from the BIA) and sensitivity (confidentiality need) are different dimensions of classification.",
+      "Labels on assets (stickers, asset tags, banners on screens) make the classification visible."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "layers",
+    "title": "A typical commercial classification scheme",
+    "caption": "Highest sensitivity at the top. Order challenge: from most to least sensitive.",
+    "ordered": true,
+    "pyramid": true,
+    "layers": [
+     {
+      "label": "Confidential / Restricted",
+      "sub": "Severe damage if disclosed",
+      "detail": "Named individuals only, encryption required everywhere, strict logging, highest destruction standard.",
+      "example": "Merger plans, cardholder data, source of competitive advantage."
+     },
+     {
+      "label": "Private",
+      "sub": "Personal data about individuals",
+      "detail": "Privacy law applies. Access on need to know; protect in transit and at rest.",
+      "example": "Employee HR records, customer loyalty profiles."
+     },
+     {
+      "label": "Sensitive / Internal",
+      "sub": "For staff, harmful if leaked",
+      "detail": "Staff access by default; not for external release without approval.",
+      "example": "Internal procedures, org charts, project plans."
+     },
+     {
+      "label": "Public",
+      "sub": "Approved for release",
+      "detail": "No confidentiality requirement, but integrity still matters.",
+      "example": "Published price lists, press releases."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "Who classifies data (the owner).",
+     "The first step in a classification programme (identify the owner and criteria, often after inventory).",
+     "Aggregation and how it changes classification.",
+     "Asset classification follows the most sensitive data it handles."
+    ],
+    "traps": [
+     {
+      "trap": "IT classifies data because it manages the systems.",
+      "truth": "The data owner, a business manager, classifies. IT as custodian implements the handling."
+     },
+     {
+      "trap": "Classification is permanent once assigned.",
+      "truth": "It should be reviewed, and data declassified or reclassified as value and sensitivity change."
+     },
+     {
+      "trap": "More classification levels give better protection.",
+      "truth": "Too many levels confuse users and lead to errors. Few, clear levels work better."
+     },
+     {
+      "trap": "Public data needs no protection.",
+      "truth": "It needs no confidentiality protection, but integrity and availability still matter."
+     }
+    ],
+    "mindset": "Classification is a business decision about value. Look for the answer where the owner decides and controls are proportionate to the level."
+   },
+   "memory": "Owner Classifies, Custodian Carries out.",
+   "recall": [
+    {
+     "q": "Who is responsible for classifying data?",
+     "a": "The data owner."
+    },
+    {
+     "q": "What is aggregation in classification?",
+     "a": "Combining individually lower-sensitivity items into a set that is more sensitive than any part, which may need a higher classification."
+    },
+    {
+     "q": "Name four criteria used to set a classification.",
+     "a": "Any four of: value, sensitivity, legal or regulatory requirements, age, useful life, personal association, damage from disclosure."
+    },
+    {
+     "q": "How is an asset's classification usually set?",
+     "a": "By the most sensitive information it stores, processes or transmits, plus its criticality to business processes."
+    },
+    {
+     "q": "Typical US government classification levels?",
+     "a": "Top Secret, Secret, Confidential, Unclassified."
+    },
+    {
+     "q": "Why is over-classification harmful?",
+     "a": "It wastes protection effort and money and trains people to ignore labels."
+    }
+   ],
+   "board": {
+    "title": "The loyalty programme",
+    "brief": "Your retail group is launching a loyalty app that collects names, phone numbers, purchase history and dates of birth. Marketing has started building reports without a classification.",
+    "stages": [
+     {
+      "prompt": "Who should decide the classification of the loyalty data?",
+      "options": [
+       {
+        "text": "The marketing director, as the business owner of the loyalty programme",
+        "verdict": "best",
+        "feedback": "The accountable business owner classifies, with advice from security and privacy."
+       },
+       {
+        "text": "The database administrator who will host the data",
+        "verdict": "wrong",
+        "feedback": "A custodian implements protection; they do not decide value or sensitivity."
+       },
+       {
+        "text": "The security manager, as the person who understands the threats to the data best",
+        "verdict": "defensible",
+        "feedback": "Security advises on criteria and handling, but classification is a business ownership decision."
+       },
+       {
+        "text": "Each analyst who creates a report from it",
+        "verdict": "wrong",
+        "feedback": "Leads to inconsistent labels. Users apply the owner's classification; they do not set it."
+       }
+      ]
+     },
+     {
+      "situation": "Analysts want to combine loyalty purchase history with store CCTV timestamps and staff rotas to study shopping patterns.",
+      "prompt": "What classification issue does this raise?",
+      "options": [
+       {
+        "text": "None, because each data set is already classified",
+        "verdict": "wrong",
+        "feedback": "Combining sets can create something more sensitive than any part."
+       },
+       {
+        "text": "Aggregation: the combined set can identify and track individuals and needs its own, likely higher, classification and a privacy assessment",
+        "verdict": "best",
+        "feedback": "Aggregation creates new risk. The owner reclassifies and privacy reviews the purpose."
+       },
+       {
+        "text": "Only the CCTV data needs reclassifying",
+        "verdict": "wrong",
+        "feedback": "The issue is the combination, not one source."
+       },
+       {
+        "text": "It should be classified as Public because it is used for internal analysis only",
+        "verdict": "wrong",
+        "feedback": "Internal use does not make data public. This is personal and sensitive."
+       }
+      ]
+     },
+     {
+      "prompt": "Which control most directly makes the classification effective day to day?",
+      "options": [
+       {
+        "text": "Labels on reports and data sets, with handling rules users can follow",
+        "verdict": "best",
+        "feedback": "Labelling makes classification visible so people and tools (such as DLP) can apply the right handling."
+       },
+       {
+        "text": "A yearly classification policy review by the board",
+        "verdict": "defensible",
+        "feedback": "Keeps the scheme current, but does not help people handle data correctly each day."
+       },
+       {
+        "text": "Encrypting every file in the organisation at the same strength so that no classification decisions are needed",
+        "verdict": "wrong",
+        "feedback": "Ignores proportionality and leaves access, sharing and retention unmanaged."
+       },
+       {
+        "text": "Removing marketing's access to the data",
+        "verdict": "wrong",
+        "feedback": "They have a legitimate need. The aim is proportionate protection, not denial."
+       }
+      ]
+     }
+    ],
+    "debrief": "The owner classifies, aggregation can raise the level, and labels plus handling rules turn classification into daily behaviour."
+   }
+  },
+  {
+   "id": "2.2",
+   "title": "Handling requirements",
+   "hook": "Classification is a label; handling is what people actually do with the data at each level. The 2027 outline spells it out: physical, digital, destruction and encryption.",
+   "sections": [
+    {
+     "heading": "Marking, labelling, storing and transporting",
+     "body": [
+      "Handling requirements translate each classification into concrete rules. Marking (or labelling) applies the classification to the information and its container: headers and footers on documents, metadata tags on files, labels on media and devices, banners on screens. Storage rules say where each level may live: approved systems, encrypted volumes, locked cabinets, specific cloud regions. Transmission and transport rules cover email, file transfer, couriers and removable media.",
+      "Handling rules apply for the whole life of the information, and to copies and backups. Backups of Restricted data are Restricted."
+     ],
+     "points": [
+      "Unlabelled media should be treated as the highest classification in use until proven otherwise.",
+      "Automatic labelling (for example sensitivity labels in Microsoft Purview) applies rules consistently and lets DLP act on them.",
+      "Handling must be clear enough that a new employee can follow it without guessing."
+     ]
+    },
+    {
+     "heading": "Physical handling",
+     "topic": "Physical handling",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "Physical handling covers paper, removable media and devices: clean desk and clear screen policies, locked storage proportionate to classification, sign-out registers for sensitive files and media, approved couriers with tamper-evident packaging and tracking, two-person rules for the most sensitive material, and controlled printing (secure release printing so documents are not left on trays).",
+      "Media in transit is at its most exposed. Record what left, who carried it, and confirm receipt."
+     ],
+     "points": [
+      "Tamper-evident seals show interference; they do not prevent it.",
+      "Storage areas for sensitive media need access control and environmental protection (fire, water, heat)."
+     ]
+    },
+    {
+     "heading": "Digital and electronic handling",
+     "topic": "Digital and electronic handling",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "Digital handling rules govern where data may be stored and processed, who may access it, how it may be shared and with whom, whether it may be copied to removable media or personal devices, and how it is logged. They are enforced by access control, sensitivity labels, DLP, mobile device management, rights management and approved collaboration tools.",
+      "Rules must include new channels: messaging apps, collaboration platforms and AI tools. Pasting Confidential data into an unapproved public AI service is a handling breach."
+     ]
+    },
+    {
+     "heading": "Secure media destruction",
+     "topic": "Secure media destruction",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "Destruction methods follow classification and media type. NIST SP 800-88 (Rev. 2, September 2025, superseding Rev. 1 from 2014) defines three sanitisation outcomes: Clear (logical techniques such as overwriting, protecting against simple non-invasive recovery), Purge (techniques that defeat laboratory recovery, such as secure erase commands, cryptographic erase or degaussing of magnetic media) and Destroy (physical destruction such as shredding, disintegration, pulverising or incineration, making the media unusable).",
+      "Use an approved destruction provider for volume work, with chain of custody and certificates of destruction. Verify a sample of sanitised media."
+     ],
+     "points": [
+      "Degaussing works on magnetic media (HDDs, tapes) and not on SSDs or flash.",
+      "Overwriting is unreliable on SSDs because of wear levelling and over-provisioning; use the drive's sanitise or cryptographic erase commands, or destroy.",
+      "Cryptographic erase destroys the encryption key so encrypted data becomes unreadable; it works only if the data was encrypted from the start with a key you can verify is gone.",
+      "Paper: cross-cut shredding or pulping for sensitive levels."
+     ]
+    },
+    {
+     "heading": "Encryption at rest and in transit",
+     "topic": "Encryption at rest and in transit",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "Handling rules specify when encryption is required: typically all Confidential and personal data at rest on portable devices and in cloud storage, and all sensitive data crossing networks. At rest: full disk encryption, database transparent data encryption, file or field level encryption. In transit: TLS 1.2 or later (TLS 1.3 preferred), IPsec or VPN, SSH, secure file transfer.",
+      "Encryption is only as strong as key management: who holds the keys, where they are stored (ideally an HSM or managed key service), how they are rotated and revoked. Encryption at rest does not protect against an authorised but malicious user, or an attacker using legitimate credentials."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "matrix",
+    "title": "Handling rules by classification (example)",
+    "caption": "An example scheme. Test me hides the cells; tap a level for the reasoning.",
+    "corner": "Level",
+    "cols": [
+     "Storage",
+     "Sharing",
+     "Destruction"
+    ],
+    "rows": [
+     {
+      "label": "Confidential",
+      "cells": [
+       "Approved systems, encrypted, logged",
+       "Named people only; encrypted; no removable media",
+       "Purge or destroy; certificate"
+      ],
+      "detail": "Highest harm if disclosed: every control at maximum, and evidence of destruction."
+     },
+     {
+      "label": "Private (personal)",
+      "cells": [
+       "Encrypted at rest; location rules",
+       "Need to know; lawful basis; contracts",
+       "Purge; certificate for bulk"
+      ],
+      "detail": "Privacy law adds lawful basis, retention and transfer obligations."
+     },
+     {
+      "label": "Internal",
+      "cells": [
+       "Corporate systems",
+       "Staff and approved partners",
+       "Clear; shred paper"
+      ],
+      "detail": "Some harm if leaked; standard corporate controls."
+     },
+     {
+      "label": "Public",
+      "cells": [
+       "Anywhere approved",
+       "Unrestricted once approved",
+       "Normal disposal"
+      ],
+      "detail": "Only integrity and availability controls apply."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "Choose the right sanitisation method for SSD versus HDD versus paper.",
+     "Clear versus purge versus destroy.",
+     "What to do with unlabelled media.",
+     "Limits of encryption at rest."
+    ],
+    "traps": [
+     {
+      "trap": "Degaussing an SSD sanitises it.",
+      "truth": "SSDs store data in flash cells, not magnetically. Degaussing does nothing; use sanitise commands, cryptographic erase or destruction."
+     },
+     {
+      "trap": "Formatting a drive removes the data.",
+      "truth": "Formatting typically removes file system references. Data remains recoverable."
+     },
+     {
+      "trap": "Encrypting data at rest stops insiders from misusing it.",
+      "truth": "Authorised users see decrypted data. Encryption at rest protects against theft of media or storage access, not misuse by legitimate users."
+     },
+     {
+      "trap": "Overwriting is the best method for all media.",
+      "truth": "It is unreliable on SSDs and flash, and destruction may be required for the highest classifications."
+     }
+    ],
+    "mindset": "Match the method to the media and the classification, and keep evidence. If the media can be reused, purge; if it must never be recovered and is leaving your control, destroy."
+   },
+   "memory": "Clear stops casual, Purge stops the lab, Destroy stops reuse.",
+   "recall": [
+    {
+     "q": "Name NIST's three sanitisation categories.",
+     "a": "Clear, Purge, Destroy."
+    },
+    {
+     "q": "Why does degaussing not work on SSDs?",
+     "a": "SSDs store data in flash memory cells, not on magnetic media."
+    },
+    {
+     "q": "What is cryptographic erase?",
+     "a": "Sanitising encrypted media by securely destroying the encryption key, leaving the data unreadable."
+    },
+    {
+     "q": "How should unlabelled media be handled?",
+     "a": "As the highest classification in use until its content is determined."
+    },
+    {
+     "q": "Which current NIST publication covers media sanitisation?",
+     "a": "SP 800-88 Rev. 2 (September 2025), superseding Rev. 1."
+    },
+    {
+     "q": "What does a certificate of destruction provide?",
+     "a": "Evidence of what was destroyed, when, how and by whom, supporting audit and legal defence."
+    }
+   ],
+   "board": {
+    "title": "The server refresh",
+    "brief": "Your group is replacing 40 branch servers. Each has SSDs holding sales and loyalty data. A reseller offers a good trade-in price if the drives stay in the servers.",
+    "stages": [
+     {
+      "prompt": "What should happen to the drives?",
+      "options": [
+       {
+        "text": "Degauss the drives, then let the reseller take the servers with the drives in them",
+        "verdict": "wrong",
+        "feedback": "Degaussing does not affect SSDs. The data would leave intact."
+       },
+       {
+        "text": "Purge with the drive's sanitise or cryptographic erase, verify, and get certificates before trade-in",
+        "verdict": "best",
+        "feedback": "Purge is appropriate for SSDs being reused outside your control, with evidence."
+       },
+       {
+        "text": "Format the drives and reinstall a clean operating system",
+        "verdict": "wrong",
+        "feedback": "Formatting leaves data recoverable."
+       },
+       {
+        "text": "Remove and shred the drives; trade in the servers without them",
+        "verdict": "defensible",
+        "feedback": "Very secure, and right if purge cannot be verified, but it loses the trade-in value when a verified purge would suffice."
+       }
+      ]
+     },
+     {
+      "situation": "Ten servers are in remote branches. A courier will bring them to head office for sanitisation.",
+      "prompt": "Which handling control matters most in transit?",
+      "options": [
+       {
+        "text": "Tamper-evident packaging, tracked courier and a signed chain of custody",
+        "verdict": "best",
+        "feedback": "Shows who held the media and whether it was interfered with."
+       },
+       {
+        "text": "Insurance for the value of the hardware",
+        "verdict": "wrong",
+        "feedback": "Covers the hardware's cost, not the data's exposure."
+       },
+       {
+        "text": "Labelling each box clearly as 'Confidential customer data' so handlers know to take care",
+        "verdict": "wrong",
+        "feedback": "Advertises the value of the contents to anyone who sees the box."
+       },
+       {
+        "text": "Asking branch managers to deliver them personally",
+        "verdict": "defensible",
+        "feedback": "May work, but without custody records and tamper evidence it is not assured."
+       }
+      ]
+     },
+     {
+      "prompt": "Audit asks how you know the purge worked. What is the best evidence?",
+      "options": [
+       {
+        "text": "The technician's verbal confirmation",
+        "verdict": "wrong",
+        "feedback": "A verbal assurance leaves no evidence trail for audit."
+       },
+       {
+        "text": "Sanitisation logs per serial number, a verification sample and certificates",
+        "verdict": "best",
+        "feedback": "Traceable, verified and auditable."
+       },
+       {
+        "text": "The reseller's contract clause saying it will wipe any data it finds on the equipment it receives",
+        "verdict": "defensible",
+        "feedback": "A useful backstop, but you remain responsible for sanitising before release."
+       },
+       {
+        "text": "Photos of the servers leaving the building",
+        "verdict": "wrong",
+        "feedback": "Shows movement, not sanitisation."
+       }
+      ]
+     }
+    ],
+    "debrief": "Pick the method for the media (no degaussing SSDs), protect media in transit with custody and tamper evidence, and keep per-device evidence of sanitisation."
+   }
+  },
+  {
+   "id": "2.3",
+   "title": "Secure provisioning of assets",
+   "hook": "Every asset needs an owner and a place in the inventory from the day it arrives. Unknown assets are unmanaged, unpatched and invisible to your controls.",
+   "sections": [
+    {
+     "heading": "Information and asset ownership",
+     "topic": "Information and asset ownership",
+     "body": [
+      "Every information asset and every physical or logical asset needs a named owner: the person accountable for its protection, classification, access decisions and lifecycle. Ownership is assigned to roles at the right level of seniority, not to departments, so accountability is real.",
+      "The owner delegates day-to-day operation to custodians but keeps accountability. Without ownership, no one approves access, no one accepts risk, and no one decides when to retire the asset."
+     ],
+     "points": [
+      "Ownership is recorded in the inventory.",
+      "When an owner leaves or changes role, ownership must be reassigned.",
+      "System owner (accountable for a system) and data owner (accountable for data in it) can be different people."
+     ]
+    },
+    {
+     "heading": "Asset inventory (tangible and intangible)",
+     "topic": "Asset inventory (tangible and intangible)",
+     "body": [
+      "The inventory is the foundation of nearly every control. Tangible assets include servers, endpoints, network devices, POS terminals, handhelds, media and facilities. Intangible assets include software and licences, data, intellectual property, cloud subscriptions, certificates, domain names, brand and reputation.",
+      "Each record holds at least the identifier, type, owner, location, classification, criticality, configuration and lifecycle status. Discovery tools (network scanning, endpoint agents, cloud APIs, procurement and finance records) keep it accurate; reconciling sources finds shadow IT and missing assets."
+     ],
+     "points": [
+      "CIS Controls start with inventory of enterprise assets (Control 1) and software (Control 2) for a reason.",
+      "An inventory that is not reconciled against discovery decays within months.",
+      "Software inventory supports licence compliance and vulnerability management (and the SBOM)."
+     ]
+    },
+    {
+     "heading": "Asset management",
+     "topic": "Asset management",
+     "body": [
+      "Asset management governs assets across their life: request and approval, procurement from trusted sources, receipt and tagging, secure configuration to a baseline before deployment, assignment to a user or location, change and configuration management while in service, maintenance, and finally retirement and sanitisation (2.5).",
+      "Secure provisioning means an asset is hardened, enrolled in management and monitoring, and recorded before it touches production. Configuration management keeps it at the baseline; change management keeps changes authorised and recorded."
+     ],
+     "points": [
+      "Provision from a hardened gold image or baseline, not from a vendor default.",
+      "Users acknowledge receipt of assigned devices and their responsibilities.",
+      "Lost or stolen assets trigger an incident: remote wipe, credential reset, notification assessment."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "flow",
+    "title": "Provisioning an asset securely",
+    "caption": "Order challenge: from request to operation.",
+    "ordered": true,
+    "steps": [
+     {
+      "label": "Request and approve",
+      "sub": "Business need, owner named",
+      "detail": "No asset without a need and an accountable owner."
+     },
+     {
+      "label": "Procure from trusted source",
+      "sub": "Supply chain checks",
+      "detail": "Authorised channels avoid counterfeits and tampering."
+     },
+     {
+      "label": "Receive, tag, inventory",
+      "sub": "Record before use",
+      "detail": "Asset tag, serial, owner, location, classification recorded."
+     },
+     {
+      "label": "Harden to baseline",
+      "sub": "Gold image, defaults removed",
+      "detail": "Apply the approved secure configuration and patches."
+     },
+     {
+      "label": "Enrol in management",
+      "sub": "MDM, EDR, logging, backup",
+      "detail": "The asset becomes visible to your controls."
+     },
+     {
+      "label": "Assign and operate",
+      "sub": "User acknowledgement",
+      "detail": "Change and configuration management keep it at baseline."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "Why inventory comes first.",
+     "Tangible versus intangible assets.",
+     "Owner versus custodian for an asset.",
+     "What must happen before an asset goes into production."
+    ],
+    "traps": [
+     {
+      "trap": "Inventory is an IT administration task with little security value.",
+      "truth": "You cannot protect, patch, monitor or classify what you do not know you have. It is foundational."
+     },
+     {
+      "trap": "Data is not an asset because it is not physical.",
+      "truth": "Data, software, IP and reputation are intangible assets and often the most valuable."
+     },
+     {
+      "trap": "Ownership can be assigned to a department.",
+      "truth": "Assign to a named role or person so accountability is clear."
+     }
+    ],
+    "mindset": "If a question offers inventory or discovery as the first step, it is usually right."
+   },
+   "memory": "Know it, own it, harden it, watch it.",
+   "recall": [
+    {
+     "q": "Give three intangible assets.",
+     "a": "Any three of: data, software and licences, intellectual property, certificates, domain names, cloud subscriptions, brand and reputation."
+    },
+    {
+     "q": "What fields should an asset record hold at minimum?",
+     "a": "Identifier, type, owner, location, classification, criticality, configuration and lifecycle status."
+    },
+    {
+     "q": "Which CIS Controls come first?",
+     "a": "Inventory and control of enterprise assets (1) and of software assets (2)."
+    },
+    {
+     "q": "What must happen before an asset joins production?",
+     "a": "Recorded in inventory, hardened to baseline, enrolled in management and monitoring, owner assigned."
+    },
+    {
+     "q": "How do you keep an inventory accurate?",
+     "a": "Reconcile it regularly against discovery sources: network scans, endpoint agents, cloud APIs and procurement records."
+    }
+   ],
+   "board": {
+    "title": "The unknown devices",
+    "brief": "A network scan at your distribution centre finds 37 devices not in the asset register, including handheld scanners, a NAS and two wireless access points.",
+    "stages": [
+     {
+      "prompt": "What is the first priority?",
+      "options": [
+       {
+        "text": "Disconnect all 37 devices immediately",
+        "verdict": "defensible",
+        "feedback": "Safe but may stop warehouse operations. Identify first, then isolate what is risky."
+       },
+       {
+        "text": "Identify each device, its owner and purpose, and add it to the inventory",
+        "verdict": "best",
+        "feedback": "You cannot assess risk or decide action without knowing what each device is and who owns it."
+       },
+       {
+        "text": "Buy a network access control product to stop this happening again",
+        "verdict": "wrong",
+        "feedback": "May help later, but jumps to a tool before understanding the problem."
+       },
+       {
+        "text": "Discipline the distribution centre manager for allowing unapproved equipment onto the corporate network",
+        "verdict": "wrong",
+        "feedback": "Blame before facts; and the root cause may be a missing process."
+       }
+      ]
+     },
+     {
+      "situation": "The rogue access points were installed by a contractor to fix poor wifi coverage. They use a shared password printed on the device.",
+      "prompt": "What is the best action?",
+      "options": [
+       {
+        "text": "Leave them; they solve a real business problem",
+        "verdict": "wrong",
+        "feedback": "Unmanaged access points with a visible shared password are an open door."
+       },
+       {
+        "text": "Change the printed password to a stronger one and leave the access points in place",
+        "verdict": "defensible",
+        "feedback": "Reduces immediate risk but leaves unmanaged, unmonitored devices."
+       },
+       {
+        "text": "Replace with managed access points on the standard configuration, owned by IT",
+        "verdict": "best",
+        "feedback": "Meets the business need through the proper provisioning process."
+       },
+       {
+        "text": "Remove them and tell staff to manage without wifi in that area",
+        "verdict": "wrong",
+        "feedback": "Ignores the business need, which will drive the next workaround."
+       }
+      ]
+     },
+     {
+      "prompt": "How do you stop unknown assets appearing again?",
+      "options": [
+       {
+        "text": "Run a full manual audit of every site once a year",
+        "verdict": "defensible",
+        "feedback": "Finds them eventually, but a year of exposure is too long."
+       },
+       {
+        "text": "Continuous discovery reconciled with the register, plus a clear request process",
+        "verdict": "best",
+        "feedback": "Detects quickly and gives people a legitimate route so they do not go around IT."
+       },
+       {
+        "text": "Send a memo forbidding unapproved devices",
+        "verdict": "wrong",
+        "feedback": "Directive only, with no detection or alternative."
+       },
+       {
+        "text": "Block all wireless traffic at the distribution centre",
+        "verdict": "wrong",
+        "feedback": "Disproportionate and breaks legitimate scanners."
+       }
+      ]
+     }
+    ],
+    "debrief": "Inventory first, then meet the business need through managed provisioning, and keep the register honest with continuous discovery."
+   }
+  },
+  {
+   "id": "2.4",
+   "title": "Data lifecycle",
+   "hook": "Data is born, used, shared, kept and destroyed. Each stage has its own risks, and the roles around data (owner, controller, custodian, processor) are the most-tested vocabulary in the domain.",
+   "sections": [
+    {
+     "heading": "Data management policy",
+     "topic": "Data management policy",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "A data management policy, approved by senior management, sets the rules for data across its lifecycle: ownership and stewardship, classification, quality, collection and permitted use, storage locations, sharing, retention and disposal. It links security, privacy, records management and data governance so they do not pull in different directions.",
+      "It is supported by standards (retention schedule, approved storage locations), procedures (how to respond to a subject access request) and data governance roles such as data stewards who maintain quality and definitions day to day."
+     ]
+    },
+    {
+     "heading": "Data roles",
+     "topic": "Data roles: owner, controller, custodian, processor, user, subject",
+     "body": [
+      "The data owner is the senior person accountable for a data set: classifies it, approves access, sets handling. The data custodian implements and operates the owner's decisions: backups, access configuration, storage. The user accesses data to do their job and follows the rules.",
+      "Privacy law adds three roles. The data subject is the identified or identifiable living person the data is about. The data controller decides the purposes and means of processing personal data and carries primary legal accountability. The data processor processes personal data on the controller's behalf and under its instructions, under a contract; a processor that starts deciding purposes becomes a controller for that processing. Organisations may also appoint a data protection officer (mandatory in some GDPR cases) to advise and monitor compliance independently."
+     ],
+     "points": [
+      "Controller decides why and how; processor follows instructions.",
+      "A cloud provider hosting your customer database is usually a processor; you are the controller.",
+      "A data steward manages data quality and definitions for the business, often under the owner.",
+      "Sub-processors need the controller's authorisation and flow-down contract terms."
+     ]
+    },
+    {
+     "heading": "Data collection",
+     "topic": "Data collection",
+     "body": [
+      "Collect only what you need for a defined, legitimate purpose (data minimisation and purpose limitation), tell people what you collect and why, and have a lawful basis for personal data. Every field you collect is a field you must protect, retain correctly and destroy later.",
+      "Validate input at collection for integrity, and classify at creation so protection starts immediately."
+     ]
+    },
+    {
+     "heading": "Data location",
+     "topic": "Data location",
+     "body": [
+      "Where data is stored and processed affects which laws apply (data sovereignty), whether transfers are lawful, and who can compel access. Location includes primary storage, replicas, backups, logs, caches and support staff access, and in cloud it includes the region and the provider's sub-processors.",
+      "Data localisation laws in some countries require certain data to stay in-country. Record locations in the inventory and contracts."
+     ]
+    },
+    {
+     "heading": "Data maintenance",
+     "topic": "Data maintenance",
+     "body": [
+      "Maintenance keeps data accurate, complete and usable while it is in use: quality checks, correction processes (and the subject's right to rectification), version control, backup and restore testing, migration to new formats before old ones become unreadable, and reclassification when sensitivity changes."
+     ]
+    },
+    {
+     "heading": "Data retention",
+     "topic": "Data retention",
+     "body": [
+      "Keep data as long as law, regulation, contract or business need requires, and no longer. A retention schedule lists each record type, its retention period, the trigger (for example end of financial year or end of customer relationship) and the disposal method. Legal holds override the schedule for data relevant to litigation or investigation.",
+      "Over-retention increases breach impact, discovery cost and privacy risk. Under-retention breaches legal obligations and destroys evidence."
+     ],
+     "points": [
+      "Retention applies to backups too, which is why backup design must allow deletion or expiry.",
+      "Automate deletion at the end of retention where possible."
+     ]
+    },
+    {
+     "heading": "Data remanence",
+     "topic": "Data remanence",
+     "body": [
+      "Remanence is the residual data that remains after an attempt to remove it: deleted files still on disk, data in slack space, old blocks on SSDs retained by wear levelling, data in printer and copier hard drives, memory contents, and data in cloud storage after deletion until the provider overwrites it.",
+      "It is why deletion is not destruction and why sanitisation methods (2.2) exist. In cloud, where you cannot touch the media, cryptographic erasure by destroying keys you control is the practical defence."
+     ],
+     "points": [
+      "Photocopiers and multifunction printers often contain hard drives: sanitise before return at lease end.",
+      "Cold boot attacks recover keys from RAM shortly after power-off."
+     ]
+    },
+    {
+     "heading": "Data destruction",
+     "topic": "Data destruction",
+     "body": [
+      "At the end of retention, destroy data in a way that matches its classification and media, and keep evidence. Destruction covers all copies: primary, replicas, backups, archives, exports and copies held by processors. Contracts should require processors to return or destroy data at the end of service and certify it."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "compare",
+    "title": "Data roles side by side",
+    "caption": "Tap a role for the one-line test. Test me hides the duties.",
+    "columns": [
+     {
+      "label": "Owner",
+      "points": [
+       "Accountable for the data set",
+       "Classifies and approves access",
+       "Senior business role"
+      ],
+      "detail": "Decides protection; cannot delegate accountability."
+     },
+     {
+      "label": "Controller",
+      "points": [
+       "Decides purposes and means",
+       "Primary legal accountability",
+       "Privacy law role"
+      ],
+      "detail": "Decides why and how personal data is processed."
+     },
+     {
+      "label": "Processor",
+      "points": [
+       "Processes on controller's behalf",
+       "Follows instructions under contract",
+       "e.g. a cloud or payroll provider"
+      ],
+      "detail": "Deciding purposes would make it a controller."
+     },
+     {
+      "label": "Custodian",
+      "points": [
+       "Implements the owner's decisions",
+       "Backups, storage, access setup",
+       "Usually IT"
+      ],
+      "detail": "Operates controls; does not decide them."
+     },
+     {
+      "label": "Subject",
+      "points": [
+       "The person the data is about",
+       "Holds privacy rights",
+       "Access, rectify, erase, object"
+      ],
+      "detail": "Rights holder, not a decision-maker over processing."
+     },
+     {
+      "label": "User",
+      "points": [
+       "Uses data for their job",
+       "Follows policy and handling rules",
+       "Reports incidents"
+      ],
+      "detail": "Has access granted by the owner via the custodian."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "Distinguish controller from processor, and owner from custodian.",
+     "What remanence is and why deletion is not enough.",
+     "What overrides a retention schedule (legal hold).",
+     "Data minimisation at collection."
+    ],
+    "traps": [
+     {
+      "trap": "A cloud provider storing your customers' data is the data controller.",
+      "truth": "Usually it is a processor acting on your instructions; you remain the controller."
+     },
+     {
+      "trap": "Keeping data forever is safest in case it is needed.",
+      "truth": "Over-retention raises breach impact, discovery cost and breaches storage limitation in privacy law."
+     },
+     {
+      "trap": "Deleting a file removes the data.",
+      "truth": "Deletion usually removes the reference. The data remains (remanence) until overwritten or sanitised."
+     },
+     {
+      "trap": "The data custodian decides who gets access.",
+      "truth": "The owner approves access; the custodian implements it."
+     }
+    ],
+    "mindset": "Map each role to decide versus do. Owners and controllers decide; custodians and processors do."
+   },
+   "memory": "Controller = 'why and how'; Processor = 'as told'.",
+   "recall": [
+    {
+     "q": "Controller versus processor?",
+     "a": "The controller decides the purposes and means of processing personal data; the processor processes it on the controller's behalf and instructions."
+    },
+    {
+     "q": "What is data remanence?",
+     "a": "Residual data that remains on media after deletion or an attempt to remove it."
+    },
+    {
+     "q": "What overrides a retention schedule?",
+     "a": "A legal hold for data relevant to litigation or investigation."
+    },
+    {
+     "q": "Name two privacy principles that apply at collection.",
+     "a": "Data minimisation and purpose limitation (plus transparency and lawful basis)."
+    },
+    {
+     "q": "Why does data location matter?",
+     "a": "It determines which laws apply, whether transfers are lawful and who can compel access (data sovereignty)."
+    },
+    {
+     "q": "What should a processor contract require at end of service?",
+     "a": "Return or certified destruction of all data, including copies and backups."
+    },
+    {
+     "q": "What does a data steward do?",
+     "a": "Maintains data quality and definitions day to day on behalf of the owner."
+    }
+   ],
+   "board": {
+    "title": "The payroll bureau",
+    "brief": "Your company uses an external payroll bureau. The contract ends next month and you are moving to a new provider.",
+    "stages": [
+     {
+      "prompt": "In privacy terms, what are the roles?",
+      "options": [
+       {
+        "text": "Your company is controller; the bureau is processor",
+        "verdict": "best",
+        "feedback": "You decide why and how employee data is processed; the bureau acts on your instructions."
+       },
+       {
+        "text": "The bureau is the controller because it holds and processes all the data on its own systems",
+        "verdict": "wrong",
+        "feedback": "Holding data does not make it a controller. Deciding purposes does."
+       },
+       {
+        "text": "Both are joint controllers",
+        "verdict": "wrong",
+        "feedback": "Joint control needs both to decide purposes and means together, which is not the case."
+       },
+       {
+        "text": "Your HR director is the processor",
+        "verdict": "wrong",
+        "feedback": "Staff of the controller act as part of the controller, not as processors."
+       }
+      ]
+     },
+     {
+      "prompt": "What must happen to the old bureau's copy of the data?",
+      "options": [
+       {
+        "text": "Nothing; it is their system",
+        "verdict": "wrong",
+        "feedback": "The data is yours. The contract and law require return or destruction."
+       },
+       {
+        "text": "Ask them to delete the live database",
+        "verdict": "defensible",
+        "feedback": "Necessary but incomplete: backups, exports and sub-processor copies remain."
+       },
+       {
+        "text": "Secure return of the data, then destruction of all copies including backups, with a certificate",
+        "verdict": "best",
+        "feedback": "Covers remanence across all copies and gives evidence, subject to any legal retention they must keep."
+       },
+       {
+        "text": "Let them keep it for seven years in case of disputes, since tax and employment records often have long retention periods",
+        "verdict": "wrong",
+        "feedback": "Retention obligations sit with you as controller; the processor keeps data only as instructed or required by law."
+       }
+      ]
+     },
+     {
+      "situation": "An employee tribunal claim is filed involving payroll records from three years ago.",
+      "prompt": "What does this change?",
+      "options": [
+       {
+        "text": "Place a legal hold on the relevant records, overriding normal destruction",
+        "verdict": "best",
+        "feedback": "Litigation requires preservation of relevant records, wherever they are, including at the old bureau."
+       },
+       {
+        "text": "Nothing; follow the retention schedule as normal",
+        "verdict": "wrong",
+        "feedback": "Destroying relevant records now could be spoliation of evidence."
+       },
+       {
+        "text": "Extend retention for all payroll data indefinitely",
+        "verdict": "defensible",
+        "feedback": "Preserves the evidence but over-retains everything else. Hold only what is relevant."
+       },
+       {
+        "text": "Delete the records quickly to limit the claim",
+        "verdict": "wrong",
+        "feedback": "Destroying evidence in anticipated litigation is unlawful and unethical."
+       }
+      ]
+     }
+    ],
+    "debrief": "Controllers decide, processors follow; exit means return and certified destruction of every copy; and a legal hold overrides the schedule for relevant records only."
+   }
+  },
+  {
+   "id": "2.5",
+   "title": "Asset retention and management (end of life, end of support)",
+   "hook": "Old assets do not stop being risky; they get riskier. Knowing when vendors stop supporting something, and retiring it safely, is the end of the asset story.",
+   "sections": [
+    {
+     "heading": "End of life and end of support",
+     "topic": "End of life and end of support",
+     "body": [
+      "End of life (EOL) is when a vendor stops selling or making a product. End of support (EOS, sometimes end of service life) is when the vendor stops providing updates, patches and technical help. After EOS, new vulnerabilities stay unpatched, so risk rises every month the asset stays in service.",
+      "Track EOL and EOS dates in the inventory, plan replacement budgets ahead of them, and where an asset must stay beyond EOS, treat it as a risk decision: isolate it, restrict access, add monitoring, buy extended support if available, and get the owner to accept the residual risk formally with a review date."
+     ],
+     "points": [
+      "Compensating controls for unsupported systems: network segmentation, application allow-listing, removing internet access, enhanced monitoring.",
+      "Unsupported systems can break compliance (for example PCI DSS requires supported, patched components).",
+      "Firmware and hardware have EOS dates too, not just operating systems."
+     ],
+     "example": "A distribution centre's warehouse management system runs on an operating system past end of support. Until the replacement project lands, it is moved to an isolated VLAN reachable only from the scanners and two admin jump hosts, with allow-listing and daily log review, and the logistics director signs a six-month risk acceptance."
+    },
+    {
+     "heading": "Asset management policy",
+     "topic": "Asset management policy",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "The 2027 outline renames 2.5 'asset management' and adds a policy layer. An asset management policy sets the rules for the whole asset lifecycle: ownership, inventory accuracy, acceptable use, lifecycle planning including EOL and EOS tracking, retention, and secure retirement. Senior management approves it; asset owners carry it out."
+     ]
+    },
+    {
+     "heading": "Asset retention",
+     "topic": "Asset retention",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "Some assets must be kept after they leave service: devices under legal hold, media holding records still in their retention period, or equipment needed to read archived formats (keeping an old tape drive so old backups remain restorable). Retained assets stay in the inventory, stay physically protected and keep their classification."
+     ]
+    },
+    {
+     "heading": "Asset retirement",
+     "topic": "Asset retirement",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "Retirement is a controlled process: confirm the asset is no longer needed and not under hold, migrate or archive data, revoke accounts, certificates and licences, remove from DNS, monitoring and backup jobs, sanitise or destroy media according to classification, update the inventory, and dispose through an approved route with evidence.",
+      "Missed retirement steps leave orphaned accounts, expired certificates on forgotten hosts and data on recycled hardware."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "flow",
+    "title": "Retiring an asset",
+    "caption": "Order challenge: from decision to disposal.",
+    "ordered": true,
+    "steps": [
+     {
+      "label": "Confirm retirement",
+      "sub": "No business need, no legal hold",
+      "detail": "Check with the owner and legal before anything is removed."
+     },
+     {
+      "label": "Migrate or archive data",
+      "sub": "Per retention schedule",
+      "detail": "Move what must be kept to a supported, protected location."
+     },
+     {
+      "label": "Revoke access and trust",
+      "sub": "Accounts, certificates, licences",
+      "detail": "Remove service accounts, keys and certificates tied to the asset."
+     },
+     {
+      "label": "Remove from services",
+      "sub": "DNS, monitoring, backups",
+      "detail": "Avoid ghost entries that attackers can reuse."
+     },
+     {
+      "label": "Sanitise or destroy",
+      "sub": "Per classification and media",
+      "detail": "Clear, purge or destroy, with verification."
+     },
+     {
+      "label": "Update inventory and dispose",
+      "sub": "Certificates kept",
+      "detail": "Record disposal and keep evidence for audit."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "Difference between EOL and EOS.",
+     "What to do with an unsupported system that cannot yet be replaced.",
+     "Retirement steps beyond sanitising the disk."
+    ],
+    "traps": [
+     {
+      "trap": "End of life means the product stops working.",
+      "truth": "It means the vendor stops selling it. End of support is when patches stop. Both can come years apart."
+     },
+     {
+      "trap": "An unsupported system is fine if it works and has antivirus.",
+      "truth": "New vulnerabilities stay unpatched. It needs compensating controls and a formal risk acceptance."
+     },
+     {
+      "trap": "Retirement is just wiping the disk.",
+      "truth": "It also covers data migration, revoking accounts and certificates, removing from services, inventory updates and evidence."
+     }
+    ],
+    "mindset": "Treat end of support as a risk event with an owner and a plan, not as an IT housekeeping task."
+   },
+   "memory": "EOL: no longer sold. EOS: no longer saved (patched).",
+   "recall": [
+    {
+     "q": "EOL versus EOS?",
+     "a": "End of life: the vendor stops selling or making it. End of support: the vendor stops patches and support."
+    },
+    {
+     "q": "Three compensating controls for an unsupported system?",
+     "a": "Any three of: segmentation or isolation, restricted access, allow-listing, removing internet access, enhanced monitoring, extended support contracts."
+    },
+    {
+     "q": "Why keep an old tape drive after retirement?",
+     "a": "To keep archived backups readable for their retention period (asset retention)."
+    },
+    {
+     "q": "Name four retirement steps besides sanitising media.",
+     "a": "Confirm no hold, migrate data, revoke accounts and certificates, remove from DNS and monitoring, update inventory, keep disposal evidence."
+    },
+    {
+     "q": "Who accepts the risk of running a system past EOS?",
+     "a": "The asset or business owner, formally, with a review date."
+    }
+   ],
+   "board": {
+    "title": "The legacy WMS",
+    "brief": "Your warehouse management system runs on an operating system that reaches end of support in 30 days. The replacement will not be ready for eight months.",
+    "stages": [
+     {
+      "prompt": "What is the right first step?",
+      "options": [
+       {
+        "text": "Present the risk and options to the business owner for a decision",
+        "verdict": "best",
+        "feedback": "This is a business risk decision. The owner needs the facts and options to decide."
+       },
+       {
+        "text": "Switch the system off on the end-of-support date",
+        "verdict": "wrong",
+        "feedback": "Stops warehouse operations. Disproportionate without a business decision."
+       },
+       {
+        "text": "Keep running it unchanged; nothing breaks on the end-of-support date itself",
+        "verdict": "wrong",
+        "feedback": "Risk rises with every unpatched vulnerability. Silent continuation is unmanaged risk."
+       },
+       {
+        "text": "Buy extended support from the operating system vendor if it is available, without involving the business owner",
+        "verdict": "defensible",
+        "feedback": "May be a good option, but it is the owner's decision and should sit with other controls."
+       }
+      ]
+     },
+     {
+      "prompt": "The owner decides to keep it running. Which set of controls is best?",
+      "options": [
+       {
+        "text": "Isolate it, restrict access, allow-list applications, monitor closely, and record a time-limited risk acceptance",
+        "verdict": "best",
+        "feedback": "Layered compensating controls plus a formal, expiring acceptance."
+       },
+       {
+        "text": "Install an extra antivirus product",
+        "verdict": "wrong",
+        "feedback": "One control does not address unpatched vulnerabilities in the platform."
+       },
+       {
+        "text": "Move it to the cloud",
+        "verdict": "wrong",
+        "feedback": "The operating system is still unsupported wherever it runs."
+       },
+       {
+        "text": "Increase backup frequency",
+        "verdict": "defensible",
+        "feedback": "Helps recovery but does nothing to reduce the chance of compromise."
+       }
+      ]
+     },
+     {
+      "situation": "The new WMS goes live. The old server is to be retired.",
+      "prompt": "Which step is most often missed and most dangerous?",
+      "options": [
+       {
+        "text": "Removing the server from the rack",
+        "verdict": "wrong",
+        "feedback": "Rarely missed and not the main risk."
+       },
+       {
+        "text": "Revoking its service accounts, keys and trusts with other systems",
+        "verdict": "best",
+        "feedback": "Orphaned credentials and trusts give attackers a path long after the server is gone."
+       },
+       {
+        "text": "Updating the IT asset register so that the finance team can write off the hardware",
+        "verdict": "defensible",
+        "feedback": "Needed, but the credential risk is the dangerous gap."
+       },
+       {
+        "text": "Telling users the old system is gone",
+        "verdict": "wrong",
+        "feedback": "Communication, not a security gap."
+       }
+      ]
+     }
+    ],
+    "debrief": "EOS is a risk decision for the owner; buy time with layered compensating controls and an expiring acceptance; and retire properly, especially credentials and trusts."
+   }
+  },
+  {
+   "id": "2.6",
+   "title": "Data security controls and compliance",
+   "hook": "Data needs different protection at rest, in transit and in use. Pick a baseline, tailor it to your environment, and use DLP, DRM and CASB where data goes beyond your walls.",
+   "sections": [
+    {
+     "heading": "Data states: in use, in transit, at rest",
+     "topic": "Data states: in use, in transit, at rest",
+     "body": [
+      "Data at rest is stored: disks, databases, backups, removable media, cloud storage. Protect it with access control, encryption (full disk, database, file, field), key management and secure backups. Data in transit moves across networks: protect it with TLS, IPsec and VPNs, SSH, and network segmentation. Data in use is being processed in memory or on screen: protect it with access control, least privilege, endpoint protection, screen privacy, and confidential computing (trusted execution environments that keep data encrypted in memory).",
+      "Data in use is the hardest state to protect, because it must be decrypted to be processed. Homomorphic encryption, which allows computation on encrypted data, is promising but still limited in practice."
+     ],
+     "points": [
+      "Each state needs its own controls; encrypting at rest does not protect in transit and vice versa.",
+      "End-to-end encryption protects data in transit across intermediaries; link encryption protects each hop.",
+      "Tokenisation replaces sensitive values (such as card numbers) with tokens, reducing what must be protected at rest."
+     ]
+    },
+    {
+     "heading": "Scoping and tailoring",
+     "topic": "Scoping and tailoring",
+     "body": [
+      "Organisations usually start from a baseline: a standard set of controls such as NIST SP 800-53 low, moderate or high baselines, CIS Benchmarks, or an industry standard. Scoping removes controls that do not apply to the environment (no wireless network, so wireless controls are out of scope). Tailoring adjusts the remaining controls to fit: setting parameter values (password length, log retention), adding controls for specific risks, and using compensating controls where a baseline control cannot be implemented.",
+      "Every scoping and tailoring decision should be justified and documented, because auditors will ask why a control is missing."
+     ],
+     "points": [
+      "Scoping: which controls apply. Tailoring: how they are adjusted.",
+      "Supplementing a baseline with extra controls is part of tailoring."
+     ]
+    },
+    {
+     "heading": "Standards and controls selection",
+     "topic": "Standards and controls selection",
+     "body": [
+      "Select controls from recognised standards that fit your obligations and environment: ISO/IEC 27001 Annex A and 27002 guidance, NIST SP 800-53, CIS Controls (prioritised implementation groups for smaller and larger organisations), PCI DSS for card data, sector regulations. Selection follows the risk assessment and classification, so the strongest controls protect the most valuable data.",
+      "Map overlapping standards into one control set so one control and one piece of evidence satisfy several requirements."
+     ]
+    },
+    {
+     "heading": "Data protection: DRM, DLP and CASB",
+     "topic": "Data protection: DRM, DLP, CASB",
+     "body": [
+      "Digital rights management (DRM), or information rights management in the enterprise, travels with the file: it encrypts content and enforces what recipients can do (view, edit, print, forward, copy), for how long, and can revoke access after sharing. Data loss prevention (DLP) finds sensitive data and stops it leaving by policy: network DLP inspects traffic, endpoint DLP controls USB, printing and uploads on devices, and cloud DLP inspects SaaS and storage. It relies on content inspection (patterns, fingerprints, machine learning) and on labels.",
+      "A cloud access security broker (CASB) sits between users and cloud services to give visibility of shadow IT, apply access and DLP policies, detect risky behaviour and enforce encryption for SaaS. It can work inline as a proxy or out of band via APIs. Many of these functions are now delivered as part of a security service edge (SSE) platform."
+     ],
+     "points": [
+      "DLP cannot inspect what it cannot decrypt; TLS inspection and endpoint agents close that gap.",
+      "DRM protects after the data has left your environment; DLP tries to stop it leaving.",
+      "Start DLP in monitor mode to tune policies before blocking."
+     ]
+    },
+    {
+     "heading": "Cloud-native application protection platform (CNAPP)",
+     "topic": "Cloud-native application protection platform (CNAPP)",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "A CNAPP is an integrated platform that secures cloud-native applications from development to runtime. It combines cloud security posture management (CSPM: finding misconfigurations in cloud accounts), cloud workload protection (CWPP: protecting VMs, containers and serverless at runtime), cloud infrastructure entitlement management (CIEM: right-sizing identities and permissions), infrastructure-as-code and container image scanning in the pipeline, and often data security posture management (DSPM: discovering and classifying sensitive data in cloud stores).",
+      "Its value is correlation: linking a misconfiguration, an over-privileged identity, a vulnerable workload and sensitive data into one attack path, so teams fix what actually matters first."
+     ]
+    }
+   ],
+   "diagrams": [
+    {
+     "type": "compare",
+     "title": "Protecting each data state",
+     "caption": "Tap a state for the key point. Test me hides the controls.",
+     "columns": [
+      {
+       "label": "At rest",
+       "points": [
+        "Disk, database, file encryption",
+        "Access control and key management",
+        "Secure backups"
+       ],
+       "detail": "Protects against theft of media and unauthorised storage access."
+      },
+      {
+       "label": "In transit",
+       "points": [
+        "TLS 1.2+ (1.3 preferred)",
+        "IPsec, VPN, SSH",
+        "Segmentation"
+       ],
+       "detail": "Protects against interception and tampering on networks."
+      },
+      {
+       "label": "In use",
+       "points": [
+        "Least privilege, endpoint controls",
+        "Screen privacy, DLP on endpoint",
+        "Confidential computing (TEEs)"
+       ],
+       "detail": "Hardest state: data must be decrypted to be processed."
+      }
+     ]
+    },
+    {
+     "type": "hub",
+     "title": "What a CNAPP brings together",
+     "caption": "Tap each capability.",
+     "centre": "CNAPP",
+     "centreDetail": "One platform correlating posture, identity, workload and data risk across the cloud lifecycle.",
+     "spokes": [
+      {
+       "label": "CSPM",
+       "detail": "Cloud security posture management: finds misconfigurations in cloud accounts against benchmarks."
+      },
+      {
+       "label": "CWPP",
+       "detail": "Cloud workload protection: runtime protection for VMs, containers and serverless."
+      },
+      {
+       "label": "CIEM",
+       "detail": "Entitlement management: finds and right-sizes excessive identity permissions."
+      },
+      {
+       "label": "IaC and image scanning",
+       "detail": "Shift-left checks of templates and container images in the pipeline."
+      },
+      {
+       "label": "DSPM",
+       "detail": "Discovers and classifies sensitive data in cloud stores and maps exposure."
+      }
+     ]
+    }
+   ],
+   "examiner": {
+    "tests": [
+     "Choose controls for a given data state.",
+     "Scoping versus tailoring.",
+     "DLP versus DRM versus CASB.",
+     "What CNAPP combines (2027 outline)."
+    ],
+    "traps": [
+     {
+      "trap": "Encryption at rest also protects data in use.",
+      "truth": "Data is decrypted when processed. Data in use needs different controls such as least privilege and confidential computing."
+     },
+     {
+      "trap": "Scoping and tailoring mean the same thing.",
+      "truth": "Scoping decides which baseline controls apply; tailoring adjusts the ones that do."
+     },
+     {
+      "trap": "DLP protects a file after it has been sent to a partner.",
+      "truth": "DLP stops data leaving. DRM controls what happens to it after it has left."
+     },
+     {
+      "trap": "A CASB is a firewall for the cloud provider's data centre.",
+      "truth": "A CASB mediates your users' use of cloud services: visibility, access and data policies."
+     }
+    ],
+    "mindset": "Name the data state first, then choose the control built for that state."
+   },
+   "memory": "DLP stops it leaving; DRM rules it after leaving; CASB watches the cloud doorway.",
+   "recall": [
+    {
+     "q": "Three data states?",
+     "a": "At rest, in transit, in use."
+    },
+    {
+     "q": "Which data state is hardest to protect and why?",
+     "a": "In use, because data must be decrypted to be processed."
+    },
+    {
+     "q": "Scoping versus tailoring?",
+     "a": "Scoping selects which baseline controls apply; tailoring adjusts parameters, adds or compensates for the remaining controls."
+    },
+    {
+     "q": "What does a CASB do?",
+     "a": "Mediates access between users and cloud services to give visibility, enforce access and data policies and detect risky behaviour."
+    },
+    {
+     "q": "Name four components often combined in a CNAPP.",
+     "a": "Any four of: CSPM, CWPP, CIEM, IaC and image scanning, DSPM."
+    },
+    {
+     "q": "What does DRM add that DLP does not?",
+     "a": "Persistent protection and usage control (view, print, forward, revoke) that travels with the file after it leaves."
+    }
+   ],
+   "board": {
+    "title": "Leaking spreadsheets",
+    "brief": "Your retailer has found customer spreadsheets on staff personal cloud drives. Staff say they need to share supplier price files with external buyers too.",
+    "stages": [
+     {
+      "prompt": "Which control most directly stops customer data being uploaded to personal cloud storage?",
+      "options": [
+       {
+        "text": "DLP with a CASB, blocking uploads of labelled or detected personal data to unsanctioned services",
+        "verdict": "best",
+        "feedback": "Targets the exact path: sensitive content to unsanctioned cloud."
+       },
+       {
+        "text": "Full-disk encryption on all laptops",
+        "verdict": "wrong",
+        "feedback": "Protects data at rest if a laptop is stolen; it does not stop deliberate uploads."
+       },
+       {
+        "text": "A policy memo forbidding personal cloud use",
+        "verdict": "defensible",
+        "feedback": "Sets the rule but enforces nothing."
+       },
+       {
+        "text": "Blocking all internet access from head office computers apart from a short list of approved business websites",
+        "verdict": "wrong",
+        "feedback": "Disproportionate and breaks legitimate work."
+       }
+      ]
+     },
+     {
+      "prompt": "Supplier price files must go to external buyers, but you want to be able to revoke access later. What fits?",
+      "options": [
+       {
+        "text": "DLP blocking all external sharing",
+        "verdict": "wrong",
+        "feedback": "Stops a legitimate business need."
+       },
+       {
+        "text": "Rights management on the files",
+        "verdict": "best",
+        "feedback": "DRM or IRM enforces permissions after the file leaves and allows revocation."
+       },
+       {
+        "text": "Password-protected ZIP files with the password sent by text message to each buyer",
+        "verdict": "defensible",
+        "feedback": "Protects in transit, but once opened there is no control or revocation."
+       },
+       {
+        "text": "Send them over TLS email",
+        "verdict": "wrong",
+        "feedback": "TLS protects the file in transit only; once delivered there is no control."
+       }
+      ]
+     },
+     {
+      "situation": "You are adopting a control baseline for a new e-commerce platform. It has no wireless components, and one baseline control requires a password length your payment provider's portal cannot support.",
+      "prompt": "How should you handle the baseline?",
+      "options": [
+       {
+        "text": "Scope out the wireless controls and tailor the password control with a documented compensating control",
+        "verdict": "best",
+        "feedback": "That is scoping and tailoring, each justified and documented."
+       },
+       {
+        "text": "Adopt the baseline exactly and mark the impossible control as failed",
+        "verdict": "wrong",
+        "feedback": "Ignores the purpose of scoping and tailoring and leaves a false finding."
+       },
+       {
+        "text": "Write a custom baseline from scratch",
+        "verdict": "wrong",
+        "feedback": "Loses the value of a recognised baseline and is harder to defend."
+       },
+       {
+        "text": "Remove both controls from the baseline without recording why",
+        "verdict": "defensible",
+        "feedback": "The decisions may be right, but undocumented changes fail audit."
+       }
+      ]
+     }
+    ],
+    "debrief": "DLP and CASB stop data leaving by the wrong door; DRM keeps control after it has left by the right door; scoping and tailoring are legitimate only when justified and documented."
+   }
+  }
+ ]
+}

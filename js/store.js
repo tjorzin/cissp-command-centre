@@ -31,6 +31,7 @@ export function defaultState(now = new Date()) {
     plan: null,
     drills: {},
     labs: {},
+    course: {},
     car: { track: null, line: 0, voice: '', rate: 1, autoNext: true }
   };
 }

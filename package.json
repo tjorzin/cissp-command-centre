@@ -8,7 +8,7 @@
     "serve": "node tools/serve.js",
     "test": "node --test \"tests/unit/*.test.js\"",
     "test:e2e": "playwright test",
-    "validate": "node tests/validate-content.js",
+    "validate": "node tests/validate-content.js && node tests/validate-course.js",
     "simulate": "node tests/sim-papers.js 300",
     "build": "node tools/build-site.js _site",
     "test:all": "npm run validate && npm test && npm run test:e2e"

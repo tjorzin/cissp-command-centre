@@ -54,6 +54,20 @@ Practice set, Scenario set, Mini exam (25 × 90 s), Adaptive mock (100 to 150 qu
 
 Study → Car mode plays nine original audio tracks (one per domain and a mixed recap, 4.5 to 5.6 minutes each, about 45 minutes in all) through the browser's Speech Synthesis API, so nothing is downloaded and it works offline once the app is cached. Pick a voice (British English voices are listed first) and a speed; quick questions leave a real pause to answer out loud, and the pause does not shrink when speech is sped up. The position is saved after every line, so the next trip resumes where the last stopped. **Download all scripts (.txt)** saves every script as one text file for a reader such as Edge Read Aloud. Set it up while parked.
 
+## Deep Course
+
+Study → Deep Course breaks each domain down objective by objective. Every module has:
+
+- a breakdown of every topic in the official outline, tagged **2024**, **2027** or both, so nothing is missed whichever outline you sit;
+- one or more interactive diagrams (tap a box for its detail); diagrams that show a sequence have an **Order challenge** to rebuild the order from memory;
+- the examiner's lens: what the question writers test, the traps, and the mindset they reward;
+- a memory hook and a self-graded quick-fire recall;
+- a **Board challenge**: a staged scenario where you make the calls an ISC2 board would expect of a security leader. Each option is ruled best, defensible or wrong with the reason; 70% passes. Options are shuffled every attempt.
+
+A module counts as mastered when the Board challenge is passed and recall is at least 80%. Each domain page also offers a practice paper from the question bank.
+
+Content lives in `data/course/d{n}.json` and is original. Check it with `npm run validate` (topic coverage against `data/domains.json`, outline tags, diagram rules and Board give-away checks); `node tests/validate-course.js --write-index` refreshes `data/course/index.json` after an edit.
+
 ## Exam facts
 
 Verified against ISC2's published outlines on 27 October 2026. See `data/SOURCES.md`. **ISC2 has published a new outline that takes effect on 15 April 2027.** The app uses the 2024 outline by default and switches to the 2027 weights if your target date falls on or after 15 April 2027. A warning shows on every screen when your date is within four weeks of the change or past it.
@@ -135,6 +149,7 @@ css/app.css                                     theme tokens, 360 px-first layou
 js/app.js  js/store.js  js/outline.js  js/ui.js  js/views/
 data/      outlines.json (dates, weights), domains.json (62 objectives, topics tagged by outline), questions, cards, lessons,
            drills, labs, tracks.json (car-mode scripts), SOURCES.md, schema/
+           course/ (Deep Course: index.json, d1.json to d8.json)
 docs/QUESTION-STANDARD.md
 tests/unit  tests/e2e  tools/ (serve, build-site, merge-batch, make-icons)
 .github/workflows/pages.yml                     test, then publish to GitHub Pages
