@@ -56,7 +56,7 @@ Study → Car mode plays nine original audio tracks (one per domain and a mixed 
 
 ## Deep Course
 
-Study → Deep Course breaks each domain down objective by objective. Every module has:
+Study → Deep Course breaks all eight domains down objective by objective: 62 modules, one per exam objective, with 187 Board challenge stages. Every module has:
 
 - a breakdown of every topic in the official outline, tagged **2024**, **2027** or both, so nothing is missed whichever outline you sit;
 - one or more interactive diagrams (tap a box for its detail); diagrams that show a sequence have an **Order challenge** to rebuild the order from memory;

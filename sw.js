@@ -40,6 +40,7 @@ const SHELL = [
   'data/course/d5.json',
   'data/course/d6.json',
   'data/course/d7.json',
+  'data/course/d8.json',
   'js/engine/car.js',
   'data/lessons.json',
   'data/drills.json',
