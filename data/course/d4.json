@@ -1,0 +1,1000 @@
+{
+ "domain": 4,
+ "overview": {
+  "summary": [
+   "Domain 4 covers how networks are built, segmented, secured and connected: the OSI and TCP/IP models, IP addressing, secure protocols, converged and wireless networks, software-defined networking and cloud networks, the components that carry traffic, and the channels people use to talk, work remotely and administer systems. It is 13% of the 2024 outline and 12.8% in 2027.",
+   "The exam rarely asks for port numbers or packet formats for their own sake. It asks which design reduces risk: where to segment, which protocol gives which protection, how to give a supplier access without opening the network, and how to keep administration paths separate from user traffic.",
+   "The 2027 outline adds software-defined security and remote working as named topics; everything else carries over."
+  ],
+  "mindset": "Think in trust boundaries and paths. For every flow ask who can reach what, over which channel, protected by what, and how you would see it if it went wrong. Segment by trust, encrypt in transit, authenticate every connection, and keep management separate.",
+  "map": {
+   "type": "layers",
+   "title": "Domain 4 from design to connection",
+   "caption": "Tap each layer for what it covers.",
+   "layers": [
+    {
+     "label": "Secure architecture (4.1)",
+     "sub": "Models, protocols, segmentation, wireless, SDN, cloud",
+     "detail": "How the network is designed: layers, addressing, secure protocols, segmentation and zero trust, wireless and cellular, SDN and VPCs, monitoring."
+    },
+    {
+     "label": "Network components (4.2)",
+     "sub": "Infrastructure, media, NAC, endpoints",
+     "detail": "The physical and logical parts that carry traffic, and the controls that decide which devices may connect."
+    },
+    {
+     "label": "Communication channels (4.3)",
+     "sub": "Voice, video, remote access, third parties",
+     "detail": "How people and partners communicate and connect: collaboration tools, admin access, remote working, backhaul and supplier links."
+    }
+   ]
+  }
+ },
+ "modules": [
+  {
+   "id": "4.1",
+   "title": "Secure network architecture",
+   "hook": "Every network attack travels a path. Know the layers it crosses, the protocols that protect each hop, and the boundaries that should stop it.",
+   "sections": [
+    {
+     "heading": "OSI and TCP/IP models",
+     "topic": "OSI and TCP/IP models",
+     "body": [
+      "The OSI model has seven layers: 7 Application, 6 Presentation, 5 Session, 4 Transport, 3 Network, 2 Data Link, 1 Physical. The TCP/IP model has four: Application (OSI 5 to 7), Transport (4), Internet (3) and Network Access or Link (1 and 2). Data is encapsulated on the way down (segments at layer 4, packets at 3, frames at 2, bits at 1) and de-encapsulated on the way up.",
+      "Use the layers to place devices, protocols, attacks and controls. Hubs and cabling sit at 1; switches, MAC addresses, ARP and VLANs at 2; routers, IP, ICMP and IPsec at 3; TCP, UDP and ports at 4; TLS sits between 4 and 7 (often placed at 5 or 6 on the exam); HTTP, DNS, SMTP and application firewalls at 7."
+     ],
+     "points": [
+      "Mnemonic from layer 1 up: Please Do Not Throw Sausage Pizza Away.",
+      "Packet filters work at 3 and 4; stateful firewalls track sessions; web application firewalls and proxies work at 7."
+     ]
+    },
+    {
+     "heading": "IPv4 and IPv6 addressing",
+     "topic": "IPv4 and IPv6: unicast, broadcast, multicast, anycast",
+     "body": [
+      "Unicast is one to one; broadcast is one to all on the segment; multicast is one to a subscribed group; anycast is one to the nearest of several hosts sharing an address (used by DNS root servers and CDNs). IPv4 uses 32-bit addresses with private ranges (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16) and usually NAT. IPv6 uses 128-bit addresses, has no broadcast (it uses multicast instead), includes IPsec support in its design, and uses link-local addresses and neighbour discovery.",
+      "Security points: NAT is not a firewall; IPv6 is often enabled by default on hosts and can bypass IPv4-only controls and monitoring; rogue router advertisements are the IPv6 equivalent of rogue DHCP; dual-stack networks need equal policy on both stacks."
+     ]
+    },
+    {
+     "heading": "Secure protocols: IPsec, SSH, TLS",
+     "topic": "Secure protocols: IPsec, SSH, TLS",
+     "body": [
+      "IPsec secures IP at layer 3. Authentication Header (AH) gives integrity and origin authentication but no confidentiality and breaks with NAT; Encapsulating Security Payload (ESP) gives confidentiality plus integrity and is what most VPNs use. Transport mode protects the payload between two hosts; tunnel mode wraps the whole original packet, used between gateways for site-to-site VPNs. Internet Key Exchange (IKEv2) negotiates security associations and keys.",
+      "SSH (TCP 22) replaces Telnet, rlogin and FTP for secure remote administration and file transfer (SFTP, SCP), with key-based authentication preferred. TLS secures application sessions; TLS 1.3 removed weak ciphers and static RSA key exchange and gives forward secrecy by default. SSL and TLS 1.0 and 1.1 are deprecated. Replace clear-text protocols: HTTPS for HTTP, SFTP or FTPS for FTP, SNMPv3 for SNMPv1 and v2c, LDAPS for LDAP, and SMTP with STARTTLS or implicit TLS."
+     ]
+    },
+    {
+     "heading": "Implications of multilayer protocols",
+     "topic": "Implications of multilayer protocols",
+     "body": [
+      "Multilayer protocols span several layers or carry one protocol inside another. Encapsulation is flexible but creates blind spots: a firewall that allows TCP 443 lets anything tunnelled in TLS pass, DNS can be used for covert tunnelling, and VLAN double-tagging can hop between VLANs. Industrial protocols such as DNP3 and Modbus were designed for closed serial networks without authentication, and carrying them over TCP/IP exposes them.",
+      "Controls: deep packet inspection and TLS inspection where lawful and proportionate, DNS monitoring, protocol-aware industrial firewalls, disabling unused trunking, and segmentation that does not depend on a single layer."
+     ]
+    },
+    {
+     "heading": "Converged protocols",
+     "topic": "Converged protocols: iSCSI, VoIP, InfiniBand over Ethernet, CXL",
+     "body": [
+      "Converged protocols carry specialised traffic over standard IP or Ethernet networks. iSCSI carries SCSI storage commands over IP; it should run on an isolated storage network with CHAP authentication and, where needed, IPsec. VoIP carries voice using SIP for signalling and RTP for media; protect it with SIP over TLS, SRTP and voice VLANs. InfiniBand over Ethernet (RoCE, RDMA over converged Ethernet) gives low-latency memory access between servers for storage and high-performance and AI computing, so the fabric must be isolated because RDMA bypasses much of the host's normal protection. Compute Express Link (CXL) is a cache-coherent interconnect over PCIe linking CPUs, memory and accelerators, which extends the trust boundary to pooled memory devices.",
+      "The common theme: convergence saves cost but puts sensitive traffic on shared infrastructure, so isolate it, authenticate endpoints and encrypt where supported. Fibre Channel over Ethernet (FCoE) is an older example of the same idea."
+     ]
+    },
+    {
+     "heading": "Transport architecture",
+     "topic": "Transport architecture: topology, data/control/management planes, switching modes",
+     "body": [
+      "Topologies: bus (one shared cable, a single break stops everything), star (central switch; most common LAN design, the switch is a single point of failure), ring (token passing or dual rings for resilience), mesh (full or partial; highly resilient and expensive), and hybrids such as tree and spine-leaf in data centres.",
+      "Network devices have three planes: the data plane forwards traffic, the control plane decides where it goes (routing protocols, spanning tree), and the management plane configures and monitors the device (SSH, SNMP, APIs). Protect the control plane with routing authentication and control-plane policing, and the management plane by putting it on a separate, restricted network.",
+      "Switching modes: store-and-forward receives the whole frame and checks it before forwarding (catches errors, slightly slower); cut-through forwards as soon as it reads the destination address (fastest, forwards bad frames); fragment-free reads the first 64 bytes to filter collision fragments."
+     ]
+    },
+    {
+     "heading": "Performance metrics",
+     "topic": "Performance metrics: bandwidth, latency, jitter, throughput, SNR",
+     "body": [
+      "Bandwidth is the link's capacity; throughput is the data actually delivered; latency is the delay from sender to receiver; jitter is variation in latency, which harms voice and video; signal-to-noise ratio (SNR) compares wanted signal to background noise, and a low SNR means errors and retransmissions, especially on wireless. Security cares because availability is a security objective: a DDoS shows up first as lost throughput and rising latency, and baselines make anomalies visible."
+     ]
+    },
+    {
+     "heading": "Traffic flows",
+     "topic": "Traffic flows: north-south, east-west",
+     "body": [
+      "North-south traffic crosses the boundary between the data centre or cloud and the outside (users, internet, branches). East-west traffic moves between servers or workloads inside. Traditional perimeter firewalls inspect north-south traffic well and east-west traffic poorly, which is how attackers move laterally after the first foothold. Micro-segmentation and internal monitoring address east-west risk."
+     ]
+    },
+    {
+     "heading": "Physical segmentation",
+     "topic": "Physical segmentation: in-band, out-of-band, air gap",
+     "body": [
+      "In-band management sends management traffic over the same network as user data; it is cheaper but if the network is down or compromised, so is management. Out-of-band management uses a separate network or console path (serial console servers, dedicated management LAN, cellular modems) so administrators can reach devices during an outage or attack. An air gap means no network connection at all, used for the most critical systems; it is undermined by removable media, maintenance laptops and hidden wireless or cellular modules, so it needs media controls and regular verification."
+     ]
+    },
+    {
+     "heading": "Logical segmentation",
+     "topic": "Logical segmentation: VLAN, VPN, VRF, virtual domains",
+     "body": [
+      "VLANs separate broadcast domains on shared switches at layer 2; traffic between VLANs must pass a router or firewall where policy applies. Harden them by disabling dynamic trunking, setting the native VLAN to an unused one, and pruning trunks. VPNs create encrypted tunnels across untrusted networks. Virtual routing and forwarding (VRF) gives multiple separate routing tables on one router, so tenants or zones cannot route to each other. Virtual domains (virtual systems or contexts) split one firewall into several logical firewalls with separate policies and administrators."
+     ]
+    },
+    {
+     "heading": "Micro-segmentation and zero trust networking",
+     "topic": "Micro-segmentation and zero trust networking",
+     "body": [
+      "Micro-segmentation applies policy down to individual workloads, often through host-based or hypervisor-based firewalls driven by identity and labels rather than IP addresses. Zero trust networking (NIST SP 800-207) removes implicit trust based on network location: every request is authenticated, authorised and encrypted based on identity, device health and context, through a policy decision point and policy enforcement points. Zero trust network access (ZTNA) gives users access to specific applications rather than to the whole network, unlike a traditional VPN."
+     ]
+    },
+    {
+     "heading": "Edge networks",
+     "topic": "Edge networks: ingress, egress, peering",
+     "body": [
+      "Ingress filtering controls what enters (block spoofed source addresses, unused ports, known-bad sources); egress filtering controls what leaves (stops malware calling home and data exfiltration, and stops your network being used to attack others). BCP 38 recommends that providers filter spoofed source addresses at the edge. Peering connects networks directly (private interconnects or internet exchange points) to cut latency and cost; secure it with BGP authentication, prefix filtering and RPKI route origin validation to prevent route hijacks and leaks."
+     ]
+    },
+    {
+     "heading": "Wireless",
+     "topic": "Wireless: Bluetooth, Wi-Fi, Zigbee, satellite",
+     "body": [
+      "Wi-Fi (IEEE 802.11): use WPA3 (SAE replaces the pre-shared key handshake and resists offline dictionary attacks) or at least WPA2-AES; WEP and WPA-TKIP are broken. Enterprise mode uses 802.1X with a RADIUS server and per-user credentials or certificates; personal mode uses a shared passphrase. Threats include rogue access points, evil twins, deauthentication attacks and weak passphrases; wireless intrusion prevention, certificate validation on clients and guest network isolation help. Hiding the SSID and MAC filtering are weak controls.",
+      "Bluetooth: attacks include bluejacking (unsolicited messages), bluesnarfing (data theft) and bluebugging (device control); keep devices non-discoverable, patched and paired securely. Zigbee (IEEE 802.15.4) is a low-power mesh protocol for IoT and building systems with AES-128, whose security depends on key handling during joining. Satellite links give coverage where terrestrial links do not; geostationary satellites add about 600 ms round-trip latency, low earth orbit constellations far less; traffic should be encrypted end to end because the provider and the radio path are outside your control."
+     ]
+    },
+    {
+     "heading": "Cellular",
+     "topic": "Cellular: 4G, 5G",
+     "body": [
+      "4G LTE gives mutual authentication between device and network and encryption over the air, though downgrade attacks to 2G and IMSI catchers remain risks. 5G strengthens identity privacy by concealing the permanent subscriber identifier (SUCI), adds network slicing (logical networks with different characteristics on shared infrastructure), and moves to a service-based core built on cloud technology. Private 5G is used in warehouses and factories. Treat cellular as an untrusted transport: encrypt application traffic and manage devices."
+     ]
+    },
+    {
+     "heading": "Content delivery networks",
+     "topic": "Content delivery networks (CDN)",
+     "body": [
+      "A CDN caches and serves content from edge locations close to users, improving performance and absorbing DDoS traffic; many add web application firewall and bot protection. Risks: the CDN terminates TLS, so it sees your traffic and holds your certificates; origin servers must accept traffic only from the CDN, or attackers will bypass it; and misconfigured caching can serve private content to the wrong user."
+     ]
+    },
+    {
+     "heading": "Software-defined networking",
+     "topic": "Software-defined networking: APIs, SD-WAN, NFV",
+     "body": [
+      "SDN separates the control plane from the data plane: a central controller programs the switches through southbound APIs (such as OpenFlow), and applications program the controller through northbound APIs. This gives central, automatable policy, but the controller becomes a high-value target; protect it and its APIs with strong authentication, authorisation and logging.",
+      "SD-WAN applies SDN to branch connectivity: it combines links (fibre, broadband, LTE, satellite), steers traffic by application and link quality, and manages policy centrally, often with built-in encryption. Network functions virtualisation (NFV) runs firewalls, routers and load balancers as software on standard servers. Secure access service edge (SASE) combines SD-WAN with cloud-delivered security."
+     ]
+    },
+    {
+     "heading": "Virtual private cloud",
+     "topic": "Virtual private cloud (VPC)",
+     "body": [
+      "A VPC is a logically isolated network in a public cloud, with your own address ranges, subnets, route tables, gateways and security controls (security groups at the instance level, network ACLs at the subnet level). Keep databases and back-end services in private subnets with no direct internet route, use private endpoints for cloud services, log flows, and control peering and transit gateways tightly. Most cloud network incidents come from misconfiguration, such as a security group open to 0.0.0.0/0."
+     ]
+    },
+    {
+     "heading": "Network monitoring and management",
+     "topic": "Network monitoring and management: observability, shaping, capacity, faults",
+     "body": [
+      "Observability combines metrics, logs, flows (NetFlow, IPFIX) and traces to understand behaviour, not just up or down status. Traffic shaping and quality of service prioritise critical traffic such as POS payments and voice. Capacity management watches trends to add capacity before saturation. Fault management detects, isolates and fixes failures, using SNMPv3 traps, syslog and alerts. All of it depends on accurate time (NTP) and protected management traffic."
+     ]
+    },
+    {
+     "heading": "Software-defined security",
+     "topic": "Software-defined security",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "Software-defined security, named in the 2027 outline, defines and enforces security controls in software and policy rather than in fixed appliances: firewall rules, segmentation, access and inspection are expressed as code, deployed through APIs and adjusted automatically as workloads appear, move or disappear. Examples include identity-based micro-segmentation, cloud security groups managed by infrastructure as code, and security service edge policies. Benefits are consistency and speed; risks are that a single bad policy push spreads everywhere and that the orchestration platform becomes a critical asset, so policy changes need review, testing and version control."
+     ]
+    }
+   ],
+   "diagrams": [
+    {
+     "type": "layers",
+     "title": "The OSI model",
+     "caption": "Tap a layer for its devices and attacks. Order challenge: from layer 7 down to layer 1.",
+     "ordered": true,
+     "pyramid": false,
+     "layers": [
+      {
+       "label": "7 Application",
+       "sub": "HTTP, DNS, SMTP",
+       "detail": "Application gateways, web application firewalls, proxies. Attacks: injection, phishing payloads."
+      },
+      {
+       "label": "6 Presentation",
+       "sub": "Encoding, compression, encryption",
+       "detail": "Data formats and translation. TLS is often placed here on the exam."
+      },
+      {
+       "label": "5 Session",
+       "sub": "Session set-up and teardown",
+       "detail": "Session management. Attacks: session hijacking."
+      },
+      {
+       "label": "4 Transport",
+       "sub": "TCP, UDP, ports",
+       "detail": "Segments. Attacks: SYN floods, port scans. Stateful firewalls track these sessions."
+      },
+      {
+       "label": "3 Network",
+       "sub": "IP, ICMP, IPsec, routers",
+       "detail": "Packets. Attacks: IP spoofing, route hijacking. Packet filters and IPsec work here."
+      },
+      {
+       "label": "2 Data Link",
+       "sub": "MAC, ARP, switches, VLANs",
+       "detail": "Frames. Attacks: ARP spoofing, MAC flooding, VLAN hopping. Controls: port security, 802.1X, DAI."
+      },
+      {
+       "label": "1 Physical",
+       "sub": "Cables, radio, hubs",
+       "detail": "Bits. Attacks: wiretapping, jamming, cutting cables. Controls: physical security, shielding, fibre."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "IPsec: AH versus ESP",
+     "caption": "Tap each for what it protects.",
+     "columns": [
+      {
+       "label": "AH",
+       "points": [
+        "Integrity and origin authentication",
+        "No confidentiality",
+        "Breaks with NAT"
+       ],
+       "detail": "Authenticates the payload and parts of the IP header, so address translation invalidates it."
+      },
+      {
+       "label": "ESP",
+       "points": [
+        "Confidentiality and integrity",
+        "Used by most VPNs",
+        "Works with NAT traversal"
+       ],
+       "detail": "Encrypts the payload; in tunnel mode it hides the original packet entirely."
+      }
+     ]
+    },
+    {
+     "type": "hub",
+     "title": "Ways to segment a network",
+     "caption": "Tap each for what it separates.",
+     "centre": "Segmentation",
+     "centreDetail": "Limits who can reach what, shrinks the blast radius and reduces audit scope (for example the PCI DSS cardholder data environment).",
+     "spokes": [
+      {
+       "label": "VLAN",
+       "detail": "Separate layer 2 broadcast domains on shared switches; traffic between them passes a firewall."
+      },
+      {
+       "label": "VRF",
+       "detail": "Separate routing tables on one router so zones cannot route to each other."
+      },
+      {
+       "label": "VPN",
+       "detail": "Encrypted tunnel across an untrusted network."
+      },
+      {
+       "label": "Virtual firewall domains",
+       "detail": "One firewall split into independent logical firewalls."
+      },
+      {
+       "label": "Micro-segmentation",
+       "detail": "Policy per workload, usually by identity or label."
+      },
+      {
+       "label": "Out-of-band",
+       "detail": "A separate path for management, reachable when the main network is down."
+      },
+      {
+       "label": "Air gap",
+       "detail": "No network connection at all; watch removable media."
+      }
+     ]
+    }
+   ],
+   "examiner": {
+    "tests": [
+     "Place a device, protocol or attack on the correct OSI layer.",
+     "AH versus ESP, transport versus tunnel mode.",
+     "Choose the segmentation method for a requirement.",
+     "North-south versus east-west and how to control lateral movement.",
+     "Ingress versus egress filtering and what each stops.",
+     "SDN planes and why the controller is a critical asset."
+    ],
+    "traps": [
+     {
+      "trap": "NAT provides security equivalent to a firewall.",
+      "truth": "NAT hides addresses as a side effect. It is not an access control policy and offers no inspection."
+     },
+     {
+      "trap": "AH encrypts the payload.",
+      "truth": "AH gives integrity and authentication only. ESP gives confidentiality."
+     },
+     {
+      "trap": "VLANs on their own isolate sensitive systems.",
+      "truth": "VLANs separate broadcast domains; you need filtering between them and hardened trunks to prevent hopping."
+     },
+     {
+      "trap": "Egress filtering only matters for bandwidth.",
+      "truth": "Egress filtering stops command-and-control, data exfiltration and your network being used to attack others."
+     },
+     {
+      "trap": "IPv6 is not in use if we never configured it.",
+      "truth": "Hosts often enable IPv6 by default, creating unmonitored paths. Control or disable it deliberately."
+     },
+     {
+      "trap": "A VPN gives zero trust access.",
+      "truth": "A traditional VPN puts the user on the network. ZTNA grants access to specific applications per request."
+     }
+    ],
+    "mindset": "Draw the path, mark the trust boundaries, and put a control where traffic crosses them. Prefer designs that limit reach (segmentation, least privilege on the network) over designs that rely on detecting abuse after the fact."
+   },
+   "memory": "OSI 1 to 7: Please Do Not Throw Sausage Pizza Away. AH = Authentication Header only; ESP = Encrypts Secret Payload.",
+   "recall": [
+    {
+     "q": "At which OSI layer do switches, MAC addresses and ARP work?",
+     "a": "Layer 2, Data Link."
+    },
+    {
+     "q": "Which IPsec protocol gives confidentiality?",
+     "a": "ESP (Encapsulating Security Payload)."
+    },
+    {
+     "q": "IPsec tunnel versus transport mode?",
+     "a": "Tunnel wraps the whole original packet (gateway to gateway); transport protects only the payload (host to host)."
+    },
+    {
+     "q": "Which IP communication type does IPv6 not have?",
+     "a": "Broadcast; IPv6 uses multicast instead."
+    },
+    {
+     "q": "What is east-west traffic?",
+     "a": "Traffic between servers or workloads inside a data centre or cloud."
+    },
+    {
+     "q": "What does VRF provide?",
+     "a": "Separate routing tables on one router, isolating zones or tenants at layer 3."
+    },
+    {
+     "q": "What is jitter?",
+     "a": "Variation in latency, which degrades voice and video."
+    },
+    {
+     "q": "Which SDN API faces the switches?",
+     "a": "The southbound API (for example OpenFlow)."
+    },
+    {
+     "q": "Which switching mode is fastest but forwards damaged frames?",
+     "a": "Cut-through."
+    },
+    {
+     "q": "Why must origin servers accept traffic only from the CDN?",
+     "a": "Otherwise attackers can bypass the CDN's DDoS and WAF protection by hitting the origin directly."
+    }
+   ],
+   "board": {
+    "title": "The flat retail network",
+    "brief": "A national retailer runs one flat network per branch: tills, back-office PCs, CCTV, guest Wi-Fi and the branch server share the same subnet, connected to head office over SD-WAN. A PCI DSS assessment is due and an attacker recently reached a till from a compromised back-office PC.",
+    "stages": [
+     {
+      "prompt": "What is the most important architectural change?",
+      "options": [
+       {
+        "text": "Segment by trust: POS in its own zone, allowing only required flows",
+        "verdict": "best",
+        "feedback": "Segmentation limits lateral movement and shrinks the PCI DSS cardholder data environment."
+       },
+       {
+        "text": "Install antivirus on every till and back-office PC across all the branches",
+        "verdict": "defensible",
+        "feedback": "Endpoint protection helps, but leaves every device able to reach every other device."
+       },
+       {
+        "text": "Replace the SD-WAN with MPLS circuits from a single provider for every branch",
+        "verdict": "wrong",
+        "feedback": "Changes the transport but not the flat branch network where the attack happened."
+       },
+       {
+        "text": "Hide the guest Wi-Fi SSID so that customers cannot see it",
+        "verdict": "wrong",
+        "feedback": "Hiding an SSID is trivial to defeat and does not separate the networks."
+       }
+      ]
+     },
+     {
+      "prompt": "The network team proposes VLANs for POS, office, CCTV and guest. What else is needed for the VLANs to be an effective control?",
+      "options": [
+       {
+        "text": "Nothing; VLANs alone isolate the traffic",
+        "verdict": "wrong",
+        "feedback": "Without inter-VLAN filtering and hardened trunks, VLANs do not enforce policy."
+       },
+       {
+        "text": "Deny-by-default firewall rules between VLANs, and hardened trunks",
+        "verdict": "best",
+        "feedback": "Policy where zones meet, plus protection against VLAN hopping, makes segmentation real."
+       },
+       {
+        "text": "Put each VLAN on a different IP subnet so routing keeps them apart",
+        "verdict": "defensible",
+        "feedback": "Separate subnets are normal practice, but routing between them still needs filtering."
+       },
+       {
+        "text": "Give each branch a separate internet line for each VLAN",
+        "verdict": "wrong",
+        "feedback": "Costly and unnecessary; it adds links rather than controlling flows between zones."
+       }
+      ]
+     },
+     {
+      "prompt": "How should network devices in the branches be administered after the change?",
+      "options": [
+       {
+        "text": "From any head-office PC using Telnet, which is simple for the helpdesk to use",
+        "verdict": "wrong",
+        "feedback": "Telnet is clear text, and any PC becomes a path to the network core."
+       },
+       {
+        "text": "Over SSH from a dedicated management network or jump host, with MFA and logging",
+        "verdict": "best",
+        "feedback": "Separates the management plane, encrypts it and makes every change accountable."
+       },
+       {
+        "text": "Over SSH from the network team's own laptops on the office VLAN",
+        "verdict": "defensible",
+        "feedback": "Encrypted, but the management plane still shares the user network."
+       },
+       {
+        "text": "Through the vendor's cloud portal with one shared admin account for the whole team",
+        "verdict": "wrong",
+        "feedback": "Shared accounts remove accountability and the portal becomes a single point of compromise."
+       }
+      ]
+     }
+    ],
+    "debrief": "Segment by trust and enforce policy where zones meet; VLANs need firewalls and hardened trunks to mean anything. Keep the management plane separate, encrypted and accountable."
+   }
+  },
+  {
+   "id": "4.2",
+   "title": "Securing network components",
+   "hook": "The network is only as trustworthy as its parts: the power and support behind the kit, the cables and radio that carry the signal, the gate that decides which devices may join, and the endpoints at each end.",
+   "sections": [
+    {
+     "heading": "Operating infrastructure",
+     "topic": "Operating infrastructure: redundant power, warranty, support",
+     "body": [
+      "Network devices need the same resilience thinking as servers: dual power supplies on separate feeds, UPS for switches and routers (a till with power but no switch is still down), redundant links and devices where the business impact justifies it, and environmental monitoring in wiring closets.",
+      "Warranty and support are security controls. A device out of vendor support no longer receives security patches, so its vulnerabilities stay open. Track end-of-sale and end-of-support dates in the asset inventory, keep spares or advance replacement contracts for critical sites, and plan refresh budgets before support ends."
+     ]
+    },
+    {
+     "heading": "Transmission media",
+     "topic": "Transmission media: physical security, signal quality",
+     "body": [
+      "Copper twisted pair (unshielded or shielded) is cheap and common but radiates signals, is affected by electromagnetic interference and crosstalk, and is easy to tap; runs are limited to about 100 m for Ethernet. Coaxial cable resists interference better. Fibre optic cable carries light, is immune to electromagnetic interference, emits nothing measurable, is hard to tap without detection and supports long distances, which makes it the choice for backbones and high-security links. Wireless is the easiest to intercept and jam, so it relies on encryption and authentication.",
+      "Protect cable runs physically (conduit, locked closets, no exposed cabling in public areas), and watch signal quality: attenuation over distance, crosstalk, interference and low signal-to-noise ratio cause errors that degrade availability. Shielding and TEMPEST controls reduce emanations for sensitive environments."
+     ]
+    },
+    {
+     "heading": "Network access control (NAC)",
+     "topic": "Network access control (NAC), physical and virtual",
+     "body": [
+      "NAC decides whether a device may join the network and which part it may reach. IEEE 802.1X provides port-based authentication with three roles: the supplicant (the device), the authenticator (the switch or wireless access point) and the authentication server (usually RADIUS), using EAP methods such as EAP-TLS with certificates. Devices that cannot do 802.1X (printers, cameras, tills) may use MAC authentication bypass, which is weaker because MAC addresses can be spoofed, so put them in restricted VLANs.",
+      "Posture assessment checks device health (patch level, endpoint protection running, encryption) before granting access, and can quarantine non-compliant devices to a remediation network. Pre-admission NAC checks before access; post-admission NAC keeps monitoring and can remove access. Virtual NAC applies the same idea in virtualised and cloud environments: virtual switches, security groups and identity-aware proxies decide which workloads and users may connect."
+     ]
+    },
+    {
+     "heading": "Host-based endpoint security",
+     "topic": "Host-based endpoint security",
+     "body": [
+      "Endpoints are where users and attackers meet. Host-based controls include endpoint detection and response (EDR), host firewalls, host intrusion prevention, application allow-listing, disk encryption, secure configuration baselines (for example CIS Benchmarks), patch management, removal of local administrator rights, and device control for removable media. Mobile devices are managed through mobile device management or unified endpoint management.",
+      "On the network side, endpoint health feeds NAC and zero trust decisions, and endpoint telemetry feeds the SIEM. A host firewall also limits east-west movement even inside a segment."
+     ]
+    }
+   ],
+   "diagrams": [
+    {
+     "type": "flow",
+     "title": "802.1X with posture checking",
+     "caption": "Tap each step. Order challenge: from plugging in to ongoing monitoring.",
+     "ordered": true,
+     "steps": [
+      {
+       "label": "Device connects",
+       "sub": "Port or SSID",
+       "detail": "The switch or access point allows only authentication traffic (EAP) at first."
+      },
+      {
+       "label": "Supplicant authenticates",
+       "sub": "EAP via the authenticator",
+       "detail": "The device presents credentials or a certificate; the authenticator relays them."
+      },
+      {
+       "label": "RADIUS decides",
+       "sub": "Authentication server",
+       "detail": "Checks identity against the directory and policy, then answers accept or reject."
+      },
+      {
+       "label": "Posture check",
+       "sub": "Patches, EDR, encryption",
+       "detail": "Non-compliant devices go to a remediation network."
+      },
+      {
+       "label": "Authorise",
+       "sub": "VLAN or access list",
+       "detail": "The device is placed in the zone its role allows."
+      },
+      {
+       "label": "Monitor",
+       "sub": "Post-admission",
+       "detail": "Changes in behaviour or health can trigger re-authentication or quarantine."
+      }
+     ]
+    },
+    {
+     "type": "matrix",
+     "title": "Transmission media compared",
+     "caption": "Test me hides the cells.",
+     "corner": "Medium",
+     "cols": [
+      "Interference",
+      "Tapping risk"
+     ],
+     "rows": [
+      {
+       "label": "Twisted pair",
+       "cells": [
+        "Susceptible (shielding helps)",
+        "Easy to tap; radiates"
+       ],
+       "detail": "Most LAN cabling; about 100 m per Ethernet run."
+      },
+      {
+       "label": "Coaxial",
+       "cells": [
+        "More resistant",
+        "Can be tapped"
+       ],
+       "detail": "Older networks, cable broadband, CCTV."
+      },
+      {
+       "label": "Fibre optic",
+       "cells": [
+        "Immune to EMI",
+        "Hard to tap unnoticed"
+       ],
+       "detail": "Backbones and high-security links; long distances."
+      },
+      {
+       "label": "Wireless",
+       "cells": [
+        "Jamming and noise",
+        "Interception from a distance"
+       ],
+       "detail": "Relies on strong encryption and authentication."
+      }
+     ]
+    }
+   ],
+   "examiner": {
+    "tests": [
+     "The three 802.1X roles and what each does.",
+     "Why fibre is preferred for sensitive and long links.",
+     "MAC authentication bypass and its weakness.",
+     "End-of-support equipment as a security risk.",
+     "Which endpoint control fits a given threat."
+    ],
+    "traps": [
+     {
+      "trap": "The switch is the authentication server in 802.1X.",
+      "truth": "The switch is the authenticator; it relays EAP to the authentication server, usually RADIUS."
+     },
+     {
+      "trap": "MAC filtering is strong device authentication.",
+      "truth": "MAC addresses are easily spoofed. Use certificates where possible, and restrict MAB devices."
+     },
+     {
+      "trap": "Warranty and support are procurement issues, not security.",
+      "truth": "Unsupported devices get no security patches; support status is a risk to track."
+     },
+     {
+      "trap": "Fibre cannot be tapped.",
+      "truth": "It is hard to tap without detection, not impossible. Physical protection still matters."
+     },
+     {
+      "trap": "Posture checking once at connection is enough.",
+      "truth": "Health changes after admission. Post-admission monitoring catches devices that become non-compliant."
+     }
+    ],
+    "mindset": "Every component must be supported, physically protected and admitted on evidence. When a device cannot prove who it is, limit where it can go."
+   },
+   "memory": "802.1X roles: Supplicant asks, Authenticator relays, Server decides (SAS). Fibre: no glow, no leak.",
+   "recall": [
+    {
+     "q": "Name the three 802.1X roles.",
+     "a": "Supplicant, authenticator and authentication server."
+    },
+    {
+     "q": "Which EAP method uses certificates on both sides?",
+     "a": "EAP-TLS."
+    },
+    {
+     "q": "What is MAC authentication bypass, and its weakness?",
+     "a": "Admitting devices by MAC address when they cannot do 802.1X; MAC addresses can be spoofed."
+    },
+    {
+     "q": "Why is fibre preferred for sensitive links?",
+     "a": "Immune to EMI, no measurable emanations, hard to tap unnoticed, long distances."
+    },
+    {
+     "q": "What is posture assessment?",
+     "a": "Checking device health (patches, EDR, encryption) before or during network access."
+    },
+    {
+     "q": "Why is end of support a security issue?",
+     "a": "The vendor stops releasing security patches, so vulnerabilities stay open."
+    },
+    {
+     "q": "Typical maximum Ethernet run on twisted pair?",
+     "a": "About 100 metres."
+    }
+   ],
+   "board": {
+    "title": "The unknown device",
+    "brief": "Monitoring flags an unknown mini-PC plugged into a meeting-room network port at head office. It has been sending traffic to an external address for two days. The ports in meeting rooms are live and unauthenticated.",
+    "stages": [
+     {
+      "prompt": "What do you do first?",
+      "options": [
+       {
+        "text": "Unplug it and wipe it immediately",
+        "verdict": "wrong",
+        "feedback": "Destroys evidence and tells you nothing about what it reached or took."
+       },
+       {
+        "text": "Isolate the port and preserve the device and logs",
+        "verdict": "best",
+        "feedback": "Stops further harm while keeping the evidence needed to understand the incident."
+       },
+       {
+        "text": "Leave it running and watch it quietly for another week to learn more",
+        "verdict": "defensible",
+        "feedback": "Monitoring can have value, but two days of exfiltration already justifies containment."
+       },
+       {
+        "text": "Email all staff to ask who plugged a device into the meeting room",
+        "verdict": "wrong",
+        "feedback": "Alerts any insider involved and does not contain the threat."
+       }
+      ]
+     },
+     {
+      "prompt": "Which control would have stopped the device joining the network?",
+      "options": [
+       {
+        "text": "802.1X on all access ports with certificate-based authentication",
+        "verdict": "best",
+        "feedback": "Unknown devices fail authentication and get no network access."
+       },
+       {
+        "text": "A policy forbidding personal devices on the network",
+        "verdict": "defensible",
+        "feedback": "Sets the rule, but a policy alone does not stop a determined attacker."
+       },
+       {
+        "text": "Stronger passwords for user accounts across the whole organisation",
+        "verdict": "wrong",
+        "feedback": "The device did not need a user password to reach the network."
+       },
+       {
+        "text": "More CCTV coverage inside the meeting rooms and the corridors leading to them",
+        "verdict": "wrong",
+        "feedback": "May identify who did it afterwards, but does not prevent the connection."
+       }
+      ]
+     },
+     {
+      "prompt": "Some printers and room-booking screens cannot do 802.1X. How do you handle them?",
+      "options": [
+       {
+        "text": "Leave their ports open, since they are only printers",
+        "verdict": "wrong",
+        "feedback": "Open ports are exactly the gap the attacker used."
+       },
+       {
+        "text": "MAC bypass into a restricted VLAN with only the services they need",
+        "verdict": "best",
+        "feedback": "Accepts the weaker authentication but limits what a spoofed device could reach."
+       },
+       {
+        "text": "Replace every device that cannot do 802.1X before rolling out NAC to any of the ports",
+        "verdict": "defensible",
+        "feedback": "The strongest end state, but delays protection for everything else."
+       },
+       {
+        "text": "Use MAC bypass and put them on the normal office VLAN",
+        "verdict": "wrong",
+        "feedback": "A spoofed MAC would give an attacker full office network access."
+       }
+      ]
+     }
+    ],
+    "debrief": "Contain and preserve before you investigate. Authenticate every port, and where a device cannot prove its identity, limit its reach rather than leave the door open."
+   }
+  },
+  {
+   "id": "4.3",
+   "title": "Secure communication channels",
+   "hook": "People talk, meet, work from home, administer systems and let suppliers in. Each is a channel into the organisation, and each needs identity, encryption and a limit on reach.",
+   "sections": [
+    {
+     "heading": "Voice, video and collaboration",
+     "topic": "Voice, video and collaboration",
+     "body": [
+      "VoIP uses SIP for call signalling and RTP for media. Threats include eavesdropping, caller ID spoofing (vishing), toll fraud through compromised PBXs, and denial of service. Controls: SIP over TLS and SRTP for media, voice VLANs, hardened and patched PBX and session border controllers, and toll-fraud monitoring.",
+      "Collaboration platforms (Teams, Zoom, Webex, Slack) carry meetings, chat and files. Risks include meeting bombing, uninvited guests, data leakage through file sharing and external access, recording and retention issues, and malicious links in chat. Controls: authenticated meetings and lobbies, external access and guest policies, data loss prevention and retention policies, end-to-end encryption where needed, and training against deepfake voice and video impersonation."
+     ]
+    },
+    {
+     "heading": "Remote access for network administration",
+     "topic": "Remote access for network administration",
+     "body": [
+      "Administrative access is the most valuable remote access. Route it through a hardened jump host or bastion, or a privileged access management (PAM) platform, with MFA, just-in-time elevation, session recording and full logging. Use encrypted protocols (SSH, RDP over TLS with network level authentication, HTTPS), keep management interfaces off the internet and off user networks, and use out-of-band access for recovery when the main network is down. Privileged access workstations keep admin sessions away from email and browsing."
+     ]
+    },
+    {
+     "heading": "Remote working",
+     "topic": "Remote working",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "Remote working, named in the 2027 outline, extends the organisation into homes, cafes and hotels. Risks include untrusted home networks and routers, shared family devices, shoulder surfing, lost devices, and staff working around controls. Controls: managed and encrypted devices, ZTNA or VPN with MFA, endpoint protection and patching regardless of location, cloud security controls that follow the user, clear policy on personal devices and printing, privacy-aware monitoring, and training. Consider legal issues such as working from another country, data residency and employee privacy."
+     ]
+    },
+    {
+     "heading": "Data communications: backhaul and satellite",
+     "topic": "Data communications: backhaul, satellite",
+     "body": [
+      "Backhaul is the link carrying traffic from edge sites (branches, cell towers, wireless access points) back to the core network or data centre. Branch backhaul over provider MPLS, broadband, LTE or satellite should be treated as untrusted: encrypt it (IPsec, SD-WAN tunnels) and plan diversity so one provider or route failure does not cut the site off.",
+      "Satellite links (geostationary or low earth orbit) give coverage and a diverse path where fibre is unavailable or unreliable. Consider latency for real-time traffic, weather effects, provider terms and jurisdiction, and encryption over the link, and manage the terminals like any other network device."
+     ]
+    },
+    {
+     "heading": "Third-party connectivity",
+     "topic": "Third-party connectivity: telecom providers, hardware support",
+     "body": [
+      "Telecom providers carry your traffic and manage some of your devices; contracts should set service levels, incident notification, security obligations and the right to audit, and you should encrypt traffic over their networks. Hardware and software support suppliers often need remote access to your systems: give it through a brokered, time-limited, MFA-protected and recorded channel, approved per session, limited to the systems they support, never through always-on VPNs or shared accounts.",
+      "Interconnections with partners should be documented in an interconnection security agreement or equivalent, with a memorandum of understanding where appropriate, defining the data flows, controls, contacts and how the link will be ended."
+     ]
+    }
+   ],
+   "diagrams": [
+    {
+     "type": "compare",
+     "title": "Remote access options",
+     "caption": "Tap each for when it fits.",
+     "columns": [
+      {
+       "label": "Traditional VPN",
+       "points": [
+        "User joins the network",
+        "Broad reach once connected",
+        "Needs MFA and segmentation"
+       ],
+       "detail": "Familiar and widely supported, but grants network-level access."
+      },
+      {
+       "label": "ZTNA",
+       "points": [
+        "Access per application",
+        "Identity and device checked each time",
+        "Network hidden from users"
+       ],
+       "detail": "The zero trust pattern for user access; reduces lateral movement."
+      },
+      {
+       "label": "Jump host or PAM",
+       "points": [
+        "Admin and supplier access",
+        "MFA, approval, recording",
+        "Single controlled path"
+       ],
+       "detail": "For privileged and third-party sessions where accountability matters."
+      },
+      {
+       "label": "Out-of-band",
+       "points": [
+        "Separate path",
+        "Works during outages",
+        "Tightly restricted"
+       ],
+       "detail": "Console or cellular access for recovery when the main network fails."
+      }
+     ]
+    },
+    {
+     "type": "hub",
+     "title": "Securing a supplier connection",
+     "caption": "Tap each control.",
+     "centre": "Supplier access",
+     "centreDetail": "Give suppliers only the access they need, only when they need it, and record what they do.",
+     "spokes": [
+      {
+       "label": "Contract",
+       "detail": "Security obligations, breach notification and right to audit."
+      },
+      {
+       "label": "Identity",
+       "detail": "Named individual accounts with MFA; no shared logins."
+      },
+      {
+       "label": "Approval",
+       "detail": "Access enabled per session or change, then disabled."
+      },
+      {
+       "label": "Brokered path",
+       "detail": "Through a jump host or PAM in a DMZ, not direct into the network."
+      },
+      {
+       "label": "Least privilege",
+       "detail": "Only the systems they support."
+      },
+      {
+       "label": "Recording",
+       "detail": "Sessions logged and recorded for review."
+      }
+     ]
+    }
+   ],
+   "examiner": {
+    "tests": [
+     "Secure options for VoIP signalling and media.",
+     "The right path for privileged and supplier remote access.",
+     "VPN versus ZTNA.",
+     "Treating provider and backhaul links as untrusted.",
+     "Remote working controls and their legal side (2027)."
+    ],
+    "traps": [
+     {
+      "trap": "A provider's MPLS network is private, so encryption is unnecessary.",
+      "truth": "You do not control the provider's network. Encrypt sensitive traffic across it."
+     },
+     {
+      "trap": "An always-on VPN for the support vendor is efficient and acceptable.",
+      "truth": "Always-on third-party access breaks least privilege. Broker, time-limit, approve and record it."
+     },
+     {
+      "trap": "SRTP protects call set-up.",
+      "truth": "SRTP protects the media; SIP over TLS protects signalling. You need both."
+     },
+     {
+      "trap": "Remote working security is only about the VPN.",
+      "truth": "It also covers devices, home networks, physical privacy, data handling, monitoring and law."
+     },
+     {
+      "trap": "Administrators should use their everyday laptops for admin sessions.",
+      "truth": "Use privileged access workstations or hardened jump hosts, separate from email and browsing."
+     }
+    ],
+    "mindset": "For each channel, name who is on the other end, prove their identity, encrypt the path you do not own, and give access to what they need rather than to the network."
+   },
+   "memory": "VoIP: SIP signals, RTP talks; secure both (SIP-TLS + SRTP). Supplier access: Contract, Identity, Approval, Broker, Least privilege, Record.",
+   "recall": [
+    {
+     "q": "Which protocol carries VoIP media, and its secure version?",
+     "a": "RTP; SRTP."
+    },
+    {
+     "q": "How should a hardware supplier get remote support access?",
+     "a": "Brokered, time-limited, MFA-protected and recorded access, approved per session and limited to their systems."
+    },
+    {
+     "q": "What is backhaul?",
+     "a": "The link carrying traffic from edge sites back to the core network."
+    },
+    {
+     "q": "Key difference between a VPN and ZTNA?",
+     "a": "A VPN gives network-level access; ZTNA gives per-application access based on identity and device each time."
+    },
+    {
+     "q": "What document governs a partner network interconnection?",
+     "a": "An interconnection security agreement (with an MOU where appropriate)."
+    },
+    {
+     "q": "Why use out-of-band management?",
+     "a": "To reach and recover devices when the main network is down or compromised."
+    },
+    {
+     "q": "Name two remote working risks beyond the network link.",
+     "a": "Shared or lost devices and shoulder surfing (also untrusted home routers, data residency)."
+    }
+   ],
+   "board": {
+    "title": "The POS support contract",
+    "brief": "Your POS supplier's support team needs to reach branch servers to fix faults. Today they use a shared remote-control account that is permanently enabled, and branch managers give out the password over the phone. Branches connect over broadband and satellite backup links.",
+    "stages": [
+     {
+      "prompt": "What is the core problem with the current arrangement?",
+      "options": [
+       {
+        "text": "The remote-control tool is not the most modern product on the market",
+        "verdict": "wrong",
+        "feedback": "The product is not the issue; the access model is."
+       },
+       {
+        "text": "Permanent, shared, uncontrolled third-party access with no accountability",
+        "verdict": "best",
+        "feedback": "Least privilege, identity and accountability are all missing."
+       },
+       {
+        "text": "The password is probably too short and has not been changed for a long time",
+        "verdict": "defensible",
+        "feedback": "Likely true, but a better password does not fix shared, permanent access."
+       },
+       {
+        "text": "Branch managers should not have been told any passwords at all",
+        "verdict": "defensible",
+        "feedback": "Part of the problem, but the root issue is the permanent shared account itself."
+       }
+      ]
+     },
+     {
+      "prompt": "Which design do you put to the supplier?",
+      "options": [
+       {
+        "text": "A site-to-site VPN from the supplier's office into every branch network",
+        "verdict": "wrong",
+        "feedback": "Always-on network-level access for a third party widens exposure."
+       },
+       {
+        "text": "Named accounts with MFA through a PAM gateway, approved per ticket and recorded",
+        "verdict": "best",
+        "feedback": "Identity, approval, least privilege and accountability for every session."
+       },
+       {
+        "text": "Keep the tool but change the shared password every month and send it securely",
+        "verdict": "defensible",
+        "feedback": "Reduces exposure a little but keeps shared, standing access."
+       },
+       {
+        "text": "Ban remote support entirely and require engineers to visit each branch",
+        "verdict": "wrong",
+        "feedback": "Secure but costly and slow; it harms availability across a national estate."
+       }
+      ]
+     },
+     {
+      "prompt": "The supplier says traffic over the satellite backup link is safe because the provider is reputable. Your response?",
+      "options": [
+       {
+        "text": "Agree, since the provider is reputable",
+        "verdict": "wrong",
+        "feedback": "Reputation is not a control; you do not own or see the path."
+       },
+       {
+        "text": "Encrypt branch traffic in tunnels over every link, whatever the provider",
+        "verdict": "best",
+        "feedback": "Treat every carrier link as untrusted and protect the data yourself."
+       },
+       {
+        "text": "Ask the provider for its security certifications and recent audit reports before deciding",
+        "verdict": "defensible",
+        "feedback": "Good due diligence, but still leaves your data readable on their network."
+       },
+       {
+        "text": "Stop using the satellite link for any traffic at all",
+        "verdict": "wrong",
+        "feedback": "Removes a diverse path the branches need for availability."
+       }
+      ]
+     }
+    ],
+    "debrief": "Third-party access should be named, approved, limited and recorded. Treat every carrier link as untrusted and encrypt it, whoever the provider is."
+   }
+  }
+ ]
+}
