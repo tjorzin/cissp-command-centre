@@ -2065,6 +2065,944 @@
     ],
     "debrief": "Credential theft attacks exploit where privileged credentials live. Know golden ticket recovery exactly, and fix the design with tiered admin rather than chasing tools."
    }
+  },
+  {
+   "id": "3.8",
+   "title": "Site and facility design principles",
+   "hook": "Physical security is designed in before the first brick is laid. Life safety comes first, then layers that deter, delay and detect, so people can respond before the asset is reached.",
+   "sections": [
+    {
+     "heading": "Start with the site, and with life safety",
+     "body": [
+      "Site selection is the first security control. Consider crime rates, proximity to emergency services, flood plains and seismic zones, flight paths, neighbouring hazards (chemical plants, fuel depots), access roads, visibility, and the availability of power, water and diverse telecoms routes. A cheap site that floods or sits on one fibre route is expensive later.",
+      "Human life always comes first. Physical controls must never trap people: emergency exits, fire escape routes and door hardware follow fire and building codes. Where security and safety conflict, safety wins. This is why many doors are fail-safe (unlock on power loss) on escape routes, while doors protecting assets with no escape role may be fail-secure (stay locked)."
+     ],
+     "points": [
+      "Fail-safe (fail-open): unlocks on failure, protects people.",
+      "Fail-secure (fail-closed): stays locked on failure, protects assets.",
+      "Exam rule: if life safety is in the question, it decides the answer."
+     ]
+    },
+    {
+     "heading": "Crime prevention through environmental design (CPTED)",
+     "body": [
+      "CPTED uses the design of the environment to discourage crime, often at low cost because it is built in rather than bolted on. Its classic strategies are natural surveillance (open sightlines, lighting and windows so offenders feel seen), natural access control (paths, landscaping and barriers that guide people to controlled entrances), territorial reinforcement (signs, fencing and design that show the space is owned and cared for), and maintenance (a well-kept site signals that someone is watching; broken lights and rubbish signal the opposite).",
+      "CPTED complements, not replaces, mechanical and electronic controls. Its value is deterrence and guidance: making the secure path the obvious path."
+     ]
+    },
+    {
+     "heading": "Layered physical defence",
+     "body": [
+      "Physical security applies defence in depth from the outside in: the perimeter (fences, gates, bollards, lighting, signs), the grounds and car park, the building shell (walls, doors, windows, roof and ducts), internal zones (reception, general offices, restricted areas), the secure room (server room, vault), and finally the rack or cabinet holding the asset. Each layer should deter, delay or detect, and the controls should be monitored so that a response arrives before the attacker reaches the asset.",
+      "A useful design test: the delay provided by the barriers must exceed the time for detection plus response. A strong door with no alarm only buys time nobody uses; an alarm with no delay only records the theft."
+     ],
+     "points": [
+      "Functional order: deter, delay (deny), detect, assess, respond.",
+      "Fences: about 1 m deters casual trespass, about 2 m is hard to climb, about 2.4 m with barbed or razor wire deters determined intruders.",
+      "Bollards stop vehicles; lighting supports guards and cameras."
+     ]
+    },
+    {
+     "heading": "Entry control and zones",
+     "body": [
+      "Control entry at a small number of points. Access control vestibules (mantraps) admit one person at a time and stop tailgating and piggybacking; turnstiles do the same at lower assurance. Badges should be visible and differ by zone and visitor status; visitors sign in, are escorted and sign out. Guards provide judgement and response that technology cannot, and dogs add deterrence and detection but raise liability concerns.",
+      "Zone the building by sensitivity so that the most valuable areas sit at the centre, away from outside walls, public areas, loading bays and water pipes, with no windows and true floor-to-ceiling walls (slab to slab) so nobody can climb over a partition through the ceiling void."
+     ]
+    },
+    {
+     "heading": "Surveillance and intrusion detection",
+     "body": [
+      "CCTV deters, detects and records. Its value depends on placement, lighting, resolution, retention, and whether anyone watches or reviews it. Intrusion detection uses door contacts, glass-break sensors, passive infrared, microwave and dual-technology motion sensors, and vibration sensors on walls or fences. Alarms should report to a monitored centre over a path that cannot be cut easily, and sensor tamper and line failure should raise alarms themselves.",
+      "Physical logs (badge readers, visitor books, CCTV) are evidence: protect their integrity and keep them for a defined period, aligned with privacy law because CCTV and badge data are personal data."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "layers",
+    "title": "Defence in depth, outside in",
+    "caption": "Tap each layer. In the order challenge, go from the outermost layer to the asset.",
+    "ordered": true,
+    "pyramid": false,
+    "layers": [
+     {
+      "label": "Site and perimeter",
+      "sub": "Fences, gates, bollards, lighting",
+      "detail": "Deters and channels people and vehicles to controlled entrances.",
+      "example": "Bollards at the shopfront stop a ram-raid vehicle."
+     },
+     {
+      "label": "Grounds and parking",
+      "sub": "CPTED, cameras, patrols",
+      "detail": "Natural surveillance and clear sightlines make intruders feel seen."
+     },
+     {
+      "label": "Building shell",
+      "sub": "Walls, doors, windows, roof",
+      "detail": "Delays entry. Ducts, roof hatches and loading bays are often the weak points."
+     },
+     {
+      "label": "Internal zones",
+      "sub": "Reception, offices, restricted areas",
+      "detail": "Badges by zone, escorted visitors, vestibules at sensitive entrances."
+     },
+     {
+      "label": "Secure room",
+      "sub": "Server room, vault, evidence store",
+      "detail": "Central, windowless, slab-to-slab walls, logged access, alarmed doors."
+     },
+     {
+      "label": "Rack or cabinet",
+      "sub": "Locked racks, cages, safes",
+      "detail": "The last delay layer, closest to the asset.",
+      "example": "Locked server racks with individual keys or electronic locks."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "Life safety over asset protection, every time.",
+     "Fail-safe versus fail-secure doors and when each fits.",
+     "The four CPTED strategies and what each looks like.",
+     "Layering: delay must outlast detection plus response.",
+     "Where to place the data centre within a building."
+    ],
+    "traps": [
+     {
+      "trap": "Fail-secure is always better because it keeps the attacker out.",
+      "truth": "On an escape route a fail-secure door can kill people. Life safety wins, so escape doors fail safe."
+     },
+     {
+      "trap": "CPTED means installing more cameras.",
+      "truth": "CPTED is environmental design: sightlines, lighting, landscaping, territory and upkeep. Cameras are an add-on control."
+     },
+     {
+      "trap": "A stronger lock is the best upgrade for a server room.",
+      "truth": "Without detection and response, a lock only delays. Balance delay with alarms and monitoring."
+     },
+     {
+      "trap": "The server room should be in the basement for protection.",
+      "truth": "Basements flood. Prefer a central room on a middle floor, away from outside walls, water pipes and public areas."
+     },
+     {
+      "trap": "Guards are obsolete where there is good CCTV.",
+      "truth": "Guards bring judgement and response. CCTV records and deters, but someone has to act."
+     }
+    ],
+    "mindset": "Think like the facility's risk owner: protect people first, then make the asset hard to reach and the attempt impossible to miss, at a cost proportionate to the value."
+   },
+   "memory": "CPTED is SAT-M: Surveillance, Access control, Territory, Maintenance. Layers buy time: Delay > Detect + Respond.",
+   "recall": [
+    {
+     "q": "What is the overriding priority in physical security design?",
+     "a": "Human life safety."
+    },
+    {
+     "q": "Fail-safe versus fail-secure?",
+     "a": "Fail-safe unlocks on failure to protect people; fail-secure stays locked to protect assets."
+    },
+    {
+     "q": "Name the four CPTED strategies.",
+     "a": "Natural surveillance, natural access control, territorial reinforcement, and maintenance."
+    },
+    {
+     "q": "What does an access control vestibule (mantrap) prevent?",
+     "a": "Tailgating and piggybacking, by admitting one authenticated person at a time."
+    },
+    {
+     "q": "Rule for barrier delay?",
+     "a": "Delay must exceed the time to detect plus the time to respond."
+    },
+    {
+     "q": "Fence height that deters a determined intruder?",
+     "a": "About 2.4 m (8 ft), topped with barbed or razor wire."
+    },
+    {
+     "q": "Why slab-to-slab walls around secure rooms?",
+     "a": "So nobody can climb over the partition through a false ceiling or raised floor void."
+    },
+    {
+     "q": "Best location for a data centre in a multi-storey building?",
+     "a": "A central, windowless room on a middle floor, away from outside walls, water, public areas and loading bays."
+    }
+   ],
+   "board": {
+    "title": "The new distribution centre",
+    "brief": "Your company is building a regional distribution centre with an on-site server room, a cash office and 300 staff working in shifts. You sit on the design committee with the architect, facilities and finance.",
+    "stages": [
+     {
+      "prompt": "Facilities proposes fail-secure magnetic locks on every door, including the warehouse fire exits, to stop stock theft. Your position?",
+      "options": [
+       {
+        "text": "Accept it; stock losses are the board's main concern",
+        "verdict": "wrong",
+        "feedback": "Trapping staff in a fire is unlawful and can kill. Life safety overrides loss prevention."
+       },
+       {
+        "text": "Fire exits fail safe with alarmed push bars; fail-secure only on asset rooms",
+        "verdict": "best",
+        "feedback": "Safety on escape routes, security on asset rooms, and detection to deter misuse of exits."
+       },
+       {
+        "text": "Make every door in the building fail safe, including the cash office and the server room",
+        "verdict": "defensible",
+        "feedback": "Safe for people, but gives up protection on rooms with no escape role, such as the cash office."
+       },
+       {
+        "text": "Keep fail-secure locks everywhere but give each shift supervisor a master key to release the fire exits in an emergency",
+        "verdict": "wrong",
+        "feedback": "Depends on a key holder being present in a fire; still traps people and adds key-control risk."
+       }
+      ]
+     },
+     {
+      "prompt": "Finance wants to cut the perimeter budget. Which approach gives the most risk reduction per dollar at the design stage?",
+      "options": [
+       {
+        "text": "Apply CPTED in the design: sightlines, lighting, one vehicle entrance",
+        "verdict": "best",
+        "feedback": "Built-in environmental design is cheap at design time and deters and channels people for decades."
+       },
+       {
+        "text": "Drop the perimeter fence entirely and rely on a larger number of high-resolution cameras with longer retention",
+        "verdict": "wrong",
+        "feedback": "Cameras record but do not delay. With no barrier, response always arrives too late."
+       },
+       {
+        "text": "Hire extra guards for every shift instead of building physical barriers around the site",
+        "verdict": "defensible",
+        "feedback": "Guards respond and judge, but recurring cost is high and they work best with barriers and lighting."
+       },
+       {
+        "text": "Postpone perimeter decisions until after the building opens",
+        "verdict": "wrong",
+        "feedback": "Retrofitting is far costlier, and the site opens with no planned perimeter controls."
+       }
+      ]
+     },
+     {
+      "prompt": "The architect places the server room on the ground floor beside the loading bay, with an external window for cooling. What do you require?",
+      "options": [
+       {
+        "text": "Keep the room where it is, add bars to the window and a camera covering the loading bay",
+        "verdict": "defensible",
+        "feedback": "Reduces one risk, but the room still sits on an outside wall next to traffic and flood risk."
+       },
+       {
+        "text": "Move it to a central, windowless upper-floor room away from pipes",
+        "verdict": "best",
+        "feedback": "Removes the exposure by design rather than patching it with extra controls."
+       },
+       {
+        "text": "Keep the location but fit a high-security lock to the door",
+        "verdict": "wrong",
+        "feedback": "A lock does not address the window, vehicle exposure, or flooding at ground level."
+       },
+       {
+        "text": "Put it in the basement, behind reinforced concrete, for the strongest physical protection",
+        "verdict": "wrong",
+        "feedback": "Basements flood and collect water from fire suppression above; a poor data centre location."
+       }
+      ]
+     }
+    ],
+    "debrief": "Physical design starts with life safety and the site. Layer controls so delay outlasts detection plus response, and design risks out at the drawing stage, where it is cheapest."
+   }
+  },
+  {
+   "id": "3.9",
+   "title": "Site and facility controls",
+   "hook": "Inside the building, the threats are as much fire, water, heat and dirty power as they are people. Know which control fits which room and which hazard.",
+   "sections": [
+    {
+     "heading": "Wiring closets and intermediate distribution frames",
+     "topic": "Wiring closets and intermediate distribution frames",
+     "body": [
+      "Wiring closets and IDFs house the switches, patch panels and cabling that connect a floor or a branch to the core (the main distribution frame). Physical access to them gives an attacker the network: they can plug in a rogue device, tap a link, or simply unplug a floor. They are often neglected because they are small and shared.",
+      "Controls: keep them locked and logged, never shared with cleaning stores or used as storage, with alarmed doors in higher-risk sites, labelled and tidy cabling, locked racks, ventilation or cooling, UPS power for the switches, and disabled or 802.1X-protected unused switch ports."
+     ]
+    },
+    {
+     "heading": "Server rooms and data centres",
+     "topic": "Server rooms and data centres",
+     "body": [
+      "Server rooms and data centres combine every control: restricted access with multi-factor entry and logs, CCTV, raised floors or overhead cable trays, hot and cold aisle containment, environmental monitoring (temperature, humidity, water leak detection), fire detection and suppression suited to electronics, and redundant power and cooling.",
+      "The Uptime Institute's Tier I to IV classify data centre resilience, from basic capacity with single paths (Tier I) to fault tolerant with multiple active paths (Tier IV). Choose a tier, or a colocation provider at a tier, that matches the business's availability requirements. For cloud and colocation, verify physical controls through audit reports such as SOC 2 and ISO/IEC 27001 certificates rather than visiting."
+     ]
+    },
+    {
+     "heading": "Media storage facilities",
+     "topic": "Media storage facilities",
+     "body": [
+      "Backup tapes, disks and archived records need storage that protects confidentiality, integrity and availability: restricted access, a librarian or check-in/check-out log, environmental control (temperature, humidity, dust), fire protection, and distance from strong magnetic fields. Offsite media storage should be far enough away not to share the same disaster but close enough to recover within the RTO, with secure transport and encrypted media."
+     ]
+    },
+    {
+     "heading": "Evidence storage",
+     "topic": "Evidence storage",
+     "body": [
+      "Evidence must remain admissible, which means its integrity and chain of custody must be provable. Evidence stores need strictly limited access, a log of every entry and every item movement, tamper-evident bags and seals, secure lockers or safes, and environmental protection for digital media. Each transfer is recorded with who, what, when, where and why. A gap in the chain can make evidence worthless in court or in a disciplinary hearing."
+     ]
+    },
+    {
+     "heading": "Restricted and work area security",
+     "topic": "Restricted and work area security",
+     "body": [
+      "Work areas should match the sensitivity of the work. Controls include badge zoning, clean desk and clear screen rules, screen privacy filters, locked storage, visitor escort, shredding bins, and no-phone or no-camera areas where needed. Highly sensitive areas, such as government sensitive compartmented information facilities (SCIFs), add strict construction standards, shielding against emanations (TEMPEST), and two-person rules.",
+      "Open-plan offices, hot desks and shared printers create shoulder-surfing and overheard-conversation risks; secure print release and meeting rooms for sensitive calls help."
+     ]
+    },
+    {
+     "heading": "Utilities and HVAC",
+     "topic": "Utilities and HVAC",
+     "body": [
+      "Heating, ventilation and air conditioning keep equipment within its operating range. ASHRAE's recommended envelope for data centres is about 18 to 27 °C at the inlet, with humidity controlled by dew point and a maximum around 60% relative humidity. Older CISSP material quotes 40 to 60% relative humidity: too dry causes static discharge, too humid causes condensation and corrosion.",
+      "Data centres use positive pressurisation so that air flows out when doors open, keeping dust and smoke out. HVAC should be on a separate, controllable circuit so it can be shut down in a fire to avoid feeding the fire or spreading smoke. Water, gas and other utilities need shut-off valves that staff can find, and water pipes should never run over equipment."
+     ]
+    },
+    {
+     "heading": "Environmental issues: natural and man-made",
+     "topic": "Environmental issues: natural and man-made",
+     "body": [
+      "Natural threats include floods, storms, lightning, earthquakes, wildfires, extreme heat and pandemics. Man-made threats include arson, explosions, chemical spills, civil unrest, strikes, vandalism, terrorism, and failures of the power grid or telecoms. Some are accidental (a burst pipe, a cleaner unplugging a server), some deliberate.",
+      "The site risk assessment should rate each by likelihood and impact for that location, then drive controls (raised equipment above flood level, lightning protection, seismic bracing) and continuity planning (alternate sites, remote working)."
+     ]
+    },
+    {
+     "heading": "Fire prevention, detection and suppression",
+     "topic": "Fire prevention, detection and suppression",
+     "body": [
+      "Fire needs heat, fuel, oxygen and an uninterrupted chemical chain reaction (the fire tetrahedron); suppression removes one of them. Prevention comes first: housekeeping, no combustible storage in equipment rooms, compliant cabling, hot-work permits, training and drills.",
+      "Detection: smoke detectors (ionisation reacts faster to fast flaming fires; photoelectric to slow smouldering fires), heat detectors (fixed temperature or rate of rise; fewer false alarms but slower), flame detectors (infrared or ultraviolet, very fast) and very early smoke detection apparatus (VESDA, aspirating), common in data centres.",
+      "Suppression: water sprinklers protect the building and people. Wet pipe systems hold water in the pipes (fast, but leak and freeze risk); dry pipe systems hold air and fill when triggered (for cold areas, with a delay); pre-action systems need detection to fill the pipes and heat to open a head, so one false trigger does not wet the equipment, which makes them the usual choice for data centres; deluge systems open all heads at once for high-hazard areas. Clean agent gases such as FM-200 (HFC-227ea), FK-5-1-12 and inert gases (Inergen, argon) suppress without residue. Carbon dioxide is effective but can kill people, so it suits unoccupied spaces only. Halon is no longer produced under the Montreal Protocol.",
+      "The exam uses US fire classes: A ordinary combustibles (water, foam), B flammable liquids (CO2, foam, dry chemical), C electrical (CO2, clean agent; never water while energised), D combustible metals (dry powder), K cooking oils (wet chemical). European and UK classes differ (C is gases, F is cooking oils, and electrical fires are not a class), so read the question's labels."
+     ]
+    },
+    {
+     "heading": "Power: redundant and backup",
+     "topic": "Power: redundant and backup",
+     "body": [
+      "Know the power problems: fault (momentary loss) and blackout (prolonged loss); sag or dip (momentary low voltage) and brownout (prolonged low voltage); spike (momentary high voltage) and surge (prolonged high voltage); inrush (the initial surge when equipment starts); and noise from electromagnetic or radio frequency interference. Surge protectors and power conditioners handle spikes, surges and noise.",
+      "A UPS bridges short outages and conditions power. Online (double conversion) UPS units power the load from the inverter all the time, giving the best protection; line-interactive and standby units switch on failure. Generators cover long outages, started through an automatic transfer switch, with the UPS carrying the load until the generator stabilises. They need fuel contracts, regular testing under load, and maintenance. Redundant design adds dual utility feeds (ideally from separate substations), A and B power paths to dual-corded servers, and N+1 or 2N capacity for UPS and cooling."
+     ],
+     "points": [
+      "Momentary: fault, sag, spike. Prolonged: blackout, brownout, surge.",
+      "UPS for minutes, generator for hours, alternate site for days.",
+      "Test generators under real load, not just a start-up."
+     ]
+    }
+   ],
+   "diagrams": [
+    {
+     "type": "matrix",
+     "title": "Fire classes and agents (US classes, as on the exam)",
+     "caption": "Test me hides the cells. Tap a class for the common mistake.",
+     "corner": "Class",
+     "cols": [
+      "Fuel",
+      "Suitable agents"
+     ],
+     "rows": [
+      {
+       "label": "A",
+       "cells": [
+        "Ordinary combustibles: paper, wood, cloth",
+        "Water, foam"
+       ],
+       "detail": "Water cools; the common office fire."
+      },
+      {
+       "label": "B",
+       "cells": [
+        "Flammable liquids and gases",
+        "CO2, foam, dry chemical"
+       ],
+       "detail": "Water can spread a burning liquid."
+      },
+      {
+       "label": "C",
+       "cells": [
+        "Energised electrical equipment",
+        "CO2, clean agent gas"
+       ],
+       "detail": "Never use water while the equipment is live. Once power is off, it becomes A or B."
+      },
+      {
+       "label": "D",
+       "cells": [
+        "Combustible metals: magnesium, sodium",
+        "Dry powder"
+       ],
+       "detail": "Water can react violently with burning metals."
+      },
+      {
+       "label": "K",
+       "cells": [
+        "Cooking oils and fats",
+        "Wet chemical"
+       ],
+       "detail": "Called class F in Europe and the UK."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Sprinkler systems",
+     "caption": "Tap each system for where it fits.",
+     "columns": [
+      {
+       "label": "Wet pipe",
+       "points": [
+        "Water always in pipes",
+        "Fastest response",
+        "Leak and freeze risk"
+       ],
+       "detail": "Common in offices. A damaged head floods immediately."
+      },
+      {
+       "label": "Dry pipe",
+       "points": [
+        "Pipes hold pressurised air",
+        "Water flows after a delay",
+        "For unheated areas"
+       ],
+       "detail": "Used where pipes might freeze, such as loading docks and car parks."
+      },
+      {
+       "label": "Pre-action",
+       "points": [
+        "Detection fills the pipes",
+        "Heat opens each head",
+        "Two events needed"
+       ],
+       "detail": "The usual data centre choice: a single false alarm or a knocked head does not soak equipment."
+      },
+      {
+       "label": "Deluge",
+       "points": [
+        "All heads open",
+        "Huge water volume",
+        "High-hazard areas"
+       ],
+       "detail": "For aircraft hangars and chemical stores, not server rooms."
+      }
+     ]
+    },
+    {
+     "type": "matrix",
+     "title": "Power problems",
+     "caption": "Test me hides the cells. Pair each momentary event with its prolonged twin.",
+     "corner": "Condition",
+     "cols": [
+      "Momentary",
+      "Prolonged"
+     ],
+     "rows": [
+      {
+       "label": "Loss of power",
+       "cells": [
+        "Fault",
+        "Blackout"
+       ],
+       "detail": "UPS covers a fault; a generator covers a blackout."
+      },
+      {
+       "label": "Low voltage",
+       "cells": [
+        "Sag (dip)",
+        "Brownout"
+       ],
+       "detail": "Brownouts can damage motors and power supplies over time."
+      },
+      {
+       "label": "High voltage",
+       "cells": [
+        "Spike",
+        "Surge"
+       ],
+       "detail": "Surge protectors and conditioners clip the excess."
+      },
+      {
+       "label": "Other",
+       "cells": [
+        "Inrush current",
+        "Noise (EMI, RFI)"
+       ],
+       "detail": "Inrush happens at start-up; noise comes from interference, fixed by conditioning and shielding."
+      }
+     ]
+    }
+   ],
+   "examiner": {
+    "tests": [
+     "Choose the sprinkler or gas system for a data centre.",
+     "Match fire class to suppression agent.",
+     "Name the power anomaly from its description.",
+     "Humidity: too low means static, too high means corrosion.",
+     "Chain of custody controls in evidence storage."
+    ],
+    "traps": [
+     {
+      "trap": "Wet pipe is best for a data centre because it is fastest.",
+      "truth": "Pre-action is preferred: it needs detection and heat before water flows, so accidents do not soak equipment."
+     },
+     {
+      "trap": "CO2 is the ideal agent for an occupied server room.",
+      "truth": "CO2 at suppression levels can kill people. Use clean agents where people may be present."
+     },
+     {
+      "trap": "A brownout is a short dip in voltage.",
+      "truth": "A sag is momentary; a brownout is prolonged low voltage."
+     },
+     {
+      "trap": "A UPS alone handles a long outage.",
+      "truth": "A UPS bridges minutes. Long outages need a generator with fuel, tested under load."
+     },
+     {
+      "trap": "HVAC should keep running in a fire to clear smoke.",
+      "truth": "HVAC should shut down so it does not feed oxygen to the fire or spread smoke through the building."
+     }
+    ],
+    "mindset": "Match the control to the hazard and to the room. Protect people first, then protect equipment without creating a second disaster (water on live electronics, gas on people)."
+   },
+   "memory": "Fire classes ABCDK: Ash, Barrel, Current, Dynamite metal, Kitchen. Power twins: Fault/Blackout, Sag/Brownout, Spike/Surge.",
+   "recall": [
+    {
+     "q": "Which sprinkler system needs two events before water flows?",
+     "a": "Pre-action: detection fills the pipes, then heat opens individual heads."
+    },
+    {
+     "q": "Why is CO2 restricted to unoccupied areas?",
+     "a": "At suppression concentrations it can suffocate people."
+    },
+    {
+     "q": "What is a sag versus a brownout?",
+     "a": "A sag is momentary low voltage; a brownout is prolonged low voltage."
+    },
+    {
+     "q": "What is a spike versus a surge?",
+     "a": "A spike is momentary high voltage; a surge is prolonged high voltage."
+    },
+    {
+     "q": "US fire class for energised electrical equipment, and the agent?",
+     "a": "Class C; CO2 or a clean agent gas, never water while live."
+    },
+    {
+     "q": "Why positive pressurisation in a data centre?",
+     "a": "Air flows out when doors open, keeping dust and smoke out."
+    },
+    {
+     "q": "Risk of humidity that is too low?",
+     "a": "Static discharge damaging electronics."
+    },
+    {
+     "q": "What must every evidence transfer record?",
+     "a": "Who handled it, what, when, where and why: the chain of custody."
+    },
+    {
+     "q": "Which UPS type powers the load from the inverter all the time?",
+     "a": "Online (double conversion)."
+    }
+   ],
+   "board": {
+    "title": "The branch server room",
+    "brief": "You run infrastructure for a national retailer. Branches suffer daily scheduled power cuts of four to six hours. A regional branch server room holds the local POS server and network core. Last month a generator failed to start and tills went offline for three hours.",
+    "stages": [
+     {
+      "prompt": "What is the first thing to establish before buying anything?",
+      "options": [
+       {
+        "text": "Which generator brand has the best reputation and local support from suppliers in the region",
+        "verdict": "wrong",
+        "feedback": "Jumps to a product before understanding the failure or the requirement."
+       },
+       {
+        "text": "Why it failed, and how long tills can be down",
+        "verdict": "best",
+        "feedback": "Root cause plus the business tolerance (MTD and RTO) frames the right fix and its budget."
+       },
+       {
+        "text": "Whether the branch could move to a cloud-hosted POS platform instead of a local server",
+        "verdict": "defensible",
+        "feedback": "A valid long-term option, but it still needs local power and connectivity, and it skips the root cause."
+       },
+       {
+        "text": "How many hours the current UPS batteries can carry the server room on their own",
+        "verdict": "defensible",
+        "feedback": "Useful data, but a UPS will never cover four to six hours; it is one input, not the starting point."
+       }
+      ]
+     },
+     {
+      "prompt": "The investigation finds an empty fuel tank and a starter battery that was never tested. Which control fixes this class of failure?",
+      "options": [
+       {
+        "text": "Replace the UPS with a much larger unit that has extended battery cabinets",
+        "verdict": "wrong",
+        "feedback": "Treats the symptom; a UPS cannot carry a site through a six-hour cut."
+       },
+       {
+        "text": "Install a second generator alongside the first one so that either can carry the load",
+        "verdict": "defensible",
+        "feedback": "Adds redundancy, but without maintenance and fuel management the second one fails the same way."
+       },
+       {
+        "text": "On-load testing, a fuel contract and generator alerts",
+        "verdict": "best",
+        "feedback": "Fixes the process failure that caused the outage and gives early warning next time."
+       },
+       {
+        "text": "Ask branch staff to go and check the generator whenever the lights go out during trading",
+        "verdict": "wrong",
+        "feedback": "Detection at the moment of failure is too late and depends on untrained staff."
+       }
+      ]
+     },
+     {
+      "prompt": "The same room has a wet pipe sprinkler head above the rack and a water pipe in the ceiling. The landlord refuses major works. What do you recommend?",
+      "options": [
+       {
+        "text": "Accept the risk without documenting it, since the landlord will not cooperate on any works",
+        "verdict": "wrong",
+        "feedback": "Unrecorded acceptance is not risk management; the owner must accept it formally if at all."
+       },
+       {
+        "text": "Remove the sprinkler head yourselves",
+        "verdict": "wrong",
+        "feedback": "Breaches fire code and the lease, and endangers life. Never disable life-safety systems."
+       },
+       {
+        "text": "Add leak detection, move the rack and record the residual risk",
+        "verdict": "best",
+        "feedback": "Practical mitigation within the constraints, with a documented decision by the right person."
+       },
+       {
+        "text": "Plan to relocate the server room at lease renewal and protect the rack in the meantime",
+        "verdict": "defensible",
+        "feedback": "Sound strategy, but it needs interim controls and a recorded risk decision now."
+       }
+      ]
+     }
+    ],
+    "debrief": "Find the root cause and the business tolerance before buying kit. Power and fire failures are usually process failures; fix maintenance and monitoring, and record any residual risk with its owner."
+   }
+  },
+  {
+   "id": "3.10",
+   "title": "Information system lifecycle",
+   "hook": "Security belongs in every stage of a system's life, from the first stakeholder conversation to the day the last disk is destroyed. The earlier it enters, the cheaper it is.",
+   "sections": [
+    {
+     "heading": "Why a lifecycle view",
+     "body": [
+      "The information system lifecycle follows a system from concept to disposal. The 2024 and 2027 outlines follow the systems engineering processes in ISO/IEC/IEEE 15288 and NIST SP 800-160 Volume 1 (Revision 1, 2022), which treats security as an engineering discipline built into each stage rather than a test at the end. Fixing a security flaw in requirements costs a fraction of fixing it in production.",
+      "Do not confuse this with the software development lifecycle in Domain 8 or the RMF in Domain 1. They overlap: the RMF's categorise and select steps map to requirements, implement to development, assess to verification, authorise to transition, and monitor to operations."
+     ]
+    },
+    {
+     "heading": "Stakeholder needs and requirements",
+     "topic": "Stakeholder needs and requirements",
+     "body": [
+      "Identify every stakeholder: business owners, users, operations, security, legal, privacy, auditors, regulators and customers. Capture their needs, including protection needs (what must be kept confidential, accurate and available, and what happens if it is not), constraints (law, contracts, budget, existing architecture) and the organisation's risk appetite. Security and privacy needs are stakeholder needs, not afterthoughts."
+     ]
+    },
+    {
+     "heading": "Requirements analysis",
+     "topic": "Requirements analysis",
+     "body": [
+      "Turn needs into specific, measurable, testable requirements. Functional security requirements say what the system must do (enforce MFA, log administrator actions, encrypt card data). Non-functional requirements set qualities (availability of 99.9%, recovery within four hours, response time under load). Assurance requirements say how confidence will be gained (independent testing, code review, certification).",
+      "Each requirement should trace back to a stakeholder need and forward to a design element and a test. A requirements traceability matrix makes this visible and lets an auditor see that every risk is covered."
+     ]
+    },
+    {
+     "heading": "(Secure) architectural design",
+     "topic": "(Secure) architectural design",
+     "body": [
+      "The architecture allocates requirements to components and interfaces. Apply the secure design principles from 3.1: least privilege, defence in depth, secure defaults, fail securely, separation of duties, zero trust, privacy by design, keep it simple. Threat modelling (for example STRIDE) at this stage finds design flaws when they are cheapest to fix. Decide trust boundaries, data flows, identity and key management, logging and resilience here."
+     ]
+    },
+    {
+     "heading": "Development and implementation",
+     "topic": "Development and implementation",
+     "body": [
+      "Build or acquire the components to the design: secure coding standards, approved libraries and a software bill of materials, hardened configuration baselines, secrets management, code review and static analysis, and secure build pipelines. For acquired products, security requirements go into the contract and the supplier's assurance evidence is checked."
+     ]
+    },
+    {
+     "heading": "Integration",
+     "topic": "Integration",
+     "body": [
+      "Integration assembles components and connects the system to others. New risks appear at the seams: interfaces, APIs, trust relationships, shared accounts, data format mismatches and inherited weaknesses from connected systems. Integrate in a controlled environment, check that each interface enforces authentication, authorisation and input validation, and update the threat model for the whole system, not just its parts."
+     ]
+    },
+    {
+     "heading": "Verification and validation",
+     "topic": "Verification and validation",
+     "body": [
+      "Verification asks whether the system was built right: does it meet its specified requirements and design? Methods include inspection, testing, code review, vulnerability scanning and configuration checks against baselines. Validation asks whether the right system was built: does it meet the stakeholders' real needs in its intended environment? Methods include user acceptance testing, operational testing, penetration testing against realistic threats, and security assessment for authorisation.",
+      "A system can pass verification and fail validation, for example when it meets a badly written requirement."
+     ]
+    },
+    {
+     "heading": "Continuous security review",
+     "topic": "Continuous security review",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "The 2027 outline adds continuous security review: security is reassessed throughout the life of the system, not only at design and at authorisation. Triggers include significant changes, new threats or vulnerabilities, incidents, supplier changes and changes in law. In practice it means threat models kept current, automated testing in pipelines, continuous monitoring of controls (as in RMF's monitor step and ongoing authorisation), periodic architecture reviews and metrics reported to the risk owner."
+     ]
+    },
+    {
+     "heading": "Transition and deployment",
+     "topic": "Transition and deployment",
+     "body": [
+      "Transition moves the system into its operational environment. Security tasks: change approval, a deployment plan with rollback, migration of data with integrity checks, configuration to the approved baseline, removal of test accounts and test data, handover of documentation and runbooks, staff training, and formal acceptance or authorisation to operate by the accountable official, who accepts the residual risk."
+     ]
+    },
+    {
+     "heading": "Operations, maintenance and sustainment",
+     "topic": "Operations, maintenance and sustainment",
+     "body": [
+      "Most of a system's life is spent here. Security tasks include patching and vulnerability management, configuration and change management, monitoring and logging, access reviews, backup and recovery testing, capacity management, incident response, and keeping suppliers and support contracts current. Sustainment also means planning for end of support: an unsupported operating system or database is a growing risk that needs a funded replacement plan."
+     ]
+    },
+    {
+     "heading": "Retirement and (secure) disposal",
+     "topic": "Retirement and (secure) disposal",
+     "body": [
+      "Retirement is planned, not abandoned. Decide what data must be retained (and where, for how long, in what readable format), migrate or archive it, revoke accounts, certificates, keys and firewall rules, update the asset inventory and documentation, and sanitise or destroy media to a standard such as NIST SP 800-88 (clear, purge or destroy) with a certificate of sanitisation. Forgotten retired systems that remain switched on and unpatched are a common breach route."
+     ]
+    }
+   ],
+   "diagrams": [
+    {
+     "type": "flow",
+     "title": "The information system lifecycle",
+     "caption": "Tap each stage for its security task. Order challenge: rebuild the lifecycle from first to last.",
+     "ordered": true,
+     "steps": [
+      {
+       "label": "Stakeholder needs",
+       "sub": "Who needs what protected",
+       "detail": "Capture business, legal, privacy and protection needs, and the risk appetite."
+      },
+      {
+       "label": "Requirements analysis",
+       "sub": "Testable requirements",
+       "detail": "Functional, non-functional and assurance requirements, traced to needs."
+      },
+      {
+       "label": "Architectural design",
+       "sub": "Secure design, threat model",
+       "detail": "Allocate requirements to components; apply secure design principles."
+      },
+      {
+       "label": "Development and implementation",
+       "sub": "Build or acquire",
+       "detail": "Secure coding, hardened baselines, supplier assurance, SBOM."
+      },
+      {
+       "label": "Integration",
+       "sub": "Join the parts",
+       "detail": "Secure the interfaces and re-threat-model the whole system."
+      },
+      {
+       "label": "Verification and validation",
+       "sub": "Built right, right thing built",
+       "detail": "Test against requirements, then against real stakeholder needs."
+      },
+      {
+       "label": "Transition and deployment",
+       "sub": "Go live, authorise",
+       "detail": "Change approval, rollback plan, clean-up, authorisation to operate."
+      },
+      {
+       "label": "Operations and sustainment",
+       "sub": "Run, patch, monitor",
+       "detail": "Vulnerability, change and access management; plan for end of support."
+      },
+      {
+       "label": "Retirement and disposal",
+       "sub": "Archive, revoke, sanitise",
+       "detail": "Retain what law requires, revoke access, sanitise media to NIST SP 800-88."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Verification versus validation",
+     "caption": "Tap each column for the question it answers.",
+     "columns": [
+      {
+       "label": "Verification",
+       "points": [
+        "Built it right?",
+        "Against requirements and design",
+        "Testing, inspection, code review, scans"
+       ],
+       "detail": "Proves conformance to the specification. Can pass even when the specification is wrong."
+      },
+      {
+       "label": "Validation",
+       "points": [
+        "Built the right thing?",
+        "Against stakeholder needs in real use",
+        "Acceptance, operational and penetration testing"
+       ],
+       "detail": "Proves fitness for purpose in the intended environment."
+      }
+     ]
+    }
+   ],
+   "examiner": {
+    "tests": [
+     "Where security is cheapest to add (as early as possible).",
+     "Verification versus validation.",
+     "Traceability from need to requirement to design to test.",
+     "Who accepts residual risk at transition.",
+     "Secure retirement: data retention, revocation and sanitisation."
+    ],
+    "traps": [
+     {
+      "trap": "Security testing at the end is enough if it is thorough.",
+      "truth": "Late testing finds flaws when they are most expensive to fix. Security starts with stakeholder needs."
+     },
+     {
+      "trap": "Verification proves the system meets the business need.",
+      "truth": "Verification proves it meets the specification. Validation proves it meets the real need."
+     },
+     {
+      "trap": "The project manager accepts residual risk at go-live.",
+      "truth": "The accountable business owner or authorising official accepts residual risk."
+     },
+     {
+      "trap": "Retirement ends when the system is switched off.",
+      "truth": "It ends when data is retained or destroyed as required, access and keys are revoked, and media is sanitised and certified."
+     },
+     {
+      "trap": "Integration risk is covered if every component was tested.",
+      "truth": "New weaknesses appear at interfaces and trust relationships. The whole system needs testing."
+     }
+    ],
+    "mindset": "Ask at which stage you are, and what security should already have happened. The best answer usually pushes security earlier and makes the accountable owner decide."
+   },
+   "memory": "Verification = Versus the spec. Validation = Value to the stakeholder. The lifecycle runs Need, Require, Design, Build, Join, Test, Deploy, Run, Retire.",
+   "recall": [
+    {
+     "q": "What question does verification answer?",
+     "a": "Did we build the system right, that is, does it meet its specified requirements?"
+    },
+    {
+     "q": "What question does validation answer?",
+     "a": "Did we build the right system, that is, does it meet stakeholder needs in its real environment?"
+    },
+    {
+     "q": "What tool shows each requirement traced to a need, design and test?",
+     "a": "A requirements traceability matrix."
+    },
+    {
+     "q": "Name the three kinds of security requirement.",
+     "a": "Functional, non-functional (quality) and assurance requirements."
+    },
+    {
+     "q": "Who accepts residual risk before go-live?",
+     "a": "The accountable business owner or authorising official."
+    },
+    {
+     "q": "What NIST publication covers media sanitisation at disposal?",
+     "a": "NIST SP 800-88 (clear, purge, destroy)."
+    },
+    {
+     "q": "What does continuous security review add (2027)?",
+     "a": "Reassessing security throughout the system's life on change, new threats, incidents and on a schedule, not just at design and authorisation."
+    },
+    {
+     "q": "Why does integration need its own security attention?",
+     "a": "Interfaces, trust relationships and data flows between components introduce new weaknesses."
+    }
+   ],
+   "board": {
+    "title": "The POS replacement",
+    "brief": "Your company is replacing its ageing branch point-of-sale system with a new supplier's platform that integrates with the ERP, card payments and a loyalty app. The programme board has a fixed go-live date before the festive trading season.",
+    "stages": [
+     {
+      "prompt": "The programme manager says security can review the system during user acceptance testing. Your response?",
+      "options": [
+       {
+        "text": "Agree, so the fixed go-live date before the festive trading season is protected",
+        "verdict": "wrong",
+        "feedback": "Flaws found at UAT are costly to fix and threaten the go-live date anyway."
+       },
+       {
+        "text": "Security writes requirements and contract clauses now",
+        "verdict": "best",
+        "feedback": "Security enters with stakeholder needs and the contract, where it is cheapest and enforceable."
+       },
+       {
+        "text": "Run a penetration test now against the supplier's demonstration system",
+        "verdict": "defensible",
+        "feedback": "Gives early evidence, but without requirements there is nothing to test against or enforce."
+       },
+       {
+        "text": "Escalate to the programme board and recommend delaying the whole project",
+        "verdict": "wrong",
+        "feedback": "Premature; the fix is to bring security in early, not to stop the project."
+       }
+      ]
+     },
+     {
+      "prompt": "Every component passed the supplier's tests, but the integration with the loyalty app passes customer data over an unauthenticated API. What does this show?",
+      "options": [
+       {
+        "text": "The supplier's testing was negligent and the contract should be terminated",
+        "verdict": "wrong",
+        "feedback": "An overreaction; component testing cannot see integration flaws by design."
+       },
+       {
+        "text": "Integration needs its own threat model and tests; fix the API first",
+        "verdict": "best",
+        "feedback": "New risks appear at interfaces, so the whole system must be tested as integrated."
+       },
+       {
+        "text": "Encrypt the link between the POS and the loyalty app with TLS and move on to the next item",
+        "verdict": "defensible",
+        "feedback": "Protects data in transit but leaves the API open to anyone who can reach it."
+       },
+       {
+        "text": "Log the issue in the backlog and fix it in the first release after go-live",
+        "verdict": "wrong",
+        "feedback": "Knowingly exposing customer data breaches privacy law and needs a risk owner decision at least."
+       }
+      ]
+     },
+     {
+      "prompt": "Go-live succeeded. What must happen to the old POS servers in the branches?",
+      "options": [
+       {
+        "text": "Leave them running for a month in case a rollback is needed, then switch them off",
+        "verdict": "defensible",
+        "feedback": "A rollback window is reasonable, but needs an end date, patching, and a disposal plan."
+       },
+       {
+        "text": "Power them off and store them securely in the branch stockroom",
+        "verdict": "wrong",
+        "feedback": "Leaves card and customer data on unsanitised disks in uncontrolled storage."
+       },
+       {
+        "text": "Archive per retention rules, revoke access, then sanitise and certify the disks",
+        "verdict": "best",
+        "feedback": "Planned retirement closes every route back in and proves the data is gone."
+       },
+       {
+        "text": "Donate them to a local school as part of the community programme",
+        "verdict": "wrong",
+        "feedback": "Disposal without sanitisation hands customer and card data to third parties."
+       }
+      ]
+     }
+    ],
+    "debrief": "Security enters at stakeholder needs and the contract, gets its own attention at integration, and ends only when retired systems are revoked, archived and sanitised."
+   }
   }
  ]
 }
