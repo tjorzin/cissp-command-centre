@@ -1,0 +1,1644 @@
+{
+ "domain": 5,
+ "overview": {
+  "summary": [
+   "Domain 5 is about who (or what) gets access to which assets, how you know they are who they claim, what they are allowed to do, and how that access is granted, reviewed and removed over time. It is 13% of the 2024 outline and 13.6% in 2027.",
+   "Identity is the new perimeter: most breaches involve stolen or misused credentials. The exam tests the concepts behind the products: identification versus authentication versus authorisation versus accountability, the access control models, federation, and the joiner, mover and leaver lifecycle.",
+   "The 2027 outline adds identities as an asset to control, FIDO, WebAuthn, passkeys and biometrics, administrator groups and least privilege for elevation, and widens 5.6 to authentication and authorisation systems."
+  ],
+  "mindset": "Every access decision should be traceable to a unique identity, justified by need, granted at the least privilege for the least time, and reviewed by someone accountable. Prefer phishing-resistant authentication and removal of standing privilege.",
+  "map": {
+   "type": "flow",
+   "title": "Domain 5 as an access journey",
+   "caption": "Tap each stage.",
+   "steps": [
+    {
+     "label": "What is protected (5.1)",
+     "sub": "Information, systems, devices, facilities",
+     "detail": "Access control applies to every kind of asset, and in 2027 to identities themselves."
+    },
+    {
+     "label": "Who are you (5.2)",
+     "sub": "Identity, authentication, SSO, MFA",
+     "detail": "Proofing, authenticators, sessions, federation, passwordless."
+    },
+    {
+     "label": "Trust across boundaries (5.3)",
+     "sub": "On-premises, cloud, hybrid federation",
+     "detail": "How identities are trusted by third-party services."
+    },
+    {
+     "label": "What may you do (5.4)",
+     "sub": "RBAC, ABAC, MAC, DAC, risk-based",
+     "detail": "The models that make authorisation decisions, and where they are made and enforced."
+    },
+    {
+     "label": "Over time (5.5)",
+     "sub": "Joiners, movers, leavers, reviews",
+     "detail": "Provisioning, reviews, privilege elevation and service accounts."
+    },
+    {
+     "label": "The machinery (5.6)",
+     "sub": "Kerberos, RADIUS, SAML, OIDC",
+     "detail": "The protocols and systems that carry authentication and authorisation."
+    }
+   ]
+  }
+ },
+ "modules": [
+  {
+   "id": "5.1",
+   "title": "Controlling access to assets",
+   "hook": "Access control is not just logins. It covers paper files and server rooms, laptops and APIs, and in 2027 the identities themselves. Same principles, different mechanisms.",
+   "sections": [
+    {
+     "heading": "The core vocabulary",
+     "body": [
+      "A subject (a user, process or service) requests access to an object (data, a system, a room). Access control has four steps: identification (claiming an identity, such as a username), authentication (proving it), authorisation (deciding what the authenticated subject may do) and accountability (recording actions so they can be traced to the subject, through auditing and logging). Accountability depends on unique identities: shared accounts break it.",
+      "Controls are administrative (policy, procedures, training), technical or logical (passwords, ACLs, encryption) and physical (locks, guards, badges), and by function preventive, detective, corrective, deterrent, recovery, compensating and directive. Access control applies need to know and least privilege across all of them."
+     ]
+    },
+    {
+     "heading": "Information",
+     "topic": "Information",
+     "body": [
+      "Access to information follows its classification and the owner's decision about who needs it. Controls follow the data wherever it goes: file and database permissions, encryption, information rights management (which keeps controls on documents after they leave your systems), data loss prevention, and handling rules for printed copies. Views and row-level security can restrict what part of a dataset a user sees."
+     ]
+    },
+    {
+     "heading": "Systems",
+     "topic": "Systems",
+     "body": [
+      "System access covers operating systems, servers and platforms: local and domain accounts, administrator rights, remote login rights, and system-level permissions. Harden by removing default accounts, restricting interactive logon for service accounts, tiering administrative access, and centralising authentication so access can be granted and removed in one place."
+     ]
+    },
+    {
+     "heading": "Devices",
+     "topic": "Devices",
+     "body": [
+      "Device access covers laptops, phones, tills, handhelds and network kit. Controls include device authentication (certificates, 802.1X), screen locks and PINs, full-disk encryption, mobile device management, and device compliance as a condition for accessing data. A device can itself be the subject of access decisions in zero trust: only managed, healthy devices reach sensitive applications."
+     ]
+    },
+    {
+     "heading": "Facilities",
+     "topic": "Facilities",
+     "body": [
+      "Physical access control uses badges, PINs, biometrics, guards, locks and access control vestibules, zoned by sensitivity. Physical and logical access should be linked: the same leaver process should disable the badge and the accounts at the same time, and badge records can support investigations (a user logged on at a desk while their badge shows them out of the building is a red flag)."
+     ]
+    },
+    {
+     "heading": "Applications",
+     "topic": "Applications",
+     "body": [
+      "Applications enforce their own authorisation: roles, functions, transactions and data scopes inside the application. Separation of duties is often enforced here (the person who creates a supplier cannot approve payments to it). Integrate applications with central identity through SSO and federation so access can be governed, and avoid local application accounts that escape the leaver process."
+     ]
+    },
+    {
+     "heading": "Services",
+     "topic": "Services",
+     "body": [
+      "Services include APIs, cloud platforms, SaaS and machine-to-machine interactions. Access is usually controlled with tokens (OAuth 2.0 access tokens), API keys, client certificates and service principals. Protect them with short-lived credentials, scopes that limit what a token can do, secrets management rather than keys in code, and monitoring of API usage."
+     ]
+    },
+    {
+     "heading": "Identities",
+     "topic": "Identities",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "The 2027 outline adds identities as an asset in their own right. The identity system (directories, identity providers, privileged accounts, service principals and workload identities) is now the main target, so it must be inventoried, classified and protected like any critical asset. Identity threat detection and response (ITDR) watches for attacks on the identity infrastructure, such as token theft, MFA fatigue, suspicious consent grants and changes to privileged roles. Non-human identities (service accounts, bots, AI agents) often outnumber people and need owners, least privilege and lifecycle management."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "flow",
+    "title": "Identification to accountability",
+    "caption": "Tap each step. Order challenge: put the steps of access control in sequence.",
+    "ordered": true,
+    "steps": [
+     {
+      "label": "Identification",
+      "sub": "Claim an identity",
+      "detail": "A username, badge number or account ID. A claim, not proof.",
+      "example": "Typing a username."
+     },
+     {
+      "label": "Authentication",
+      "sub": "Prove the claim",
+      "detail": "Something you know, have or are, ideally combined (MFA).",
+      "example": "Password plus passkey."
+     },
+     {
+      "label": "Authorisation",
+      "sub": "Decide what is allowed",
+      "detail": "Permissions based on role, attributes, rules or the owner's decision.",
+      "example": "Read-only access to the sales report."
+     },
+     {
+      "label": "Accountability",
+      "sub": "Trace actions to the subject",
+      "detail": "Auditing and logging tied to unique identities; supports non-repudiation.",
+      "example": "Audit log shows who changed the price file."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "Identification versus authentication versus authorisation versus accountability.",
+     "Why shared accounts destroy accountability.",
+     "Linking physical and logical access in one leaver process.",
+     "Controlling access to services and APIs with scoped tokens.",
+     "Identities as an asset and ITDR (2027)."
+    ],
+    "traps": [
+     {
+      "trap": "Entering a username is authentication.",
+      "truth": "It is identification: a claim. Authentication proves it."
+     },
+     {
+      "trap": "Logging gives accountability even with shared accounts.",
+      "truth": "Logs can only attribute actions to unique identities. Shared accounts break accountability."
+     },
+     {
+      "trap": "Access control is only about IT systems.",
+      "truth": "It covers information, systems, devices, facilities, applications, services and identities."
+     },
+     {
+      "trap": "API keys in source code are fine in a private repository.",
+      "truth": "Secrets in code leak through copies, forks and logs. Use a secrets manager and short-lived credentials."
+     }
+    ],
+    "mindset": "Ask which asset, which subject, and which of the four steps is failing. The fix should restore unique identity, least privilege and traceability."
+   },
+   "memory": "IAAA: I claim, I prove, I'm allowed, I'm answerable.",
+   "recall": [
+    {
+     "q": "Put the four steps of access control in order.",
+     "a": "Identification, authentication, authorisation, accountability."
+    },
+    {
+     "q": "What is a subject and an object?",
+     "a": "The subject requests access (user, process); the object is what is accessed (data, system, room)."
+    },
+    {
+     "q": "Why do shared accounts break accountability?",
+     "a": "Actions cannot be traced to an individual."
+    },
+    {
+     "q": "What does information rights management add?",
+     "a": "Controls that stay with a document after it leaves your systems."
+    },
+    {
+     "q": "How should access to APIs be limited?",
+     "a": "Short-lived, scoped tokens or certificates, secrets in a vault, and usage monitoring."
+    },
+    {
+     "q": "What is ITDR?",
+     "a": "Identity threat detection and response: monitoring and responding to attacks on identity infrastructure."
+    },
+    {
+     "q": "Why link badge and account deprovisioning?",
+     "a": "So a leaver loses physical and logical access at the same time, and records can be correlated."
+    }
+   ],
+   "board": {
+    "title": "The shared till login",
+    "brief": "Branch audits show cashiers share a single till login per shift because individual logins slow the queue. Cash variances cannot be attributed to anyone, and one branch has a suspected refund fraud.",
+    "stages": [
+     {
+      "prompt": "Which access control principle is broken?",
+      "options": [
+       {
+        "text": "Accountability, because actions cannot be traced to a person",
+        "verdict": "best",
+        "feedback": "Without unique identities, no log or audit can show who issued the refunds."
+       },
+       {
+        "text": "Confidentiality, because the cashiers can all see each other's sales on the screen",
+        "verdict": "wrong",
+        "feedback": "Seeing sales is not the issue; tracing the fraudulent refunds is."
+       },
+       {
+        "text": "Least privilege, because all cashiers have the same till permissions on the system",
+        "verdict": "defensible",
+        "feedback": "Possibly relevant to refunds, but the core failure is that nobody can be identified."
+       },
+       {
+        "text": "Availability, because individual logins slow down the queue at busy times",
+        "verdict": "wrong",
+        "feedback": "Speed is the business pressure behind the problem, not the broken principle."
+       }
+      ]
+     },
+     {
+      "prompt": "Operations insists queues cannot slow down. What do you propose?",
+      "options": [
+       {
+        "text": "Keep the shared login and add more CCTV over the tills in each branch",
+        "verdict": "defensible",
+        "feedback": "CCTV helps investigations but does not fix attribution in the till system itself."
+       },
+       {
+        "text": "Individual logins by badge tap or short PIN, with supervisor approval for refunds",
+        "verdict": "best",
+        "feedback": "Restores accountability at speed and adds separation of duties for the risky transaction."
+       },
+       {
+        "text": "Force cashiers to type a long complex password at every sale",
+        "verdict": "wrong",
+        "feedback": "Unworkable at a till; staff will find ways around it."
+       },
+       {
+        "text": "Tell staff they are all jointly liable for any variance",
+        "verdict": "wrong",
+        "feedback": "An administrative threat without a technical control, and likely unfair and unlawful."
+       }
+      ]
+     },
+     {
+      "prompt": "After rollout, how do you show the board the control works?",
+      "options": [
+       {
+        "text": "Report the number of cashiers trained on the new process",
+        "verdict": "defensible",
+        "feedback": "Shows activity, not whether unattributed transactions or losses fell."
+       },
+       {
+        "text": "Report the fall in unattributed transactions and refund variances",
+        "verdict": "best",
+        "feedback": "Measures the outcome the control was meant to deliver, with evidence."
+       },
+       {
+        "text": "State that the new system was installed on time and within budget",
+        "verdict": "wrong",
+        "feedback": "Delivery is not effectiveness; it says nothing about the risk."
+       },
+       {
+        "text": "Ask the supplier to confirm the system is configured correctly",
+        "verdict": "wrong",
+        "feedback": "Self-assessment by the vendor is weak assurance of effectiveness."
+       }
+      ]
+     }
+    ],
+    "debrief": "Unique identity is the foundation of accountability. Fix it in a way the business can live with, add separation of duties for risky actions, and measure the outcome, not the activity."
+   }
+  },
+  {
+   "id": "5.2",
+   "title": "Identification and authentication strategy",
+   "hook": "Authentication is about confidence: how sure are you that this is the right person, right now? Proof at registration, strong factors at login, and sessions that do not outlive the trust.",
+   "sections": [
+    {
+     "heading": "Groups and roles",
+     "topic": "Groups and roles",
+     "body": [
+      "Groups collect users so permissions are assigned once to the group rather than to each person; roles represent job functions and carry the permissions the job needs. Assigning access through roles and groups makes it consistent and reviewable. Problems arise from role explosion (too many narrow roles), nested groups that hide effective permissions, and privilege creep when people move but keep old groups."
+     ]
+    },
+    {
+     "heading": "Authentication, authorisation and accounting, including MFA",
+     "topic": "Authentication, authorisation and accounting (AAA), including MFA",
+     "body": [
+      "AAA frameworks (RADIUS, TACACS+, Diameter) authenticate the user, authorise what they may do, and account for what they did (logging sessions and commands). Authentication factors are something you know (password, PIN), something you have (token, phone, smart card, security key) and something you are (biometrics); location and behaviour are sometimes used as additional signals. Multi-factor authentication requires factors from two or more different types; two passwords are still single factor.",
+      "Not all MFA is equal. SMS codes can be intercepted or SIM-swapped; app push notifications suffer MFA fatigue (attackers spam prompts until the user approves), mitigated by number matching; one-time codes can be relayed by adversary-in-the-middle phishing kits. FIDO2 security keys and passkeys are phishing-resistant because they are bound to the website's origin. NIST SP 800-63B, revised as Revision 4 in 2025, defines authenticator assurance levels (AAL1 to AAL3), recommends long passphrases checked against breached-password lists, and drops forced periodic changes and composition rules.",
+      "Biometric errors: false rejection rate (Type I, a legitimate user refused), false acceptance rate (Type II, an impostor accepted, the more serious for security) and the crossover error rate (CER, where they are equal; lower CER means a more accurate system)."
+     ]
+    },
+    {
+     "heading": "Session management",
+     "topic": "Session management",
+     "body": [
+      "After authentication, a session token stands in for the credentials. Protect it: generate it randomly, send it only over TLS, mark cookies Secure, HttpOnly and SameSite, regenerate it on login and privilege change (to prevent session fixation), and expire it with idle and absolute timeouts. Re-authenticate for sensitive actions. Token theft (stealing cookies from browsers or through AitM proxies) bypasses MFA, so bind sessions to devices where possible and revoke sessions centrally when risk changes."
+     ]
+    },
+    {
+     "heading": "Registration, proofing and establishment of identity",
+     "topic": "Registration, proofing and establishment of identity",
+     "body": [
+      "Identity proofing establishes that a person is who they claim before credentials are issued: collect evidence (ID documents), validate it (is it genuine?) and verify it belongs to the applicant (photo comparison, liveness checks, in-person checks). NIST SP 800-63A defines identity assurance levels (IAL1 to IAL3). A strong authenticator issued to the wrong person is worthless, so proofing quality matters as much as authentication strength. Help-desk resets are a form of re-proofing and a favourite social engineering target; they need equally strong verification."
+     ]
+    },
+    {
+     "heading": "Federated identity management (FIM)",
+     "topic": "Federated identity management (FIM)",
+     "body": [
+      "Federation lets one organisation's identity provider (IdP) vouch for users to another organisation's service provider or relying party, based on a trust relationship. Users keep one identity; the service never sees their password. Standards: SAML 2.0 (XML assertions, common for enterprise web SSO), OpenID Connect (identity on top of OAuth 2.0, JSON tokens, common for modern and mobile apps) and WS-Federation. NIST SP 800-63C defines federation assurance levels (FAL). The risk: a compromised IdP or signing key compromises every federated service."
+     ]
+    },
+    {
+     "heading": "Credential management systems",
+     "topic": "Credential management systems (password vaults)",
+     "body": [
+      "Password vaults store credentials encrypted, generate strong unique passwords and fill them in. Enterprise privileged vaults (part of PAM) also check out shared or privileged passwords to approved users, rotate them after use, and record sessions. Protect the vault itself with strong MFA, limited administrators, backups and break-glass procedures, because it concentrates risk."
+     ]
+    },
+    {
+     "heading": "Single sign-on (SSO)",
+     "topic": "Single sign-on (SSO)",
+     "body": [
+      "SSO lets a user authenticate once and reach many applications. Benefits: fewer passwords, stronger central authentication and MFA, central logging, and one place to disable a leaver. Risk: the SSO credential becomes the key to everything, so protect it with phishing-resistant MFA, conditional access and session controls. Kerberos gives SSO inside a Windows domain; SAML and OIDC give it across the web."
+     ]
+    },
+    {
+     "heading": "Just-in-time access",
+     "topic": "Just-in-time access",
+     "body": [
+      "Just-in-time (JIT) access grants privileges only when needed, for a limited time, often with approval and justification, then removes them automatically. It removes standing privilege, so a compromised account holds little power most of the time. Examples: privileged identity management that activates an admin role for two hours, or temporary access to a production server for a change window."
+     ]
+    },
+    {
+     "heading": "Passwordless authentication",
+     "topic": "Passwordless authentication",
+     "body": [
+      "Passwordless authentication removes the shared secret: users authenticate with a device-held private key unlocked by a biometric or PIN (Windows Hello for Business, platform authenticators, security keys) or with certificate-based authentication. With no password to phish, reuse or spray, the biggest credential attack paths close. Plan for device loss, account recovery that is as strong as enrolment, and legacy systems that still need passwords."
+     ]
+    },
+    {
+     "heading": "FIDO, WebAuthn, passkeys and biometrics",
+     "topic": "FIDO, WebAuthn, passkeys and biometrics",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "FIDO2 combines the W3C WebAuthn standard (the browser and website API) with the FIDO Alliance's CTAP (how the browser talks to an external authenticator such as a security key). At registration the authenticator creates a key pair unique to that website; the public key goes to the site. At login the site sends a challenge, the user unlocks the authenticator with a biometric or PIN, and the authenticator signs the challenge. Because the key is bound to the site's origin, a look-alike phishing site cannot use it.",
+      "Passkeys are FIDO credentials. Synced passkeys are backed up across a user's devices through a platform provider, which aids recovery; device-bound passkeys (such as on a hardware security key) never leave the device and give higher assurance for privileged users. The biometric never leaves the device: it only unlocks the local key, so the site never receives fingerprint or face data."
+     ]
+    }
+   ],
+   "diagrams": [
+    {
+     "type": "flow",
+     "title": "How a passkey login works",
+     "caption": "Tap each step. Order challenge: from the login request to the session.",
+     "ordered": true,
+     "steps": [
+      {
+       "label": "Site sends a challenge",
+       "sub": "Random value, with its origin",
+       "detail": "The relying party asks the browser to get an assertion for its own domain."
+      },
+      {
+       "label": "Browser checks the origin",
+       "sub": "WebAuthn",
+       "detail": "The browser only asks for the key registered to this exact site, which defeats look-alike phishing domains."
+      },
+      {
+       "label": "User unlocks the authenticator",
+       "sub": "Biometric or PIN, locally",
+       "detail": "The biometric stays on the device and only unlocks the private key."
+      },
+      {
+       "label": "Authenticator signs",
+       "sub": "Private key never leaves",
+       "detail": "The challenge is signed with the site-specific private key."
+      },
+      {
+       "label": "Site verifies",
+       "sub": "Stored public key",
+       "detail": "The site checks the signature with the public key from registration and starts a session."
+      }
+     ]
+    },
+    {
+     "type": "quadrant",
+     "title": "MFA methods by phishing resistance and convenience",
+     "caption": "A rough guide. Tap each quadrant.",
+     "x": "Convenience",
+     "y": "Phishing resistance",
+     "cells": [
+      {
+       "label": "Smart card or PIV",
+       "sub": "Resistant, less convenient",
+       "detail": "Certificate-based and strong, but needs readers and card management."
+      },
+      {
+       "label": "Passkeys and FIDO2",
+       "sub": "Resistant and convenient",
+       "detail": "Origin-bound keys unlocked by a biometric or PIN. The target state."
+      },
+      {
+       "label": "Hardware OTP token",
+       "sub": "Phishable, less convenient",
+       "detail": "Codes can be relayed by AitM kits, and tokens must be carried."
+      },
+      {
+       "label": "SMS or push without matching",
+       "sub": "Phishable, convenient",
+       "detail": "SIM swap, interception and MFA fatigue. Better than nothing, not enough for admins."
+      }
+     ]
+    }
+   ],
+   "examiner": {
+    "tests": [
+     "Factor types and what counts as true multi-factor.",
+     "Type I versus Type II biometric errors and CER.",
+     "Why FIDO2 and passkeys resist phishing.",
+     "Identity proofing and help-desk reset risks.",
+     "SSO benefits versus concentration risk; JIT removing standing privilege."
+    ],
+    "traps": [
+     {
+      "trap": "A password and a security question are two-factor authentication.",
+      "truth": "Both are something you know: single factor."
+     },
+     {
+      "trap": "False rejection is the more serious biometric error for security.",
+      "truth": "False acceptance (Type II) lets an impostor in. False rejection is an inconvenience."
+     },
+     {
+      "trap": "Any MFA stops phishing.",
+      "truth": "OTP codes and push approvals can be relayed or fatigued. Only origin-bound methods such as FIDO2 resist AitM phishing."
+     },
+     {
+      "trap": "Passkeys send your fingerprint to the website.",
+      "truth": "The biometric only unlocks a local key. The site receives a signature, never biometric data."
+     },
+     {
+      "trap": "Forcing password changes every 60 days improves security.",
+      "truth": "Current NIST guidance drops periodic changes; change on evidence of compromise and check against breached lists."
+     },
+     {
+      "trap": "Strong authentication makes proofing less important.",
+      "truth": "A strong credential issued to an impostor is worthless. Proofing and recovery must match."
+     }
+    ],
+    "mindset": "Match assurance to risk: stronger proofing and phishing-resistant factors for higher-value access, and no standing privilege where JIT will do. Every recovery path must be as strong as the front door."
+   },
+   "memory": "Type II = Impostor In (worse). CER low = accurate. FIDO binds the key to the site, so the fake site gets nothing.",
+   "recall": [
+    {
+     "q": "Name the three classic authentication factor types.",
+     "a": "Something you know, something you have, something you are."
+    },
+    {
+     "q": "What is a Type II biometric error?",
+     "a": "False acceptance: an impostor is accepted."
+    },
+    {
+     "q": "What does a lower crossover error rate mean?",
+     "a": "A more accurate biometric system."
+    },
+    {
+     "q": "Why is FIDO2 phishing-resistant?",
+     "a": "The key is bound to the site's origin, so a look-alike site cannot obtain a valid signature."
+    },
+    {
+     "q": "Synced versus device-bound passkeys?",
+     "a": "Synced passkeys are backed up across the user's devices; device-bound passkeys never leave one authenticator."
+    },
+    {
+     "q": "What is MFA fatigue and a mitigation?",
+     "a": "Spamming push prompts until a user approves; mitigate with number matching and phishing-resistant MFA."
+    },
+    {
+     "q": "What does just-in-time access remove?",
+     "a": "Standing privilege."
+    },
+    {
+     "q": "What three things does identity proofing do with evidence?",
+     "a": "Collect it, validate it is genuine, and verify it belongs to the applicant."
+    },
+    {
+     "q": "Which cookie flags protect session tokens?",
+     "a": "Secure, HttpOnly and SameSite."
+    }
+   ],
+   "board": {
+    "title": "The MFA bypass",
+    "brief": "Your company uses SMS one-time codes for Microsoft 365. A finance manager entered their password and code into a convincing fake login page; within minutes the attacker read their mailbox and set up a forwarding rule. Leadership asks why MFA did not stop it.",
+    "stages": [
+     {
+      "prompt": "How do you explain what happened to leadership?",
+      "options": [
+       {
+        "text": "The MFA product failed and should be replaced with another vendor",
+        "verdict": "wrong",
+        "feedback": "The product worked as designed; the method is relayable by design."
+       },
+       {
+        "text": "The fake site relayed the code live and stole the session; SMS codes can be relayed",
+        "verdict": "best",
+        "feedback": "An accurate, plain explanation of adversary-in-the-middle phishing and the method's limits."
+       },
+       {
+        "text": "The manager made a mistake and needs disciplinary action",
+        "verdict": "wrong",
+        "feedback": "Blaming the user ignores a control that can be defeated by a convincing page."
+       },
+       {
+        "text": "The SIM card was swapped by the attacker",
+        "verdict": "defensible",
+        "feedback": "A real SMS risk, but the evidence points to a phishing relay, not a SIM swap."
+       }
+      ]
+     },
+     {
+      "prompt": "What is the immediate containment?",
+      "options": [
+       {
+        "text": "Revoke all sessions and tokens, reset the password and remove the forwarding rule",
+        "verdict": "best",
+        "feedback": "A password reset alone leaves the stolen session valid; revoke tokens and undo persistence."
+       },
+       {
+        "text": "Reset the user's password straight away and ask them to choose a much stronger one",
+        "verdict": "defensible",
+        "feedback": "Necessary but not enough: the stolen session token may stay valid."
+       },
+       {
+        "text": "Disable MFA for the user while you investigate the incident",
+        "verdict": "wrong",
+        "feedback": "Weakens protection during an active compromise."
+       },
+       {
+        "text": "Send a phishing warning to all staff and close the incident",
+        "verdict": "wrong",
+        "feedback": "Awareness helps, but the attacker still has access and a forwarding rule."
+       }
+      ]
+     },
+     {
+      "prompt": "What long-term change do you recommend?",
+      "options": [
+       {
+        "text": "Switch from SMS codes to app push notifications for everyone",
+        "verdict": "defensible",
+        "feedback": "Better than SMS with number matching, but still relayable by AitM kits."
+       },
+       {
+        "text": "Run more phishing simulations every month until nobody in the company clicks any more",
+        "verdict": "wrong",
+        "feedback": "Training reduces but never eliminates clicks; it is not a technical fix."
+       },
+       {
+        "text": "Passkeys or FIDO2 keys, admins and finance first, with device conditional access",
+        "verdict": "best",
+        "feedback": "Removes the attack class for the riskiest users first, then extends it."
+       },
+       {
+        "text": "Block all external email links at the gateway",
+        "verdict": "wrong",
+        "feedback": "Unworkable for business and bypassed by other channels."
+       }
+      ]
+     }
+    ],
+    "debrief": "Not all MFA is equal: codes and pushes can be relayed. Contain by revoking sessions as well as passwords, and move high-risk users to phishing-resistant methods first."
+   }
+  },
+  {
+   "id": "5.3",
+   "title": "Federation with third-party services",
+   "hook": "Federation means a service trusts someone else's word that a user is who they say. Know where the identity provider lives, who holds the keys, and what happens when the trust breaks.",
+   "sections": [
+    {
+     "heading": "Federation roles and trust",
+     "body": [
+      "In federation, the identity provider (IdP) authenticates the user and issues a signed assertion or token; the service provider (SP) or relying party (RP) trusts that assertion and grants access according to its own authorisation rules. Trust is set up in advance by exchanging metadata and signing certificates. Attributes (claims) in the token, such as group or role, drive authorisation, so the SP must decide which claims it trusts.",
+      "Key risks: compromise of the IdP or its signing key lets an attacker forge tokens for every SP (as in the Golden SAML technique), misconfigured claim mappings grant excess rights, and accounts left in the SP after the IdP account is disabled survive the leaver process. Automated provisioning with SCIM keeps SP accounts in step with the IdP."
+     ]
+    },
+    {
+     "heading": "On-premises",
+     "topic": "On-premises",
+     "body": [
+      "On-premises federation runs the IdP inside your own data centre, for example Active Directory Federation Services (AD FS) or another on-premises SAML IdP linked to the directory. You control the infrastructure, keys and data location, and can federate with partners and SaaS. You also carry the full burden of patching, high availability, certificate renewal and protecting the token-signing keys, ideally in an HSM. Many organisations are migrating away from on-premises federation servers to cloud IdPs to reduce this attack surface."
+     ]
+    },
+    {
+     "heading": "Cloud",
+     "topic": "Cloud",
+     "body": [
+      "Cloud federation uses an identity-as-a-service provider (for example Microsoft Entra ID, Okta or Google) as the IdP for SaaS and cloud applications. Benefits: high availability, built-in MFA and conditional access, threat intelligence, and fast integration with thousands of apps. Considerations: dependence on the provider's availability and security, the shared responsibility model (the provider runs the service; you configure it, manage users and protect admin roles), data residency of identity data, and break-glass accounts for when federation fails."
+     ]
+    },
+    {
+     "heading": "Hybrid",
+     "topic": "Hybrid",
+     "body": [
+      "Hybrid identity links an on-premises directory with a cloud IdP, so users have one identity for both. Common methods: password hash synchronisation (a hash of the password hash is synced to the cloud, which then authenticates users itself and survives an on-premises outage), pass-through authentication (the cloud passes sign-ins to an on-premises agent that checks them against AD), and federation (the cloud redirects sign-ins to an on-premises IdP such as AD FS).",
+      "Hybrid creates paths between environments: a compromised on-premises domain can be used to attack the cloud tenant and the reverse. Protect the synchronisation servers as tier 0 assets, keep cloud administrators cloud-only rather than synced from on-premises, and monitor both sides."
+     ]
+    }
+   ],
+   "diagrams": [
+    {
+     "type": "flow",
+     "title": "A SAML single sign-on (SP-initiated)",
+     "caption": "Tap each step. Order challenge: from the first click to access.",
+     "ordered": true,
+     "steps": [
+      {
+       "label": "User visits the service",
+       "sub": "Service provider",
+       "detail": "The SP sees no session and creates an authentication request."
+      },
+      {
+       "label": "Redirect to the IdP",
+       "sub": "Through the browser",
+       "detail": "The browser carries the request to the identity provider."
+      },
+      {
+       "label": "IdP authenticates",
+       "sub": "Password, MFA, conditional access",
+       "detail": "The user proves identity to the IdP only; the SP never sees the credentials."
+      },
+      {
+       "label": "Signed assertion",
+       "sub": "Back via the browser",
+       "detail": "The IdP signs an assertion with claims and posts it to the SP."
+      },
+      {
+       "label": "SP validates and grants",
+       "sub": "Checks signature and claims",
+       "detail": "The SP verifies the signature with the IdP's certificate and applies its own authorisation."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Hybrid sign-in methods",
+     "caption": "Tap each for the trade-off.",
+     "columns": [
+      {
+       "label": "Password hash sync",
+       "points": [
+        "Cloud authenticates",
+        "Survives on-premises outage",
+        "Enables leaked-credential detection"
+       ],
+       "detail": "Simplest and most resilient; often the recommended default."
+      },
+      {
+       "label": "Pass-through auth",
+       "points": [
+        "On-premises agent checks AD",
+        "Passwords not stored in cloud",
+        "Depends on agents being up"
+       ],
+       "detail": "Suits strict policies on password data location."
+      },
+      {
+       "label": "Federation (AD FS)",
+       "points": [
+        "On-premises IdP",
+        "Most control and complexity",
+        "Signing keys are a prime target"
+       ],
+       "detail": "Needed for some advanced scenarios; many organisations are retiring it."
+      }
+     ]
+    }
+   ],
+   "examiner": {
+    "tests": [
+     "IdP versus SP or RP roles.",
+     "Where trust and keys sit in on-premises, cloud and hybrid models.",
+     "Risks of IdP and signing key compromise.",
+     "Keeping SP accounts in step with the IdP (SCIM, leavers).",
+     "Shared responsibility for cloud identity."
+    ],
+    "traps": [
+     {
+      "trap": "The service provider checks the user's password in SAML.",
+      "truth": "Only the IdP sees credentials; the SP validates a signed assertion."
+     },
+     {
+      "trap": "Using a cloud IdP moves all identity security to the provider.",
+      "truth": "The provider runs the platform; you still configure it, manage users and protect admin roles."
+     },
+     {
+      "trap": "Disabling the IdP account removes all access immediately.",
+      "truth": "Existing sessions and local SP accounts may persist. Revoke sessions and deprovision through SCIM."
+     },
+     {
+      "trap": "Cloud admin accounts should be synced from on-premises for consistency.",
+      "truth": "Keep cloud admins cloud-only so an on-premises compromise cannot take over the tenant."
+     }
+    ],
+    "mindset": "Federation concentrates trust. Protect the IdP and its keys as crown jewels, keep downstream accounts in step, and make sure a break on one side cannot take over the other."
+   },
+   "memory": "IdP vouches, SP trusts. Steal the signing key and you can vouch for anyone.",
+   "recall": [
+    {
+     "q": "What does the identity provider do in federation?",
+     "a": "Authenticates the user and issues a signed assertion or token."
+    },
+    {
+     "q": "What is Golden SAML?",
+     "a": "Forging SAML assertions using a stolen IdP token-signing key."
+    },
+    {
+     "q": "What does SCIM do?",
+     "a": "Automates provisioning and deprovisioning of accounts in service providers."
+    },
+    {
+     "q": "Which hybrid method keeps working if on-premises AD is down?",
+     "a": "Password hash synchronisation."
+    },
+    {
+     "q": "Why keep cloud admin accounts cloud-only?",
+     "a": "So an on-premises compromise cannot be used to take over the cloud tenant."
+    },
+    {
+     "q": "Name two federation standards.",
+     "a": "SAML 2.0 and OpenID Connect (also WS-Federation)."
+    }
+   ],
+   "board": {
+    "title": "The federation server",
+    "brief": "Your company runs an ageing on-premises AD FS farm for Microsoft 365 and twelve SaaS apps. The token-signing certificate is stored on the servers, the farm was last patched eight months ago, and only one engineer understands it.",
+    "stages": [
+     {
+      "prompt": "What is the most serious risk?",
+      "options": [
+       {
+        "text": "The engineer might resign and nobody else could support the farm",
+        "verdict": "defensible",
+        "feedback": "A real key-person risk, but not the most serious security exposure."
+       },
+       {
+        "text": "Theft of the signing key would let attackers forge access to every federated app",
+        "verdict": "best",
+        "feedback": "An unpatched server holding the signing key exposes every relying party at once."
+       },
+       {
+        "text": "Users might be annoyed by the AD FS login page design",
+        "verdict": "wrong",
+        "feedback": "Usability is not the critical exposure here."
+       },
+       {
+        "text": "The SaaS apps might stop supporting SAML in the future",
+        "verdict": "wrong",
+        "feedback": "Speculative and not a present risk."
+       }
+      ]
+     },
+     {
+      "prompt": "What strategy do you recommend?",
+      "options": [
+       {
+        "text": "Migrate apps to the cloud IdP with password hash sync, then retire AD FS",
+        "verdict": "best",
+        "feedback": "Removes the on-premises signing-key target and gains cloud MFA and resilience."
+       },
+       {
+        "text": "Patch the farm and leave the design unchanged",
+        "verdict": "defensible",
+        "feedback": "Urgent as an interim step, but keeps the risky architecture and key-person dependence."
+       },
+       {
+        "text": "Add a second AD FS farm in another data centre for redundancy",
+        "verdict": "wrong",
+        "feedback": "Doubles the attack surface without addressing the key risk."
+       },
+       {
+        "text": "Move all SaaS apps back to local usernames and passwords",
+        "verdict": "wrong",
+        "feedback": "Loses central control, MFA and leaver management."
+       }
+      ]
+     },
+     {
+      "prompt": "During migration, what protects the business if the cloud IdP is unavailable or misconfigured?",
+      "options": [
+       {
+        "text": "Two monitored, tested, cloud-only break-glass accounts",
+        "verdict": "best",
+        "feedback": "Guarantees recovery access while keeping it tightly controlled and visible."
+       },
+       {
+        "text": "Keep the old AD FS farm running indefinitely just in case",
+        "verdict": "wrong",
+        "feedback": "Leaves the original risk in place with no end date."
+       },
+       {
+        "text": "Give the engineer a global admin account with no MFA for emergencies",
+        "verdict": "wrong",
+        "feedback": "A standing unprotected admin account is a prime target."
+       },
+       {
+        "text": "Document a manual rollback plan for each application, with named contacts and steps",
+        "verdict": "defensible",
+        "feedback": "Useful, but does not guarantee admin access to fix the tenant."
+       }
+      ]
+     }
+    ],
+    "debrief": "The IdP's signing key is a crown jewel. Reduce the attack surface by moving to a managed IdP, patch in the meantime, and always keep tested, monitored break-glass access."
+   }
+  },
+  {
+   "id": "5.4",
+   "title": "Authorisation mechanisms",
+   "hook": "Once you know who someone is, a model decides what they may do. Know who sets the rules in each model, what the decision is based on, and where it is made and enforced.",
+   "sections": [
+    {
+     "heading": "Discretionary access control (DAC)",
+     "topic": "Discretionary access control (DAC)",
+     "body": [
+      "In DAC the owner of an object decides who may access it, usually through access control lists. Windows NTFS and Unix file permissions are DAC. It is flexible and easy to use, but permissions spread as owners share freely, malware running as the user inherits all the user's rights, and central oversight is weak. Identity-based access control is a form of DAC."
+     ]
+    },
+    {
+     "heading": "Mandatory access control (MAC)",
+     "topic": "Mandatory access control (MAC)",
+     "body": [
+      "In MAC the system enforces access based on security labels: subjects have clearances, objects have classifications, and a central authority sets the policy. Users cannot change permissions or share at their discretion. Access requires a clearance at or above the classification and, in compartmented systems, need to know for the category. MAC underpins the Bell-LaPadula model and military systems; SELinux and Windows integrity levels are practical implementations. It is strong but rigid and costly to administer.",
+      "Lattice-based access control is a form of MAC that defines the upper and lower bounds of access for each subject and object pair."
+     ]
+    },
+    {
+     "heading": "Role-based access control (RBAC)",
+     "topic": "Role-based access control (RBAC)",
+     "body": [
+      "RBAC assigns permissions to roles that mirror job functions, and users to roles. It is a form of non-discretionary access control set centrally by administrators. It simplifies administration and reviews, supports separation of duties (mutually exclusive roles) and fits stable organisations. Weaknesses: role explosion, poor fit for exceptions, and privilege creep when users collect roles as they move."
+     ]
+    },
+    {
+     "heading": "Rule-based access control",
+     "topic": "Rule-based access control",
+     "body": [
+      "Rule-based access control applies global rules to all subjects, regardless of identity: firewall rules, router access lists, and time-of-day or location restrictions. Rules are set by administrators and apply uniformly. Do not confuse the two RBACs: role-based depends on who you are (your role); rule-based depends on conditions that apply to everyone."
+     ]
+    },
+    {
+     "heading": "Attribute-based access control (ABAC)",
+     "topic": "Attribute-based access control (ABAC)",
+     "body": [
+      "ABAC decides access by evaluating policies over attributes of the subject (department, clearance, employment status), the object (classification, owner, project), the action (read, approve) and the environment (time, location, device health). Example: managers in finance may approve invoices under a limit during business hours from managed devices. It is very fine-grained and dynamic and scales better than roles for complex rules, but policies are harder to design, test and audit. XACML is a standard policy language; NIST SP 800-162 describes ABAC."
+     ]
+    },
+    {
+     "heading": "Risk-based (risk-adaptive) access control",
+     "topic": "Risk-based (risk-adaptive) access control",
+     "body": [
+      "Risk-based access control evaluates the risk of each request in real time, from signals such as unusual location, impossible travel, new device, leaked credentials, user behaviour and sensitivity of the resource, and adapts: allow, require step-up MFA, limit the session, or block. Conditional access policies in cloud identity platforms are a common implementation. It underpins zero trust, but depends on good signals and tuning to avoid both friction and blind spots."
+     ]
+    },
+    {
+     "heading": "Policy decision and enforcement points",
+     "topic": "Policy decision and enforcement points (PDP, PEP)",
+     "body": [
+      "The policy decision point (PDP) evaluates a request against policy and decides; the policy enforcement point (PEP) sits in the path, intercepts requests, asks the PDP and enforces the answer. In NIST SP 800-207 zero trust, the PDP comprises the policy engine and policy administrator, and PEPs sit in front of resources (gateways, proxies, agents). Policy information points feed attributes and signals to the PDP. Separating decision from enforcement gives consistent policy across many enforcement points, but makes the PDP a critical, highly available asset."
+     ]
+    }
+   ],
+   "diagrams": [
+    {
+     "type": "matrix",
+     "title": "Access control models compared",
+     "caption": "Test me hides the cells. Tap a model for an example.",
+     "corner": "Model",
+     "cols": [
+      "Who sets access",
+      "Based on"
+     ],
+     "rows": [
+      {
+       "label": "DAC",
+       "cells": [
+        "The object's owner",
+        "Identity and owner's ACLs"
+       ],
+       "detail": "NTFS and Unix file permissions."
+      },
+      {
+       "label": "MAC",
+       "cells": [
+        "Central authority, system enforced",
+        "Labels: clearance and classification"
+       ],
+       "detail": "Military systems, SELinux."
+      },
+      {
+       "label": "RBAC",
+       "cells": [
+        "Administrators",
+        "Job role"
+       ],
+       "detail": "Cashier, supervisor and branch manager roles in a POS system."
+      },
+      {
+       "label": "Rule-based",
+       "cells": [
+        "Administrators",
+        "Global rules for everyone"
+       ],
+       "detail": "Firewall rules; no logons after 22:00."
+      },
+      {
+       "label": "ABAC",
+       "cells": [
+        "Policy authors",
+        "Subject, object, action and environment attributes"
+       ],
+       "detail": "Finance managers approve under a limit from managed devices."
+      },
+      {
+       "label": "Risk-based",
+       "cells": [
+        "Policy plus real-time analytics",
+        "Calculated risk of the request"
+       ],
+       "detail": "Step-up MFA on impossible travel."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "PEP and PDP in action",
+     "caption": "Tap each step. Order challenge: from request to enforcement.",
+     "ordered": true,
+     "steps": [
+      {
+       "label": "Subject requests access",
+       "sub": "User, device or service",
+       "detail": "The request reaches the resource's gateway."
+      },
+      {
+       "label": "PEP intercepts",
+       "sub": "Gateway, proxy or agent",
+       "detail": "Nothing passes until a decision is made."
+      },
+      {
+       "label": "PDP evaluates",
+       "sub": "Policy plus attributes",
+       "detail": "Uses identity, device, context and risk signals from policy information points."
+      },
+      {
+       "label": "PEP enforces",
+       "sub": "Allow, step up or deny",
+       "detail": "Applies the decision and logs it."
+      }
+     ]
+    }
+   ],
+   "examiner": {
+    "tests": [
+     "Identify the model from a description.",
+     "Role-based versus rule-based.",
+     "DAC versus MAC: who can change permissions.",
+     "ABAC attributes: subject, object, action, environment.",
+     "PDP versus PEP roles in zero trust."
+    ],
+    "traps": [
+     {
+      "trap": "In MAC, owners can grant access to colleagues they trust.",
+      "truth": "Only the system and central policy decide in MAC. Owner discretion is DAC."
+     },
+     {
+      "trap": "Rule-based access control means rules about roles.",
+      "truth": "Rule-based applies global conditions to everyone; role-based depends on job role."
+     },
+     {
+      "trap": "The PEP decides whether access is allowed.",
+      "truth": "The PDP decides; the PEP enforces the decision."
+     },
+     {
+      "trap": "RBAC is the most fine-grained model.",
+      "truth": "ABAC is finer-grained, combining many attributes and context."
+     },
+     {
+      "trap": "DAC protects well against malware.",
+      "truth": "Malware running as the user inherits all the user's discretionary rights."
+     }
+    ],
+    "mindset": "Pick the model that fits the requirement: labels and central control for classified data (MAC), job functions for stable organisations (RBAC), context for dynamic and zero trust access (ABAC and risk-based)."
+   },
+   "memory": "DAC: Data owner decides. MAC: Mandatory labels. Role = who you are; Rule = for all. PDP Decides, PEP Enforces.",
+   "recall": [
+    {
+     "q": "Who decides access in DAC?",
+     "a": "The object's owner."
+    },
+    {
+     "q": "What does MAC compare?",
+     "a": "The subject's clearance and need to know against the object's classification label."
+    },
+    {
+     "q": "Role-based versus rule-based?",
+     "a": "Role-based grants by job role; rule-based applies global conditions to all subjects."
+    },
+    {
+     "q": "Name the four ABAC attribute types.",
+     "a": "Subject, object, action and environment."
+    },
+    {
+     "q": "What does the PEP do?",
+     "a": "Intercepts requests and enforces the PDP's decision."
+    },
+    {
+     "q": "Give a risk-based access example.",
+     "a": "Requiring step-up MFA or blocking when sign-in risk is high (impossible travel, leaked credentials)."
+    },
+    {
+     "q": "Which model suffers most from role explosion?",
+     "a": "RBAC."
+    }
+   ],
+   "board": {
+    "title": "The pricing system",
+    "brief": "Your retail pricing system lets any user who creates a price file share edit rights with anyone. Price errors have cost money, and auditors found buyers approving their own price changes. The business wants a fix that scales across 50 buyers and 8 categories.",
+    "stages": [
+     {
+      "prompt": "Which model describes the current system?",
+      "options": [
+       {
+        "text": "Mandatory access control",
+        "verdict": "wrong",
+        "feedback": "MAC is centrally enforced with labels; here owners share at will."
+       },
+       {
+        "text": "Discretionary access control",
+        "verdict": "best",
+        "feedback": "Creators decide who gets access, which is exactly DAC and why rights have spread."
+       },
+       {
+        "text": "Rule-based access control",
+        "verdict": "wrong",
+        "feedback": "There are no global conditions here; access depends on owners' choices."
+       },
+       {
+        "text": "Role-based access control, since buyers all share the buyer job role",
+        "verdict": "defensible",
+        "feedback": "There is a buyer role, but sharing by creators is discretionary."
+       }
+      ]
+     },
+     {
+      "prompt": "What model do you recommend for the new design?",
+      "options": [
+       {
+        "text": "RBAC with buyer and approver roles, scoped by a category attribute",
+        "verdict": "best",
+        "feedback": "Roles enforce separation of duties; an attribute scopes access without exploding roles."
+       },
+       {
+        "text": "One role per buyer per category, giving 400 separate roles to maintain",
+        "verdict": "defensible",
+        "feedback": "Would work, but role explosion makes it costly to manage and review."
+       },
+       {
+        "text": "Keep DAC but train buyers to share less",
+        "verdict": "wrong",
+        "feedback": "Training does not enforce separation of duties."
+       },
+       {
+        "text": "Switch to MAC and put secret classification labels on all of the price files",
+        "verdict": "wrong",
+        "feedback": "Rigid and costly, and classification is not the problem."
+       }
+      ]
+     },
+     {
+      "prompt": "Head office wants price changes over 20% blocked outside business hours unless a manager approves from a managed device. Where is this decided and enforced?",
+      "options": [
+       {
+        "text": "A central PDP decides; the app's gateway enforces as the PEP",
+        "verdict": "best",
+        "feedback": "Correct split: central decision with context, enforcement in the request path."
+       },
+       {
+        "text": "The buyer's own laptop decides and enforces it locally",
+        "verdict": "wrong",
+        "feedback": "Client-side enforcement can be bypassed by the user."
+       },
+       {
+        "text": "Hard-code the rule separately into each screen of the pricing application",
+        "verdict": "defensible",
+        "feedback": "Can work, but scatters policy and makes it hard to change and audit."
+       },
+       {
+        "text": "The firewall decides by blocking the application after hours",
+        "verdict": "wrong",
+        "feedback": "Too coarse: it blocks all use, not the risky change."
+       }
+      ]
+     }
+    ],
+    "debrief": "Name the model first, then choose one that enforces separation of duties at scale. Combine roles with attributes to avoid role explosion, and keep decision and enforcement separate."
+   }
+  },
+  {
+   "id": "5.5",
+   "title": "Identity and access provisioning lifecycle",
+   "hook": "Access is not granted once. People join, move and leave; services are created and forgotten. The lifecycle is where privilege creep, orphaned accounts and standing admin rights are made or prevented.",
+   "sections": [
+    {
+     "heading": "Provisioning and deprovisioning",
+     "topic": "Provisioning and deprovisioning: joiners, movers, leavers",
+     "body": [
+      "Joiners: access is provisioned from an authoritative source (usually HR) after identity proofing, based on the role, with manager and owner approval for anything beyond the baseline. Movers: when people change jobs, new access is added and old access removed; failing to remove it causes privilege creep. Leavers: access is disabled promptly, ideally automatically when HR records the leaving date, and immediately for hostile or involuntary departures (often during the exit meeting). Disable first, then delete after a retention period; transfer ownership of data and mailboxes.",
+      "Automation through an identity governance and administration (IGA) platform driven by HR events, with SCIM to downstream applications, is far more reliable than tickets and email."
+     ]
+    },
+    {
+     "heading": "Role definition and transition",
+     "topic": "Role definition and transition",
+     "body": [
+      "Roles should be defined with business owners from real job functions, documented with the access each needs, and checked for toxic combinations that break separation of duties. Role mining analyses existing access to propose roles but risks baking in today's excess. During a transition (reorganisation, merger, system migration) map old roles to new ones deliberately, set an end date for temporary dual access, and review afterwards."
+     ]
+    },
+    {
+     "heading": "Account access reviews",
+     "topic": "Account access reviews: user, system, service",
+     "body": [
+      "Access reviews (recertification) have accountable people confirm that each account still needs its access. User account reviews are done by managers or data owners; system and privileged account reviews look at administrators and local accounts; service account reviews check each non-human account has an owner, a purpose and least privilege. Frequency follows risk: privileged access often quarterly, standard access at least yearly, and on events such as role changes.",
+      "Reviews fail when reviewers rubber-stamp long lists. Make them effective with clear, business-readable entitlements, risk highlighting, small batches, and removal by default if not confirmed. Look for dormant accounts, orphaned accounts (no owner or leaver), and excessive privilege."
+     ]
+    },
+    {
+     "heading": "Privilege escalation",
+     "topic": "Privilege escalation: sudo, auditing its use",
+     "body": [
+      "Legitimate privilege escalation lets users perform administrative tasks without logging on as root or administrator: sudo on Linux and Unix (configured in sudoers to allow named users specific commands), Run as administrator and User Account Control on Windows. Restrict sudo to specific commands rather than ALL, avoid shell escapes, require re-authentication, and log every use centrally. Illegitimate escalation (exploiting vulnerabilities or misconfiguration to gain higher rights) is detected through the same logs. Vertical escalation gains higher privilege; horizontal escalation gains another user's privilege at the same level."
+     ]
+    },
+    {
+     "heading": "Administrator groups and least privilege for elevation",
+     "topic": "Administrator groups and least privilege for elevation",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "The 2027 outline names administrator groups and least privilege for elevation. Keep membership of powerful groups (Domain Admins, Enterprise Admins, Global Administrator, root-equivalent groups) minimal and ideally empty of standing members, using just-in-time elevation through privileged identity or access management. Use separate admin accounts from everyday accounts, tiered administration (tier 0 identity systems, tier 1 servers, tier 2 workstations) so credentials do not cross tiers, granular admin roles instead of all-powerful ones, and alerts on any change to privileged group membership."
+     ]
+    },
+    {
+     "heading": "Service account management",
+     "topic": "Service account management",
+     "body": [
+      "Service accounts run applications and scheduled tasks. They often have high privilege, passwords that never change, no owner, and are excluded from MFA, which makes them favourite attack targets (Kerberoasting). Manage them with an inventory and named owners, least privilege, no interactive logon, long random passwords rotated automatically (group managed service accounts in Windows, managed identities in the cloud), secrets in vaults rather than scripts, and monitoring for unusual use."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "cycle",
+    "title": "The identity lifecycle",
+    "caption": "Govern sits at the centre. Order challenge: go round from joiner.",
+    "ordered": true,
+    "centre": "Govern",
+    "centreDetail": "Policy, ownership, reviews and audit apply at every stage.",
+    "steps": [
+     {
+      "label": "Joiner",
+      "detail": "Proof identity; provision baseline access from HR data."
+     },
+     {
+      "label": "Use and monitor",
+      "detail": "Log activity; detect misuse and dormant accounts."
+     },
+     {
+      "label": "Mover",
+      "detail": "Add new access and remove old access to stop privilege creep."
+     },
+     {
+      "label": "Review",
+      "detail": "Owners recertify access; unconfirmed access is removed."
+     },
+     {
+      "label": "Leaver",
+      "detail": "Disable promptly, revoke sessions, transfer data, then delete after retention."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "Joiner, mover, leaver controls and timing.",
+     "Privilege creep and how reviews catch it.",
+     "Who performs access reviews.",
+     "Service account risks and controls.",
+     "Sudo configuration and auditing; JIT for admin groups."
+    ],
+    "traps": [
+     {
+      "trap": "Delete a leaver's account immediately.",
+      "truth": "Disable immediately; delete after the retention period, once data and ownership are transferred."
+     },
+     {
+      "trap": "IT should approve access because it knows the systems.",
+      "truth": "Managers and data owners approve and review access; IT implements."
+     },
+     {
+      "trap": "A mover simply needs new access added.",
+      "truth": "Old access must be removed too, or privilege creep follows."
+     },
+     {
+      "trap": "Service accounts are exempt from reviews because they are not people.",
+      "truth": "They need owners, reviews and least privilege more than anyone."
+     },
+     {
+      "trap": "Granting sudo ALL to trusted admins is acceptable.",
+      "truth": "Limit sudo to the commands needed and log every use."
+     }
+    ],
+    "mindset": "Automate the lifecycle from an authoritative source, remove access as readily as you grant it, and make an accountable person confirm every privilege on a schedule."
+   },
+   "memory": "Movers are the leaky stage: add new, remove old. Leaver: Disable now, Delete later.",
+   "recall": [
+    {
+     "q": "What is privilege creep?",
+     "a": "Accumulating access over time, usually as people move roles without old access being removed."
+    },
+    {
+     "q": "Disable or delete a leaver's account first?",
+     "a": "Disable immediately; delete after the retention period."
+    },
+    {
+     "q": "Who should review user access?",
+     "a": "Managers and data owners."
+    },
+    {
+     "q": "What is an orphaned account?",
+     "a": "An account with no current owner, such as one belonging to a leaver."
+    },
+    {
+     "q": "Vertical versus horizontal privilege escalation?",
+     "a": "Vertical gains higher privilege; horizontal gains another user's privileges at the same level."
+    },
+    {
+     "q": "Name two controls for service accounts.",
+     "a": "Named owners and automatic password rotation (also no interactive logon, least privilege, vaulted secrets)."
+    },
+    {
+     "q": "What is tiered administration?",
+     "a": "Separating admin credentials by tier (identity systems, servers, workstations) so they never cross to lower tiers."
+    }
+   ],
+   "board": {
+    "title": "The leaver who kept access",
+    "brief": "Six weeks after a buyer resigned, logs show their account downloading supplier contracts at night. HR emailed IT the leaving date, but the ticket was lost. An access review last quarter was signed off with no changes across 2,000 accounts.",
+    "stages": [
+     {
+      "prompt": "What do you do first?",
+      "options": [
+       {
+        "text": "Disable the account, revoke sessions and preserve logs for investigation",
+        "verdict": "best",
+        "feedback": "Stop the access and keep the evidence; a possible data theft is in progress."
+       },
+       {
+        "text": "Call the former buyer and ask whether they are still using the account",
+        "verdict": "wrong",
+        "feedback": "Alerts a possible suspect and does not stop the access."
+       },
+       {
+        "text": "Delete the account straight away so it can never be used again",
+        "verdict": "defensible",
+        "feedback": "Stops access, but deleting may destroy evidence and data you still need."
+       },
+       {
+        "text": "Reset the password and keep monitoring",
+        "verdict": "wrong",
+        "feedback": "Active sessions or tokens may survive, and the account should not exist at all."
+       }
+      ]
+     },
+     {
+      "prompt": "What is the root cause to fix?",
+      "options": [
+       {
+        "text": "The person who lost the ticket",
+        "verdict": "wrong",
+        "feedback": "Blaming an individual ignores a process with no safeguard."
+       },
+       {
+        "text": "A manual, email-driven leaver process with no reconciliation against HR",
+        "verdict": "best",
+        "feedback": "Automate leavers from HR and reconcile accounts so a lost message cannot leave access open."
+       },
+       {
+        "text": "Weak passwords on buyer accounts across the business",
+        "verdict": "wrong",
+        "feedback": "The account worked because it was never disabled, not because of the password."
+       },
+       {
+        "text": "The absence of data loss prevention on contract downloads from the buying system",
+        "verdict": "defensible",
+        "feedback": "DLP might have caught the download, but the access should not have existed."
+       }
+      ]
+     },
+     {
+      "prompt": "How do you make access reviews meaningful?",
+      "options": [
+       {
+        "text": "Tell managers to review more carefully next time",
+        "verdict": "wrong",
+        "feedback": "Exhortation without design changes repeats the rubber-stamp."
+       },
+       {
+        "text": "Have the IT team review all 2,000 accounts centrally instead of the managers",
+        "verdict": "defensible",
+        "feedback": "IT can find orphans, but cannot judge business need; owners must confirm."
+       },
+       {
+        "text": "Owner reviews in small risk-ranked batches, removal if unconfirmed",
+        "verdict": "best",
+        "feedback": "Targets attention, makes inaction safe, and catches leavers automatically."
+       },
+       {
+        "text": "Increase review frequency to monthly for all accounts",
+        "verdict": "wrong",
+        "feedback": "More rubber-stamping, not better reviews."
+       }
+      ]
+     }
+    ],
+    "debrief": "Contain and preserve first. Then fix the process, not the person: drive leavers from HR automatically, reconcile accounts, and design reviews so that doing nothing removes access."
+   }
+  },
+  {
+   "id": "5.6",
+   "title": "Authentication and authorisation systems",
+   "hook": "Behind every login is a protocol. Know what each one carries, who issues what to whom, and where it breaks: Kerberos tickets, RADIUS and TACACS+ for network kit, LDAP directories, and SAML, OAuth and OpenID Connect on the web.",
+   "sections": [
+    {
+     "heading": "Kerberos",
+     "body": [
+      "Kerberos is the ticket-based authentication protocol of Active Directory and many Unix realms. The key distribution centre (KDC) has two services: the authentication service (AS) and the ticket-granting service (TGS). The user authenticates to the AS and receives a ticket-granting ticket (TGT), encrypted with the KRBTGT account's key. To reach a service, the client presents the TGT to the TGS and receives a service ticket encrypted with the service account's key, which it presents to the service. Passwords never cross the network; tickets are time-limited, so clocks must be synchronised (default tolerance five minutes).",
+      "Weaknesses: the KDC is a single point of failure and a crown jewel; tickets and hashes can be stolen and reused (pass the ticket, golden and silver tickets, Kerberoasting); and it depends on accurate time. Kerberos gives SSO inside the realm and mutual authentication."
+     ],
+     "points": [
+      "AS issues the TGT; TGS issues service tickets.",
+      "Golden ticket = forged TGT (KRBTGT key); silver ticket = forged service ticket (service key)."
+     ]
+    },
+    {
+     "heading": "RADIUS, TACACS+ and Diameter",
+     "body": [
+      "RADIUS provides AAA for network access (VPN, Wi-Fi, 802.1X). It uses UDP, combines authentication and authorisation, and encrypts only the password in the access request, so it should run over a protected network or RadSec (RADIUS over TLS). TACACS+ (Cisco-originated) uses TCP, encrypts the whole payload and separates authentication, authorisation and accounting, which allows per-command authorisation and logging for administering network devices. Diameter is RADIUS's successor, used in mobile networks."
+     ]
+    },
+    {
+     "heading": "LDAP and directories",
+     "body": [
+      "Directories store identities and attributes; LDAP is the protocol to query and update them (Active Directory supports LDAP). Plain LDAP on port 389 sends data, and with simple binds passwords, in clear text; use LDAPS (port 636) or StartTLS, require signing and channel binding, and avoid anonymous binds. Directories are tier 0 assets: whoever controls the directory controls every account."
+     ]
+    },
+    {
+     "heading": "SAML, OAuth 2.0 and OpenID Connect",
+     "body": [
+      "SAML 2.0 is an XML standard for exchanging authentication and attribute assertions between an identity provider and a service provider; it is mainly for browser-based enterprise SSO. OAuth 2.0 is an authorisation framework, not an authentication protocol: it lets a user grant a client application limited access (scopes) to a resource on their behalf, using access tokens and refresh tokens issued by an authorisation server, without sharing the password. Use the authorisation code flow with PKCE; the implicit flow is deprecated. OpenID Connect adds an identity layer on top of OAuth 2.0, with an ID token (a signed JSON Web Token) telling the client who the user is.",
+      "Risks: consent phishing (tricking users into granting a malicious app broad scopes), token theft and replay, weak token validation (unsigned or wrongly validated JWTs), and over-broad scopes. Control app consent centrally, keep tokens short-lived, and validate signatures, audiences and expiry."
+     ]
+    },
+    {
+     "heading": "Authorisation systems",
+     "body": [
+      "The 2027 label for this objective adds authorisation systems: the platforms that hold and evaluate entitlements. Examples include directory group membership and access control lists, privileged access management, cloud identity and access management policies (role assignments and policy documents), policy engines that evaluate ABAC or risk-based rules (often expressed as policy as code), and OAuth authorisation servers issuing scoped tokens. Good practice is to centralise decisions, keep policies versioned and testable, and log every decision for audit."
+     ]
+    }
+   ],
+   "diagrams": [
+    {
+     "type": "flow",
+     "title": "Kerberos authentication",
+     "caption": "Tap each step. Order challenge: from logon to service access.",
+     "ordered": true,
+     "steps": [
+      {
+       "label": "Request to the AS",
+       "sub": "User logs on",
+       "detail": "The client proves knowledge of the user's key (pre-authentication) to the authentication service."
+      },
+      {
+       "label": "TGT issued",
+       "sub": "Encrypted with KRBTGT key",
+       "detail": "The ticket-granting ticket proves the user authenticated, for a limited time."
+      },
+      {
+       "label": "TGT to the TGS",
+       "sub": "Ask for a service",
+       "detail": "The client presents the TGT and names the service it wants."
+      },
+      {
+       "label": "Service ticket issued",
+       "sub": "Encrypted with the service key",
+       "detail": "Only the target service can decrypt it."
+      },
+      {
+       "label": "Ticket to the service",
+       "sub": "Access granted",
+       "detail": "The service validates the ticket; mutual authentication is optional but available."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "RADIUS versus TACACS+",
+     "caption": "Tap each for where it fits.",
+     "columns": [
+      {
+       "label": "RADIUS",
+       "points": [
+        "UDP",
+        "Encrypts the password only",
+        "Combines authentication and authorisation"
+       ],
+       "detail": "Network access: Wi-Fi, VPN, 802.1X. Protect it with RadSec or a trusted network."
+      },
+      {
+       "label": "TACACS+",
+       "points": [
+        "TCP",
+        "Encrypts the whole payload",
+        "Separates all three As"
+       ],
+       "detail": "Device administration with per-command authorisation and accounting."
+      }
+     ]
+    },
+    {
+     "type": "matrix",
+     "title": "Web identity standards",
+     "caption": "Test me hides the cells.",
+     "corner": "Standard",
+     "cols": [
+      "Purpose",
+      "Token format"
+     ],
+     "rows": [
+      {
+       "label": "SAML 2.0",
+       "cells": [
+        "Authentication and attributes for SSO",
+        "XML assertion"
+       ],
+       "detail": "Enterprise browser SSO between IdP and SP."
+      },
+      {
+       "label": "OAuth 2.0",
+       "cells": [
+        "Delegated authorisation",
+        "Access token (often JWT)"
+       ],
+       "detail": "Lets an app act on a resource for the user, within scopes. Not authentication."
+      },
+      {
+       "label": "OpenID Connect",
+       "cells": [
+        "Authentication on top of OAuth",
+        "ID token (JWT)"
+       ],
+       "detail": "Tells the client who the user is; common for modern and mobile apps."
+      }
+     ]
+    }
+   ],
+   "examiner": {
+    "tests": [
+     "Kerberos components and ticket flow.",
+     "RADIUS versus TACACS+ differences.",
+     "OAuth is authorisation; OIDC is authentication.",
+     "Securing LDAP.",
+     "Token and consent risks in modern authorisation."
+    ],
+    "traps": [
+     {
+      "trap": "OAuth 2.0 authenticates users.",
+      "truth": "OAuth delegates authorisation. OpenID Connect adds authentication with an ID token."
+     },
+     {
+      "trap": "RADIUS encrypts the whole packet.",
+      "truth": "RADIUS encrypts only the password. TACACS+ encrypts the whole payload."
+     },
+     {
+      "trap": "Kerberos sends hashed passwords to each service.",
+      "truth": "Services receive tickets; passwords never cross the network."
+     },
+     {
+      "trap": "Kerberos works regardless of clock settings.",
+      "truth": "Tickets are time-stamped; clock skew beyond tolerance (default five minutes) breaks authentication."
+     },
+     {
+      "trap": "LDAP on port 389 is encrypted by default.",
+      "truth": "Plain LDAP is clear text. Use LDAPS or StartTLS with signing."
+     }
+    ],
+    "mindset": "Know what each protocol proves and protects. Choose the one whose guarantees match the job, and protect the issuers (KDC, IdP, authorisation server) as the most valuable systems you own."
+   },
+   "memory": "Kerberos: AS gives TGT, TGS gives tickets. TACACS+ = Total encryption, TCP, Three As apart. OAuth = Authorise; OIDC = I'm this person.",
+   "recall": [
+    {
+     "q": "What does the Kerberos AS issue?",
+     "a": "A ticket-granting ticket (TGT)."
+    },
+    {
+     "q": "What does the TGS issue?",
+     "a": "Service tickets."
+    },
+    {
+     "q": "Why does Kerberos need synchronised clocks?",
+     "a": "Tickets are time-stamped to prevent replay; skew beyond tolerance breaks authentication."
+    },
+    {
+     "q": "Which encrypts the whole payload, RADIUS or TACACS+?",
+     "a": "TACACS+."
+    },
+    {
+     "q": "Is OAuth 2.0 authentication or authorisation?",
+     "a": "Authorisation (delegated access)."
+    },
+    {
+     "q": "What does OpenID Connect add?",
+     "a": "An identity layer with an ID token telling the client who the user is."
+    },
+    {
+     "q": "Which OAuth flow is recommended for apps?",
+     "a": "Authorisation code flow with PKCE."
+    },
+    {
+     "q": "Secure alternative to LDAP on 389?",
+     "a": "LDAPS on 636, or StartTLS, with signing and channel binding."
+    }
+   ],
+   "board": {
+    "title": "The helpful app",
+    "brief": "Several staff granted a new 'PDF organiser' app access to their Microsoft 365 accounts through an OAuth consent screen. The app requested permission to read and send mail and to access files. It is now sending invoices with altered bank details to suppliers.",
+    "stages": [
+     {
+      "prompt": "Why did resetting the users' passwords not stop the app?",
+      "options": [
+       {
+        "text": "The app holds OAuth tokens the users granted; it never needed passwords",
+        "verdict": "best",
+        "feedback": "Consent grants tokens that survive password resets until revoked."
+       },
+       {
+        "text": "The users used weak passwords that the attacker guessed again",
+        "verdict": "wrong",
+        "feedback": "The app does not use passwords at all; it uses granted tokens."
+       },
+       {
+        "text": "MFA was not enabled on the affected users' accounts at the time of consent",
+        "verdict": "defensible",
+        "feedback": "MFA matters, but consent phishing bypasses it because the user grants access."
+       },
+       {
+        "text": "Kerberos tickets were cached on the users' laptops",
+        "verdict": "wrong",
+        "feedback": "Cloud OAuth tokens are the mechanism here, not Kerberos."
+       }
+      ]
+     },
+     {
+      "prompt": "What is the containment step?",
+      "options": [
+       {
+        "text": "Revoke the app's consent and tokens tenant-wide, then review audit logs",
+        "verdict": "best",
+        "feedback": "Removes the app's access and finds what it read and sent."
+       },
+       {
+        "text": "Ask every affected user to uninstall the app from their own computers and phones",
+        "verdict": "wrong",
+        "feedback": "The app is a cloud service with tokens; there is nothing to uninstall locally."
+       },
+       {
+        "text": "Block the app's sending domain at the email gateway",
+        "verdict": "defensible",
+        "feedback": "May help, but the app sends from the users' own mailboxes."
+       },
+       {
+        "text": "Warn suppliers about invoice fraud",
+        "verdict": "defensible",
+        "feedback": "An important follow-up, but the app is still active."
+       }
+      ]
+     },
+     {
+      "prompt": "What prevents this class of attack?",
+      "options": [
+       {
+        "text": "Train users never to click on any link in any email",
+        "verdict": "wrong",
+        "feedback": "Unrealistic and leaves the consent path open."
+       },
+       {
+        "text": "Require admin approval for apps that request sensitive scopes",
+        "verdict": "best",
+        "feedback": "Closes user consent to risky scopes while giving a legitimate route."
+       },
+       {
+        "text": "Block all third-party apps permanently",
+        "verdict": "defensible",
+        "feedback": "Effective but blunt; it blocks legitimate business tools too."
+       },
+       {
+        "text": "Shorten all session timeouts to five minutes",
+        "verdict": "wrong",
+        "feedback": "Hurts usability and does not stop refresh tokens issued to the app."
+       }
+      ]
+     }
+    ],
+    "debrief": "OAuth consent grants tokens that outlive password resets. Revoke consent and tokens to contain, and govern who may consent to which scopes to prevent it."
+   }
+  }
+ ]
+}
