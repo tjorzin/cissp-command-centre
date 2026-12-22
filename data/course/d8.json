@@ -1,0 +1,1384 @@
+{
+ "domain": 8,
+ "overview": {
+  "summary": [
+   "Domain 8 covers building and buying software securely: security across the development lifecycle, controls in the development ecosystem (languages, libraries, pipelines, repositories, testing tools), measuring whether software security works, the risks of acquired software and services, and secure coding standards. It is 10% of the 2024 outline and 11.2% in 2027.",
+   "The exam asks as a manager, not a programmer: where security belongs in the lifecycle (early and throughout), which testing finds which flaws, how to govern open source and suppliers, and which coding practice prevents which weakness.",
+   "The 2027 outline adds the Secure Software Development Framework and SBOM requirements, shift left, memory-safe languages, software composition analysis for open source (moved into 8.4) and function as a service; it drops SCA and IAST from 8.2 and software-defined security from 8.5."
+  ],
+  "mindset": "Build security in from requirements onwards, automate checks in the pipeline, know every component you ship, hold suppliers to the same standard you hold yourself, and fix classes of flaw with safe patterns rather than chasing instances.",
+  "map": {
+   "type": "flow",
+   "title": "Domain 8 from process to code",
+   "caption": "Tap each stage.",
+   "steps": [
+    {
+     "label": "Lifecycle (8.1)",
+     "sub": "Methodologies, maturity, SSDF",
+     "detail": "Security in every phase and every methodology, measured by maturity models."
+    },
+    {
+     "label": "Ecosystem (8.2)",
+     "sub": "Languages, libraries, pipelines",
+     "detail": "The tools and environments where code is written, built and run."
+    },
+    {
+     "label": "Effectiveness (8.3)",
+     "sub": "Change audit, risk analysis",
+     "detail": "Proving software security works and managing residual risk."
+    },
+    {
+     "label": "Acquired software (8.4)",
+     "sub": "COTS, open source, cloud",
+     "detail": "Security of what you buy, borrow or subscribe to."
+    },
+    {
+     "label": "Secure coding (8.5)",
+     "sub": "Weaknesses, APIs, practices",
+     "detail": "The standards and patterns that prevent common flaws."
+    }
+   ]
+  }
+ },
+ "modules": [
+  {
+   "id": "8.1",
+   "title": "Security in the software development lifecycle",
+   "hook": "Every methodology, from Waterfall to DevSecOps, has the same rule: security is a requirement from day one and a check at every step, not a gate at the end.",
+   "sections": [
+    {
+     "heading": "Security across the SDLC",
+     "body": [
+      "A typical SDLC runs: requirements, design, development, testing, deployment, and operations and maintenance, ending in retirement. Security activities map to each: security and privacy requirements and abuse cases; threat modelling and secure design review; secure coding standards, code review and static analysis; security testing (SAST, DAST, penetration testing); secure configuration, approval and release; monitoring, patching and incident response; secure decommissioning. Fixing a flaw in requirements or design costs a small fraction of fixing it in production."
+     ]
+    },
+    {
+     "heading": "Methodologies",
+     "topic": "Methodologies: Agile, Waterfall, DevOps, DevSecOps, SAFe",
+     "body": [
+      "Waterfall runs phases in sequence with sign-off between them; it suits stable, well-understood requirements and makes security gates easy to place, but changes late in the project are costly. The spiral model iterates with risk analysis in each loop. Agile delivers working software in short iterations (sprints) with changing requirements; security must be built into user stories (security stories and abuse stories), the definition of done, and each sprint rather than a final phase.",
+      "DevOps joins development and operations with automation, continuous integration and continuous delivery, and shared responsibility. DevSecOps adds security as a shared responsibility, automated in the pipeline (static analysis, dependency checks, secrets scanning, infrastructure-as-code checks, container scanning) with security champions in teams. SAFe (Scaled Agile Framework) coordinates many Agile teams in large organisations through agile release trains; security needs to be part of the programme backlog and architecture runway."
+     ]
+    },
+    {
+     "heading": "Maturity models",
+     "topic": "Maturity models: CMM, SAMM",
+     "body": [
+      "The Capability Maturity Model (CMM, later CMMI) describes five levels of process maturity: 1 initial (ad hoc, chaotic), 2 repeatable or managed (basic project management), 3 defined (standardised, documented organisation-wide processes), 4 quantitatively managed (measured and controlled), and 5 optimising (continuous improvement). OWASP's Software Assurance Maturity Model (SAMM) measures software security practices across five business functions (governance, design, implementation, verification, operations), each with security practices scored on maturity levels, and helps plan improvement. BSIMM is a descriptive model based on what real organisations do."
+     ]
+    },
+    {
+     "heading": "Operation and maintenance",
+     "topic": "Operation and maintenance",
+     "body": [
+      "Once released, software needs monitoring, logging, vulnerability management for its own code and dependencies, patching, configuration management, incident response, and periodic reassessment. Maintenance changes must go through the same security checks as new development, and end of life must be planned so unsupported software is retired."
+     ]
+    },
+    {
+     "heading": "Change management",
+     "topic": "Change management",
+     "body": [
+      "Software change management controls changes to code and configuration: requests and approvals, version control, peer review, testing, separation of duties (developers do not deploy their own code to production unaided), release management and rollback. In pipelines, branch protection, required reviews and signed commits enforce the process automatically."
+     ]
+    },
+    {
+     "heading": "Integrated product team",
+     "topic": "Integrated product team",
+     "body": [
+      "An integrated product team (IPT) brings together all the disciplines needed for a product (development, operations, security, quality, business owners, sometimes legal and procurement) to work together throughout its life. Including security in the team from the start means security requirements are understood and traded off early rather than imposed late."
+     ]
+    },
+    {
+     "heading": "SSDF and SBOM requirements",
+     "topic": "Secure Software Development Framework (SSDF) and SBOM requirements",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "Named in 2027: NIST's Secure Software Development Framework (SP 800-218) groups secure development practices into four areas: prepare the organisation, protect the software (code, builds and releases from tampering), produce well-secured software, and respond to vulnerabilities. US federal suppliers attest to SSDF practices. A software bill of materials (SBOM) is a formal, machine-readable inventory of the components in a piece of software (names, versions, suppliers, dependencies), in formats such as SPDX and CycloneDX. Customers and regulators increasingly require SBOMs (for example under the EU Cyber Resilience Act) so that when a component vulnerability is announced, affected products can be found quickly."
+     ]
+    },
+    {
+     "heading": "Shift left",
+     "topic": "Shift left",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "Named in 2027: shift left means moving security activities earlier in the lifecycle (to the left on a timeline): security requirements and threat modelling at design, IDE plugins and pre-commit hooks that flag flaws as code is written, and automated checks on every build. It lowers cost and speeds feedback. It does not remove later testing and runtime protection: shift left and shield right work together."
+     ]
+    }
+   ],
+   "diagrams": [
+    {
+     "type": "layers",
+     "title": "Capability Maturity Model levels",
+     "caption": "Order challenge: from least mature to most mature.",
+     "ordered": true,
+     "pyramid": false,
+     "layers": [
+      {
+       "label": "1 Initial",
+       "sub": "Ad hoc",
+       "detail": "Success depends on individual heroics."
+      },
+      {
+       "label": "2 Repeatable (managed)",
+       "sub": "Basic project management",
+       "detail": "Processes repeat for similar projects."
+      },
+      {
+       "label": "3 Defined",
+       "sub": "Standard organisation-wide processes",
+       "detail": "Documented and consistently followed."
+      },
+      {
+       "label": "4 Quantitatively managed",
+       "sub": "Measured",
+       "detail": "Processes controlled with metrics."
+      },
+      {
+       "label": "5 Optimising",
+       "sub": "Continuous improvement",
+       "detail": "Metrics drive deliberate improvement."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Waterfall, Agile and DevSecOps",
+     "caption": "Tap each for where security fits.",
+     "columns": [
+      {
+       "label": "Waterfall",
+       "points": [
+        "Sequential phases",
+        "Gates between phases",
+        "Late change is costly"
+       ],
+       "detail": "Security gates at phase sign-offs; risk of testing too late."
+      },
+      {
+       "label": "Agile",
+       "points": [
+        "Short sprints",
+        "Changing requirements",
+        "Working software often"
+       ],
+       "detail": "Security in user stories, abuse stories and the definition of done."
+      },
+      {
+       "label": "DevSecOps",
+       "points": [
+        "Automated pipeline",
+        "Shared responsibility",
+        "Continuous delivery"
+       ],
+       "detail": "Automated security checks on every commit and build."
+      }
+     ]
+    }
+   ],
+   "examiner": {
+    "tests": [
+     "Where security belongs in each methodology.",
+     "CMM levels in order.",
+     "SAMM purpose and business functions.",
+     "Separation of duties in software change.",
+     "SSDF and SBOM (2027)."
+    ],
+    "traps": [
+     {
+      "trap": "In Agile, security testing happens in a final hardening sprint.",
+      "truth": "Security belongs in every sprint, in stories and the definition of done."
+     },
+     {
+      "trap": "CMM level 2 is 'defined'.",
+      "truth": "Level 2 is repeatable (managed); level 3 is defined."
+     },
+     {
+      "trap": "DevSecOps means the security team runs the pipeline.",
+      "truth": "Security is a shared responsibility automated in the pipeline, supported by the security team."
+     },
+     {
+      "trap": "An SBOM lists the software's vulnerabilities.",
+      "truth": "An SBOM lists components; it is matched against vulnerability data to find exposure."
+     },
+     {
+      "trap": "Shift left removes the need for production monitoring.",
+      "truth": "Early checks reduce flaws; runtime protection and monitoring are still needed."
+     }
+    ],
+    "mindset": "Whatever the methodology, make security a requirement, automate the checks, and measure maturity so you improve deliberately."
+   },
+   "memory": "CMM: I Rarely Do Quality Optimisation (Initial, Repeatable, Defined, Quantitative, Optimising). SSDF: Prepare, Protect, Produce, Respond.",
+   "recall": [
+    {
+     "q": "CMM level 3 is called?",
+     "a": "Defined."
+    },
+    {
+     "q": "What does SAMM measure?",
+     "a": "Software security practice maturity across governance, design, implementation, verification and operations."
+    },
+    {
+     "q": "Where does security fit in Agile?",
+     "a": "In user stories, abuse stories, the definition of done and each sprint."
+    },
+    {
+     "q": "What is an SBOM?",
+     "a": "A machine-readable inventory of a software product's components and dependencies."
+    },
+    {
+     "q": "Name the four SSDF practice groups.",
+     "a": "Prepare the organisation, protect the software, produce well-secured software, respond to vulnerabilities."
+    },
+    {
+     "q": "What is an integrated product team?",
+     "a": "A cross-functional team, including security, that works on a product throughout its life."
+    }
+   ],
+   "board": {
+    "title": "The loyalty app",
+    "brief": "Your company is building a customer loyalty mobile app with an external Agile development partner. Sprint 6 of 10 is under way. Security has not been involved; the plan is a penetration test in sprint 10 before launch.",
+    "stages": [
+     {
+      "prompt": "What is the main risk with the current plan?",
+      "options": [
+       {
+        "text": "The penetration testing firm may not be available in sprint 10",
+        "verdict": "defensible",
+        "feedback": "A scheduling risk, but the bigger issue is that security is too late."
+       },
+       {
+        "text": "Flaws found in sprint 10 will be costly to fix",
+        "verdict": "best",
+        "feedback": "Design flaws found at the end threaten the launch date and quality."
+       },
+       {
+        "text": "Agile development methods are inherently insecure and should not be used",
+        "verdict": "wrong",
+        "feedback": "Agile can be secure if security is built into sprints."
+       },
+       {
+        "text": "Mobile apps do not need penetration testing because the app stores review them",
+        "verdict": "wrong",
+        "feedback": "App store reviews are not security testing of your app and backend."
+       }
+      ]
+     },
+     {
+      "prompt": "How do you bring security in for the remaining sprints?",
+      "options": [
+       {
+        "text": "Threat model it, add security stories, and put SAST and dependency checks in the pipeline",
+        "verdict": "best",
+        "feedback": "Builds security into the Agile process and automates feedback."
+       },
+       {
+        "text": "Pause the project for a full security redesign before continuing development",
+        "verdict": "defensible",
+        "feedback": "Sometimes needed, but a threat model will show whether it is."
+       },
+       {
+        "text": "Ask the partner to promise in writing that the code will be secure",
+        "verdict": "wrong",
+        "feedback": "A promise is not a control and cannot be tested."
+       },
+       {
+        "text": "Move the penetration test to sprint 9",
+        "verdict": "wrong",
+        "feedback": "Still late, and still a single gate."
+       }
+      ]
+     },
+     {
+      "prompt": "The partner refuses to provide an SBOM. Why does that matter?",
+      "options": [
+       {
+        "text": "It does not; SBOMs only matter to government customers",
+        "verdict": "wrong",
+        "feedback": "Any owner needs to know which components they ship to respond to new flaws."
+       },
+       {
+        "text": "Without it, you cannot find affected components quickly",
+        "verdict": "best",
+        "feedback": "The SBOM is how you find exposure when a component flaw is announced."
+       },
+       {
+        "text": "SBOMs prove the code has no vulnerabilities in it at all",
+        "verdict": "wrong",
+        "feedback": "An SBOM lists components; it does not certify them."
+       },
+       {
+        "text": "It is a contract issue for procurement to raise with the partner, not a security matter",
+        "verdict": "defensible",
+        "feedback": "It should be in the contract, but the reason is security response."
+       }
+      ]
+     }
+    ],
+    "debrief": "Security added at the end is expensive and late. Build it into stories, threat models and the pipeline, and require an SBOM so you can respond when a component flaw appears."
+   }
+  },
+  {
+   "id": "8.2",
+   "title": "Controls in development ecosystems",
+   "hook": "Code is only as secure as the environment it is written, built and run in. Languages, libraries, IDEs, pipelines and repositories are all attack surface.",
+   "sections": [
+    {
+     "heading": "Programming languages",
+     "topic": "Programming languages",
+     "body": [
+      "Languages differ in security properties. Compiled languages (C, C++, Go, Rust) produce machine code; interpreted languages (Python, JavaScript) run through an interpreter; some (Java, C#) compile to bytecode for a virtual machine. Strongly typed languages catch some errors at compile time. Generations of languages run from machine code (1GL) and assembly (2GL) to high-level (3GL), very high-level or query languages (4GL, such as SQL) and natural or constraint-based languages (5GL). Each language has known risky functions and patterns; secure coding standards are language-specific."
+     ]
+    },
+    {
+     "heading": "Memory-safe languages",
+     "topic": "Memory-safe languages",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "Named in 2027: memory-unsafe languages such as C and C++ let programmers read and write memory directly, which causes buffer overflows, use-after-free and other memory corruption flaws; these account for a large share of serious vulnerabilities. Memory-safe languages (Rust, Go, Java, C#, Python, Swift) prevent these classes by design through bounds checking, ownership rules or garbage collection. Government agencies urge vendors to publish memory-safety roadmaps; where C or C++ must remain, use hardened compilers, safer libraries, fuzzing and static analysis."
+     ]
+    },
+    {
+     "heading": "Libraries",
+     "topic": "Libraries",
+     "body": [
+      "Most applications are largely third-party libraries. Each brings its vulnerabilities and its own dependencies (transitive dependencies). Control them with approved sources and private mirrors, pinned versions and lock files, dependency scanning, an SBOM, and prompt updates. Watch for typosquatting and dependency confusion (malicious packages with similar or internal names) and for abandoned packages."
+     ]
+    },
+    {
+     "heading": "Tool sets",
+     "topic": "Tool sets",
+     "body": [
+      "Development tool sets (compilers, build tools, package managers, test frameworks, code generators, AI coding assistants) must come from trusted sources, be kept up to date and be configured securely. Compromised build tools can insert malicious code into every product (as in the SolarWinds attack, where the build system was compromised). AI assistants may suggest insecure code or leak code to external services, so set policy and review their output like any other code."
+     ]
+    },
+    {
+     "heading": "Integrated development environments",
+     "topic": "Integrated development environments",
+     "body": [
+      "IDEs hold source code, credentials and access to repositories and cloud environments, which makes developer workstations high-value targets. Control extensions and plugins (malicious extensions have been found in marketplaces), keep secrets out of local files, use security plugins that flag flaws as code is written, and manage and protect developer devices like privileged workstations."
+     ]
+    },
+    {
+     "heading": "Runtime",
+     "topic": "Runtime",
+     "body": [
+      "The runtime environment (operating system, language runtime or virtual machine, containers, serverless platform) needs hardening, patching and least privilege. Runtime protections include sandboxing, address space layout randomisation (ASLR), data execution prevention (DEP), container isolation, runtime application self-protection (RASP), and monitoring. Never run applications as root or administrator without need."
+     ]
+    },
+    {
+     "heading": "CI/CD pipelines",
+     "topic": "CI/CD pipelines",
+     "body": [
+      "Continuous integration builds and tests every change; continuous delivery or deployment releases it automatically. The pipeline is a powerful, privileged system: protect it with strong access control and MFA, least-privilege and short-lived credentials, secrets in a vault, isolated and ephemeral build agents, signed artefacts and provenance (for example SLSA levels), approvals for production releases, and audit logs. Embed security checks (SAST, secrets scanning, dependency and container scanning, infrastructure-as-code checks) as automated gates."
+     ]
+    },
+    {
+     "heading": "Software configuration management",
+     "topic": "Software configuration management",
+     "body": [
+      "Software configuration management (SCM) tracks and controls versions of code, configuration, build scripts and documentation, so that any release can be identified, reproduced and audited. It covers configuration identification, change control, status accounting and audits. It supports separation of duties and rollback."
+     ]
+    },
+    {
+     "heading": "Code repositories",
+     "topic": "Code repositories",
+     "body": [
+      "Repositories hold the organisation's source code and often, wrongly, secrets. Controls: access by least privilege with MFA, branch protection and required reviews, signed commits, secrets scanning (and rotating any secret ever committed, since history keeps it), private visibility for internal code, audit logs, and backups. Public repositories expose any mistake to the world instantly."
+     ]
+    },
+    {
+     "heading": "SAST and DAST",
+     "topic": "SAST and DAST",
+     "body": [
+      "Static application security testing (SAST) analyses source code, bytecode or binaries without running them (white box), early in development, finding flaws such as injection and hard-coded secrets with exact locations, but with false positives and no view of runtime configuration. Dynamic application security testing (DAST) tests the running application from outside (black box), finding runtime and configuration issues, but later in the lifecycle and without pointing to code lines. They complement each other."
+     ]
+    },
+    {
+     "heading": "Software composition analysis",
+     "topic": "Software composition analysis (SCA)",
+     "tags": [
+      "2024"
+     ],
+     "body": [
+      "Named in 8.2 in the 2024 outline (moved to 8.4 for open source in 2027): SCA identifies the open-source and third-party components in an application, their versions and licences, and flags known vulnerabilities and licence conflicts. It produces or consumes SBOMs and should run in the pipeline and continuously against deployed software."
+     ]
+    },
+    {
+     "heading": "Interactive application security testing",
+     "topic": "Interactive application security testing (IAST)",
+     "tags": [
+      "2024"
+     ],
+     "body": [
+      "Named in the 2024 outline: IAST places an agent inside the running application during functional testing, observing code execution and data flow to find vulnerabilities with code-level detail and fewer false positives than SAST. It needs instrumented test environments and good test coverage."
+     ]
+    }
+   ],
+   "diagrams": [
+    {
+     "type": "matrix",
+     "title": "Application security testing tools",
+     "caption": "Test me hides the cells.",
+     "corner": "Tool",
+     "cols": [
+      "How it works",
+      "When"
+     ],
+     "rows": [
+      {
+       "label": "SAST",
+       "cells": [
+        "Analyses code without running it",
+        "Early: commit and build"
+       ],
+       "detail": "White box; exact code locations; false positives."
+      },
+      {
+       "label": "DAST",
+       "cells": [
+        "Attacks the running app from outside",
+        "Test and staging"
+       ],
+       "detail": "Black box; finds runtime and configuration flaws."
+      },
+      {
+       "label": "IAST",
+       "cells": [
+        "Agent inside the running app",
+        "During functional testing"
+       ],
+       "detail": "Code-level detail with runtime context."
+      },
+      {
+       "label": "SCA",
+       "cells": [
+        "Inventories components and known flaws",
+        "Build and continuously"
+       ],
+       "detail": "Finds vulnerable and badly licensed dependencies."
+      },
+      {
+       "label": "Fuzzing",
+       "cells": [
+        "Malformed or random input",
+        "Test"
+       ],
+       "detail": "Finds crashes and unhandled errors."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "A secured CI/CD pipeline",
+     "caption": "Tap each stage for its checks. Order challenge: from commit to production.",
+     "ordered": true,
+     "steps": [
+      {
+       "label": "Commit",
+       "sub": "Signed, reviewed",
+       "detail": "Branch protection, required reviews, secrets scanning."
+      },
+      {
+       "label": "Build",
+       "sub": "Isolated agent",
+       "detail": "SAST, dependency and SCA checks, SBOM generated."
+      },
+      {
+       "label": "Test",
+       "sub": "Staging",
+       "detail": "DAST, IaC and container scanning, functional tests."
+      },
+      {
+       "label": "Sign and store",
+       "sub": "Artefact provenance",
+       "detail": "Signed artefacts in a trusted registry."
+      },
+      {
+       "label": "Approve and deploy",
+       "sub": "Production gate",
+       "detail": "Approval by someone other than the author; rollback ready."
+      }
+     ]
+    }
+   ],
+   "examiner": {
+    "tests": [
+     "SAST versus DAST versus IAST.",
+     "Memory-safe languages and the flaws they prevent (2027).",
+     "Dependency risks: transitive, typosquatting, dependency confusion.",
+     "Protecting the CI/CD pipeline and repositories.",
+     "Secrets committed to repositories."
+    ],
+    "traps": [
+     {
+      "trap": "Deleting a committed secret in the next commit makes it safe.",
+      "truth": "Repository history keeps it. Rotate the secret."
+     },
+     {
+      "trap": "DAST finds the exact line of vulnerable code.",
+      "truth": "DAST tests from outside; SAST and IAST point to code."
+     },
+     {
+      "trap": "Memory-safe languages prevent all vulnerabilities.",
+      "truth": "They prevent memory corruption classes, not logic, injection or access flaws."
+     },
+     {
+      "trap": "The build pipeline is just tooling, not a security asset.",
+      "truth": "A compromised pipeline can ship malicious code to every customer."
+     },
+     {
+      "trap": "Pinning a library version removes its vulnerabilities.",
+      "truth": "Pinning gives control; you still need to scan and update."
+     }
+    ],
+    "mindset": "Treat the development ecosystem as production: least privilege, protected secrets, trusted components, automated checks, and provenance for what you ship."
+   },
+   "memory": "SAST = Static, Source. DAST = Dynamic, running. IAST = Inside. SCA = Shopping list of components.",
+   "recall": [
+    {
+     "q": "SAST versus DAST?",
+     "a": "SAST analyses code without running it; DAST tests the running application from outside."
+    },
+    {
+     "q": "What does IAST use?",
+     "a": "An agent inside the running application during testing."
+    },
+    {
+     "q": "Name two memory-safe languages.",
+     "a": "Rust and Go (also Java, C#, Python, Swift)."
+    },
+    {
+     "q": "What is dependency confusion?",
+     "a": "A malicious public package with the same name as an internal one gets installed instead."
+    },
+    {
+     "q": "What must you do after a secret is committed?",
+     "a": "Rotate it; history retains the old value."
+    },
+    {
+     "q": "What does artefact signing give?",
+     "a": "Proof of origin and integrity for what is deployed."
+    }
+   ],
+   "board": {
+    "title": "The leaked cloud key",
+    "brief": "A developer accidentally pushed a cloud access key to a public code repository. Within an hour, cryptocurrency mining instances appeared in your cloud account. The developer deleted the file in a new commit.",
+    "stages": [
+     {
+      "prompt": "What is the immediate action?",
+      "options": [
+       {
+        "text": "Nothing more; the developer has already deleted the file from the repository",
+        "verdict": "wrong",
+        "feedback": "The key remains in history and is already being abused."
+       },
+       {
+        "text": "Revoke the key, stop the rogue instances and review activity",
+        "verdict": "best",
+        "feedback": "Removes the attacker's access and finds what else they did."
+       },
+       {
+        "text": "Make the repository private",
+        "verdict": "defensible",
+        "feedback": "Reduces further exposure, but the key is already compromised."
+       },
+       {
+        "text": "Ask the cloud provider to refund the cost of the mining instances first",
+        "verdict": "wrong",
+        "feedback": "Billing can wait; contain the access first."
+       }
+      ]
+     },
+     {
+      "prompt": "Which preventive control should come next?",
+      "options": [
+       {
+        "text": "Secrets scanning before and after commit, with keys held in a vault",
+        "verdict": "best",
+        "feedback": "Stops secrets entering code and removes long-lived keys from developers' hands."
+       },
+       {
+        "text": "Discipline the developer",
+        "verdict": "wrong",
+        "feedback": "Mistakes recur; controls prevent them."
+       },
+       {
+        "text": "Ban public repositories across the whole organisation",
+        "verdict": "defensible",
+        "feedback": "May suit some organisations, but secrets in private repos still leak."
+       },
+       {
+        "text": "Rotate all cloud keys every year in a planned maintenance window",
+        "verdict": "wrong",
+        "feedback": "Too slow to matter when a key leaks."
+       }
+      ]
+     },
+     {
+      "prompt": "The investigation shows the key had full administrator rights. What design change limits future damage?",
+      "options": [
+       {
+        "text": "Longer, more complex keys",
+        "verdict": "wrong",
+        "feedback": "Length does not limit what a leaked key can do."
+       },
+       {
+        "text": "Short-lived, least-privilege workload identities",
+        "verdict": "best",
+        "feedback": "A leaked credential then expires quickly and can do little."
+       },
+       {
+        "text": "Set cloud spending alerts at a low threshold so mining is noticed fast",
+        "verdict": "defensible",
+        "feedback": "A useful detective control, but does not limit access."
+       },
+       {
+        "text": "Keep a single shared admin key so that it is easy to rotate when needed",
+        "verdict": "wrong",
+        "feedback": "Concentrates risk and removes accountability."
+       }
+      ]
+     }
+    ],
+    "debrief": "A committed secret is compromised the moment it is pushed. Revoke and investigate, scan for secrets before they land, and replace static admin keys with short-lived, least-privilege identities."
+   }
+  },
+  {
+   "id": "8.3",
+   "title": "Assessing the effectiveness of software security",
+   "hook": "Security activity is not security. Prove it with audit trails of what changed and why, and with risk analysis that decides what to fix and what to accept.",
+   "sections": [
+    {
+     "heading": "Auditing and logging of changes",
+     "topic": "Auditing and logging of changes",
+     "body": [
+      "Every change to code, configuration, pipeline and production should be traceable: who made it, who reviewed and approved it, what changed, when, and why (linked to a ticket). Sources include repository history, pull request reviews, pipeline logs, deployment records and change tickets. Audits sample changes to confirm that reviews, tests and approvals actually happened, and that no unauthorised changes reached production. Application logs should also record security-relevant events (authentication, access decisions, administrative actions, input validation failures) without logging secrets or excessive personal data, and be protected from tampering."
+     ]
+    },
+    {
+     "heading": "Risk analysis and mitigation",
+     "topic": "Risk analysis and mitigation",
+     "body": [
+      "Risk analysis for software weighs findings from threat modelling, testing and vulnerability reports by likelihood and impact on the business, using scoring such as CVSS adjusted for context, and decides how to treat each: fix, mitigate with compensating controls (a WAF rule, feature flag, monitoring), transfer, or accept formally with an owner and expiry. Track residual risk and trends with metrics such as defect density, mean time to remediate, percentage of builds passing security gates, open critical findings by age, and the share of applications threat-modelled. Effectiveness is shown by falling escape rates (flaws found in production versus earlier) and faster remediation."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "matrix",
+    "title": "Metrics that show software security works",
+    "caption": "Test me hides the cells.",
+    "corner": "Metric",
+    "cols": [
+     "Shows",
+     "Good direction"
+    ],
+    "rows": [
+     {
+      "label": "Escape rate",
+      "cells": [
+       "Flaws found in production versus earlier",
+       "Down"
+      ],
+      "detail": "The best single signal that shift left works."
+     },
+     {
+      "label": "Mean time to remediate",
+      "cells": [
+       "Speed of fixing by severity",
+       "Down"
+      ],
+      "detail": "Track against SLAs per severity."
+     },
+     {
+      "label": "Open criticals by age",
+      "cells": [
+       "Backlog risk",
+       "Down"
+      ],
+      "detail": "Old criticals are where breaches come from."
+     },
+     {
+      "label": "Security gate pass rate",
+      "cells": [
+       "Builds meeting checks first time",
+       "Up"
+      ],
+      "detail": "Shows developers absorbing secure practices."
+     },
+     {
+      "label": "Threat model coverage",
+      "cells": [
+       "Share of apps modelled",
+       "Up"
+      ],
+      "detail": "Design-level assurance across the portfolio."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "What a change audit trail must show.",
+     "Software risk treatment options.",
+     "Meaningful software security metrics.",
+     "What not to log."
+    ],
+    "traps": [
+     {
+      "trap": "The number of SAST findings shows how secure the code is.",
+      "truth": "Raw counts reflect tool tuning; escape rate and remediation time show effectiveness."
+     },
+     {
+      "trap": "Logging everything, including passwords, helps investigations.",
+      "truth": "Never log secrets; limit personal data and protect logs."
+     },
+     {
+      "trap": "A finding with a WAF rule in front of it is fixed.",
+      "truth": "It is mitigated; the code flaw remains and should be tracked."
+     },
+     {
+      "trap": "Repository history alone proves changes were approved.",
+      "truth": "Approvals and reviews must be recorded and linked, then sampled."
+     }
+    ],
+    "mindset": "Measure outcomes, not activity, and make every change and every risk decision traceable to a person and a reason."
+   },
+   "memory": "Change trail: Who, What, When, Why, Who approved. Effectiveness: fewer escapes, faster fixes.",
+   "recall": [
+    {
+     "q": "What should a change audit trail capture?",
+     "a": "Who changed what, when, why, and who reviewed and approved it."
+    },
+    {
+     "q": "What is the escape rate?",
+     "a": "The proportion of flaws first found in production rather than earlier."
+    },
+    {
+     "q": "Name two software risk treatments besides fixing.",
+     "a": "Mitigate with compensating controls, or accept formally (also transfer)."
+    },
+    {
+     "q": "What should never be logged?",
+     "a": "Secrets such as passwords and keys."
+    },
+    {
+     "q": "Why sample changes in an audit?",
+     "a": "To confirm reviews, tests and approvals actually happened."
+    }
+   ],
+   "board": {
+    "title": "Proving the AppSec programme",
+    "brief": "Two years ago your company bought SAST and DAST tools and trained developers. The CFO asks whether the investment is working. The tools report 12,000 open findings, up from 9,000.",
+    "stages": [
+     {
+      "prompt": "Does the rise in open findings mean the programme is failing?",
+      "options": [
+       {
+        "text": "Yes, more findings always mean less secure software",
+        "verdict": "wrong",
+        "feedback": "More coverage or tuning can raise counts while risk falls."
+       },
+       {
+        "text": "Not necessarily; raw counts reflect coverage and tuning",
+        "verdict": "best",
+        "feedback": "Counts need context; outcome metrics are needed to judge effectiveness."
+       },
+       {
+        "text": "No, it proves the tools are working well and finding more problems than before",
+        "verdict": "defensible",
+        "feedback": "Partly, but finding more is not the same as reducing risk."
+       },
+       {
+        "text": "The tools must be broken and producing nothing but false positives",
+        "verdict": "wrong",
+        "feedback": "No evidence for that conclusion."
+       }
+      ]
+     },
+     {
+      "prompt": "Which metrics answer the CFO's question?",
+      "options": [
+       {
+        "text": "Escape rate, time to fix criticals, and aged critical backlog",
+        "verdict": "best",
+        "feedback": "Outcome measures that show risk going down or not."
+       },
+       {
+        "text": "Number of developers who completed the secure coding training course",
+        "verdict": "defensible",
+        "feedback": "Training completion is activity, not an outcome measure."
+       },
+       {
+        "text": "Number of scans run each month across all the application portfolio",
+        "verdict": "wrong",
+        "feedback": "Volume of activity says nothing about security."
+       },
+       {
+        "text": "The licence cost per finding raised by the tools",
+        "verdict": "wrong",
+        "feedback": "A cost ratio, not an effectiveness measure."
+       }
+      ]
+     },
+     {
+      "prompt": "Many old findings sit on a legacy app due for retirement in six months. What do you do?",
+      "options": [
+       {
+        "text": "Close them all as 'won't fix' to clean up the numbers",
+        "verdict": "wrong",
+        "feedback": "Hides risk without a decision by its owner."
+       },
+       {
+        "text": "Fix every finding before retirement",
+        "verdict": "defensible",
+        "feedback": "Thorough, but likely poor value for an app leaving in six months."
+       },
+       {
+        "text": "Mitigate criticals; owner accepts the rest until retirement",
+        "verdict": "best",
+        "feedback": "Risk-based treatment with a documented, time-bound decision."
+       },
+       {
+        "text": "Exclude the legacy app from scanning so that it stops affecting the metrics",
+        "verdict": "wrong",
+        "feedback": "Blinds you to a live risk on a system still in use."
+       }
+      ]
+     }
+    ],
+    "debrief": "Judge AppSec by outcomes, not counts. Escape rate and remediation speed show effectiveness, and legacy risk needs owner decisions, not quiet closure."
+   }
+  },
+  {
+   "id": "8.4",
+   "title": "Security impact of acquired software",
+   "hook": "Most software you run was written by someone else. You inherit its flaws, its suppliers and its update habits, so assess it before you buy and keep watching after.",
+   "sections": [
+    {
+     "heading": "Commercial off-the-shelf",
+     "topic": "Commercial off-the-shelf (COTS)",
+     "body": [
+      "COTS software is bought as a product. You cannot see or change its code, so rely on vendor assurance (secure development attestations such as SSDF, certifications like Common Criteria, SOC reports, penetration test summaries), its vulnerability disclosure and patching record, support lifecycle, and your own testing of how it is configured and integrated. Contracts should cover security requirements, patching timelines, vulnerability notification, an SBOM, escrow for critical software, and end-of-support notice."
+     ]
+    },
+    {
+     "heading": "Open source",
+     "topic": "Open source",
+     "body": [
+      "Open source code is visible, which allows review but does not guarantee anyone has reviewed it. Risks: vulnerabilities in widely used components (Log4Shell, 2021), unmaintained projects, malicious packages and maintainer compromise (the xz Utils backdoor discovered in 2024), and licence obligations (copyleft licences such as GPL may require you to release your changes). Govern open source with an approved component policy, health checks on projects (maintenance, community, security practices, OpenSSF Scorecard), SBOMs, and continuous monitoring."
+     ]
+    },
+    {
+     "heading": "Software composition analysis for open source",
+     "topic": "Software composition analysis for open source",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "In 2027 SCA is placed here, applied to open source: SCA tools identify every open-source component and transitive dependency, map them to known vulnerabilities and licences, and alert when new flaws are announced against components already deployed. Prioritise by reachability (is the vulnerable function actually used?) and exposure. Integrate SCA into the pipeline and keep running it after release."
+     ]
+    },
+    {
+     "heading": "Third-party software",
+     "topic": "Third-party software",
+     "body": [
+      "Third-party software includes custom software written for you by contractors, plug-ins, SDKs and components embedded in your products. Set secure development requirements in contracts, require testing evidence and source code access or escrow where appropriate, review and test deliverables, and clarify ownership and responsibility for vulnerabilities after delivery."
+     ]
+    },
+    {
+     "heading": "Managed services",
+     "topic": "Managed services",
+     "body": [
+      "Managed service providers run software or infrastructure on your behalf, often with privileged access to your environment. Their compromise can become yours (as in attacks on MSPs used to deploy ransomware to their customers). Control their access (least privilege, MFA, brokered and logged sessions), require security obligations and incident notification in contracts, obtain assurance reports, and plan for exit."
+     ]
+    },
+    {
+     "heading": "Cloud services: SaaS, IaaS, PaaS",
+     "topic": "Cloud services: SaaS, IaaS, PaaS",
+     "body": [
+      "Responsibility shifts with the model. In IaaS the provider secures the physical infrastructure and virtualisation; you secure the operating system, applications, data and identities. In PaaS the provider also runs the operating system and runtime; you secure the application code, configuration, data and access. In SaaS the provider runs the application; you configure it, manage users and access, and protect your data. In every model you remain accountable for your data and access. Assess providers through their attestations, configure securely (posture management), and plan data export and exit."
+     ]
+    },
+    {
+     "heading": "Function as a service",
+     "topic": "Function as a service (FaaS)",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "Named in 2027: FaaS (serverless functions) runs small pieces of code on demand, with the provider managing servers, scaling and runtime. Security focus shifts to function code, its dependencies, the permissions each function holds (keep them minimal, one role per function), event inputs (any trigger can carry malicious input), secrets handling, and logging. Risks include over-privileged functions, injection through event data, denial of wallet (attackers triggering costly executions), and limited visibility for monitoring."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "matrix",
+    "title": "Who secures what in the cloud",
+    "caption": "Test me hides the cells.",
+    "corner": "Layer",
+    "cols": [
+     "IaaS",
+     "SaaS"
+    ],
+    "rows": [
+     {
+      "label": "Data and access",
+      "cells": [
+       "Customer",
+       "Customer"
+      ],
+      "detail": "Always the customer's responsibility."
+     },
+     {
+      "label": "Application",
+      "cells": [
+       "Customer",
+       "Provider (you configure it)"
+      ],
+      "detail": "In PaaS and FaaS, your code; the provider runs the platform."
+     },
+     {
+      "label": "Operating system",
+      "cells": [
+       "Customer",
+       "Provider"
+      ],
+      "detail": "In PaaS the provider runs it."
+     },
+     {
+      "label": "Virtualisation and hardware",
+      "cells": [
+       "Provider",
+       "Provider"
+      ],
+      "detail": "Assured through attestations."
+     },
+     {
+      "label": "Physical facilities",
+      "cells": [
+       "Provider",
+       "Provider"
+      ],
+      "detail": "Assured through attestations."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "Shared responsibility across IaaS, PaaS, SaaS and FaaS.",
+     "Assurance options for COTS.",
+     "Open-source risks including maintainer compromise and licences.",
+     "Controlling MSP access.",
+     "FaaS risks (2027)."
+    ],
+    "traps": [
+     {
+      "trap": "Open source is secure because many people review it.",
+      "truth": "Visibility allows review but does not guarantee it; many projects have few maintainers."
+     },
+     {
+      "trap": "In SaaS the provider is responsible for who has access to your data.",
+      "truth": "You manage users, access and configuration in every model."
+     },
+     {
+      "trap": "Buying COTS transfers the security risk to the vendor.",
+      "truth": "You remain accountable; contracts and assurance manage the risk."
+     },
+     {
+      "trap": "Serverless means there is nothing to secure.",
+      "truth": "Code, dependencies, permissions, inputs and secrets remain yours."
+     }
+    ],
+    "mindset": "Whatever the source, you own the risk of running it. Get assurance before you buy, set obligations in contracts, and keep watching components and suppliers after go-live."
+   },
+   "memory": "IaaS: you secure from the OS up. PaaS: from your code up. SaaS: your data, users and settings. Always: data and access.",
+   "recall": [
+    {
+     "q": "In IaaS, who secures the operating system?",
+     "a": "The customer."
+    },
+    {
+     "q": "In SaaS, what is the customer always responsible for?",
+     "a": "Data, user access and configuration."
+    },
+    {
+     "q": "What does software escrow protect against?",
+     "a": "A vendor failing or ceasing support; the source code is released to you."
+    },
+    {
+     "q": "Name an open-source licence risk.",
+     "a": "Copyleft licences (GPL) may require releasing your modified code."
+    },
+    {
+     "q": "What is denial of wallet?",
+     "a": "Attackers triggering costly serverless executions to run up charges."
+    },
+    {
+     "q": "Why are MSPs high-value targets?",
+     "a": "Their privileged access to many customers lets one compromise spread."
+    }
+   ],
+   "board": {
+    "title": "The new HR SaaS",
+    "brief": "HR wants to buy a SaaS platform that will hold all employee personal data, payroll and disciplinary records. The vendor is a fast-growing start-up with no SOC 2 report yet, offering a large discount for signing this month.",
+    "stages": [
+     {
+      "prompt": "What should come before signing?",
+      "options": [
+       {
+        "text": "Sign to secure the discount and review security after go-live",
+        "verdict": "wrong",
+        "feedback": "Leverage to obtain security commitments is greatest before signing."
+       },
+       {
+        "text": "Security due diligence, evidence and contract terms",
+        "verdict": "best",
+        "feedback": "Assess and secure obligations while you still have negotiating power."
+       },
+       {
+        "text": "Refuse because the vendor has no SOC 2 report",
+        "verdict": "defensible",
+        "feedback": "Cautious, but other evidence may be adequate; assess first."
+       },
+       {
+        "text": "Ask HR to confirm that the platform is secure",
+        "verdict": "wrong",
+        "feedback": "HR is not positioned to assess vendor security."
+       }
+      ]
+     },
+     {
+      "prompt": "Which contract terms matter most here?",
+      "options": [
+       {
+        "text": "Breach notice, data location, right to audit, and exit",
+        "verdict": "best",
+        "feedback": "Covers the main risks of sensitive personal data in a third party's hands."
+       },
+       {
+        "text": "The vendor's office opening hours and support phone number",
+        "verdict": "wrong",
+        "feedback": "Operational detail, not security."
+       },
+       {
+        "text": "A 99.9% availability SLA with service credits for any downtime",
+        "verdict": "defensible",
+        "feedback": "Useful, but confidentiality and data protection matter more here."
+       },
+       {
+        "text": "A clause making the vendor fully responsible for any breach",
+        "verdict": "wrong",
+        "feedback": "You remain the controller and accountable under data protection law."
+       }
+      ]
+     },
+     {
+      "prompt": "After go-live, what remains your responsibility?",
+      "options": [
+       {
+        "text": "Nothing; the SaaS vendor runs everything",
+        "verdict": "wrong",
+        "feedback": "Access, configuration and data remain yours in SaaS."
+       },
+       {
+        "text": "Access, SSO and MFA, configuration, monitoring",
+        "verdict": "best",
+        "feedback": "The customer side of shared responsibility in SaaS."
+       },
+       {
+        "text": "Patching the vendor's application servers",
+        "verdict": "wrong",
+        "feedback": "That is the provider's responsibility in SaaS."
+       },
+       {
+        "text": "Reviewing the vendor's assurance reports once a year",
+        "verdict": "defensible",
+        "feedback": "Part of the job, but you also run access and configuration."
+       }
+      ]
+     }
+    ],
+    "debrief": "Use your leverage before signing: due diligence and contract terms. After go-live, you still own access, configuration, data and vendor oversight."
+   }
+  },
+  {
+   "id": "8.5",
+   "title": "Secure coding guidelines and standards",
+   "hook": "Most software flaws fall into a handful of well-known classes. Each has a known safe pattern. Secure coding is using those patterns every time.",
+   "sections": [
+    {
+     "heading": "Source-code weaknesses and vulnerabilities",
+     "topic": "Source-code weaknesses and vulnerabilities",
+     "body": [
+      "Weaknesses are catalogued in MITRE's Common Weakness Enumeration (CWE) and ranked in the CWE Top 25; specific vulnerabilities in products get CVE identifiers. The OWASP Top 10 (updated in 2025) ranks web application risks: broken access control remains first, followed by security misconfiguration, and the 2025 list adds software supply chain failures and mishandling of exceptional conditions.",
+      "Key flaw classes: injection (SQL, OS command, LDAP), where untrusted input is interpreted as code; cross-site scripting (XSS), where scripts are injected into pages viewed by other users (reflected, stored, DOM-based); cross-site request forgery (CSRF), where a victim's browser is tricked into sending an authenticated request; buffer overflows in memory-unsafe code; race conditions such as time-of-check to time-of-use (TOCTOU); insecure deserialisation; server-side request forgery (SSRF); path traversal; hard-coded credentials; and broken access control such as insecure direct object references. Also know backdoors (maintenance hooks left in code), logic bombs, covert channels and citizen developer risk."
+     ]
+    },
+    {
+     "heading": "API security",
+     "topic": "API security",
+     "body": [
+      "APIs expose application functions directly and are a leading attack target. The OWASP API Security Top 10 (2023) is headed by broken object-level authorisation (changing an ID to access someone else's record), followed by broken authentication and broken object property-level authorisation (excessive data exposure and mass assignment). Controls: authenticate every call (OAuth 2.0 tokens, mutual TLS for services), authorise every object and function server-side, validate input against a schema, return only needed fields, rate limit and set quotas, keep an inventory of all APIs and versions (shadow and zombie APIs), use an API gateway, and log and monitor usage."
+     ]
+    },
+    {
+     "heading": "Secure coding practices",
+     "topic": "Secure coding practices",
+     "body": [
+      "Core practices: validate all input on the server side using allow lists (type, length, format, range); use parameterised queries or prepared statements against injection; encode output for its context (HTML, JavaScript, URL) against XSS; use anti-CSRF tokens and SameSite cookies; authenticate and authorise on the server for every request; manage sessions securely; handle errors without revealing internals and fail securely (deny by default); never hard-code secrets; use vetted cryptographic libraries rather than writing your own; apply least privilege to the application's own accounts; and log security events. Standards and guides: OWASP ASVS (verification levels), OWASP Cheat Sheets, SEI CERT coding standards, and language-specific guides. Code review against the standard, supported by SAST, enforces them."
+     ]
+    },
+    {
+     "heading": "Software-defined security",
+     "topic": "Software-defined security",
+     "tags": [
+      "2024"
+     ],
+     "body": [
+      "Named in 8.5 in the 2024 outline (moved to Domain 4 in 2027): software-defined security expresses controls as code and policy, so they are version-controlled, reviewed and tested like application code. For developers this means security policies, firewall rules and access controls defined in infrastructure as code and policy as code (for example admission controls that block insecure container deployments), applied automatically through the pipeline, and subject to the same secure coding and review standards."
+     ]
+    }
+   ],
+   "diagrams": [
+    {
+     "type": "matrix",
+     "title": "Flaw and fix",
+     "caption": "Test me hides the cells.",
+     "corner": "Flaw",
+     "cols": [
+      "What happens",
+      "Primary fix"
+     ],
+     "rows": [
+      {
+       "label": "SQL injection",
+       "cells": [
+        "Input runs as SQL",
+        "Parameterised queries"
+       ],
+       "detail": "Plus least-privilege database accounts and input validation."
+      },
+      {
+       "label": "XSS",
+       "cells": [
+        "Script runs in another user's browser",
+        "Context-aware output encoding"
+       ],
+       "detail": "Plus Content Security Policy and input validation."
+      },
+      {
+       "label": "CSRF",
+       "cells": [
+        "Browser sends a forged authenticated request",
+        "Anti-CSRF tokens, SameSite cookies"
+       ],
+       "detail": "Re-authenticate for sensitive actions."
+      },
+      {
+       "label": "Buffer overflow",
+       "cells": [
+        "Writes past memory bounds",
+        "Bounds checking, memory-safe languages"
+       ],
+       "detail": "ASLR and DEP make exploitation harder."
+      },
+      {
+       "label": "TOCTOU race",
+       "cells": [
+        "State changes between check and use",
+        "Atomic operations and locking"
+       ],
+       "detail": "Check and act in one step."
+      },
+      {
+       "label": "Broken object authorisation",
+       "cells": [
+        "Change an ID, see others' data",
+        "Server-side check on every object"
+       ],
+       "detail": "The top API risk."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "XSS versus CSRF",
+     "caption": "Tap each. They are often confused.",
+     "columns": [
+      {
+       "label": "XSS",
+       "points": [
+        "Attacker's script runs in the victim's browser",
+        "Exploits the user's trust in the site",
+        "Fix: output encoding, CSP"
+       ],
+       "detail": "Can steal session data and act as the user."
+      },
+      {
+       "label": "CSRF",
+       "points": [
+        "Victim's browser sends a forged request",
+        "Exploits the site's trust in the browser",
+        "Fix: anti-CSRF tokens, SameSite"
+       ],
+       "detail": "Uses the victim's existing session to perform an action."
+      }
+     ]
+    }
+   ],
+   "examiner": {
+    "tests": [
+     "Match a flaw to its primary fix.",
+     "XSS versus CSRF.",
+     "Server-side validation with allow lists.",
+     "Top API risks and controls.",
+     "CWE versus CVE; OWASP Top 10 and ASVS."
+    ],
+    "traps": [
+     {
+      "trap": "Client-side validation prevents injection.",
+      "truth": "Attackers bypass the client. Validate on the server."
+     },
+     {
+      "trap": "Input validation is the primary defence against SQL injection.",
+      "truth": "Parameterised queries are primary; validation is defence in depth."
+     },
+     {
+      "trap": "XSS and CSRF are the same attack.",
+      "truth": "XSS runs attacker script in the victim's browser; CSRF forges requests using the victim's session."
+     },
+     {
+      "trap": "Writing your own encryption is fine if it is complex.",
+      "truth": "Use vetted libraries; home-made crypto fails."
+     },
+     {
+      "trap": "Detailed error messages help users and are harmless.",
+      "truth": "They leak internals to attackers; log details, show generic messages."
+     },
+     {
+      "trap": "CWE lists specific product vulnerabilities.",
+      "truth": "CWE lists weakness types; CVE identifies specific vulnerabilities."
+     }
+    ],
+    "mindset": "Distrust all input, decide access on the server for every request, use proven patterns and libraries, and fail closed."
+   },
+   "memory": "Injection: Parameterise. XSS: Encode output. CSRF: Token it. Overflow: Bound it. Race: Atomic. APIs: check every object.",
+   "recall": [
+    {
+     "q": "Primary defence against SQL injection?",
+     "a": "Parameterised queries (prepared statements)."
+    },
+    {
+     "q": "Primary defence against XSS?",
+     "a": "Context-aware output encoding (plus CSP and validation)."
+    },
+    {
+     "q": "What does CSRF exploit?",
+     "a": "The site's trust in the authenticated user's browser."
+    },
+    {
+     "q": "What is TOCTOU?",
+     "a": "A race condition where state changes between checking and using a resource."
+    },
+    {
+     "q": "Top risk in the OWASP API Security Top 10 (2023)?",
+     "a": "Broken object-level authorisation."
+    },
+    {
+     "q": "CWE versus CVE?",
+     "a": "CWE catalogues weakness types; CVE identifies specific vulnerabilities in products."
+    },
+    {
+     "q": "What is OWASP ASVS?",
+     "a": "The Application Security Verification Standard, with levels of security requirements to verify."
+    }
+   ],
+   "board": {
+    "title": "The order history API",
+    "brief": "Your online store's mobile app calls /api/orders/{orderId} to show a customer's orders. A security researcher reports that changing the orderId shows other customers' names, addresses and order details.",
+    "stages": [
+     {
+      "prompt": "What is the flaw?",
+      "options": [
+       {
+        "text": "SQL injection in the orderId parameter that is passed to the database",
+        "verdict": "wrong",
+        "feedback": "The researcher used valid IDs; no injected code is involved."
+       },
+       {
+        "text": "Broken object-level authorisation",
+        "verdict": "best",
+        "feedback": "The API authenticates the user but never checks they own the order."
+       },
+       {
+        "text": "Cross-site scripting in the order details page of the mobile app",
+        "verdict": "wrong",
+        "feedback": "No script is injected or executed."
+       },
+       {
+        "text": "Weak authentication",
+        "verdict": "defensible",
+        "feedback": "The user is authenticated; the missing check is authorisation per object."
+       }
+      ]
+     },
+     {
+      "prompt": "What is the correct fix?",
+      "options": [
+       {
+        "text": "Use random order IDs that are hard to guess instead of sequential numbers",
+        "verdict": "defensible",
+        "feedback": "Makes exploitation harder but is obscurity; the check is still missing."
+       },
+       {
+        "text": "Check server-side that the order belongs to the caller",
+        "verdict": "best",
+        "feedback": "Authorisation for every object, enforced on the server."
+       },
+       {
+        "text": "Hide the orderId from the app's user interface so customers do not see it",
+        "verdict": "wrong",
+        "feedback": "Attackers call the API directly."
+       },
+       {
+        "text": "Add a WAF rule blocking requests with unusual order IDs",
+        "verdict": "wrong",
+        "feedback": "Cannot tell which IDs belong to which user."
+       }
+      ]
+     },
+     {
+      "prompt": "How do you respond to the researcher and the exposure?",
+      "options": [
+       {
+        "text": "Threaten legal action for unauthorised access to the API",
+        "verdict": "wrong",
+        "feedback": "Deters good-faith reporting and harms reputation."
+       },
+       {
+        "text": "Fix it quietly and say nothing to anyone, since no damage is proven",
+        "verdict": "wrong",
+        "feedback": "Ignores possible notification duties and the researcher."
+       },
+       {
+        "text": "Thank them, fix it, assess exploitation and notify as required",
+        "verdict": "best",
+        "feedback": "Responsible handling of disclosure and of possible personal data breach duties."
+       },
+       {
+        "text": "Offer the researcher a reward in exchange for silence about the issue",
+        "verdict": "defensible",
+        "feedback": "Bounties are fine, but not as a substitute for assessment and legal duties."
+       }
+      ]
+     }
+    ],
+    "debrief": "Authentication is not authorisation. Check ownership of every object on the server, treat researchers as allies, and assess whether personal data was exposed."
+   }
+  }
+ ]
+}

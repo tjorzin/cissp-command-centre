@@ -1,0 +1,3253 @@
+{
+ "domain": 1,
+ "overview": {
+  "summary": [
+   "Domain 1 is the manager's domain and the heaviest on the 2024 outline (16%). It sets the frame every other domain works inside: why security exists (to serve the business), who owns what, which laws bind you, how you decide what risk is acceptable, and how people, suppliers and continuity requirements feed that decision.",
+   "Expect the questions here to bleed into every other domain. A Domain 7 incident question is often really a Domain 1 question about who decides, what the policy says, or what the legal duty is. Master the vocabulary of governance and risk and the rest of the exam gets easier.",
+   "The 2027 outline renames it Security Governance and Risk Management and trims the weight to 13.6%, but adds ethics in AI, HIPAA, SLAs in third-party contracts, supplier reputational risk and stakeholder engagement in awareness."
+  ],
+  "mindset": "Senior management owns risk; security advises. Protect people first, then follow law, policy and due process. Choose the answer that addresses the root cause at the right level of the organisation, not the clever technical fix.",
+  "map": {
+   "type": "tree",
+   "title": "How Domain 1 fits together",
+   "caption": "Ethics and governance set direction; law and policy bind it; risk management decides; people, suppliers, continuity and awareness carry it out.",
+   "root": "Security and Risk Management",
+   "children": [
+    {
+     "label": "Ethics (1.1)",
+     "sub": "The professional's own compass",
+     "detail": "The ISC2 Code of Ethics binds you personally. It is the tie-breaker when an employer's wishes and the public interest collide."
+    },
+    {
+     "label": "Core concepts (1.2)",
+     "sub": "CIA, authenticity, non-repudiation",
+     "detail": "The goals every control serves. Most questions reduce to which property is at risk."
+    },
+    {
+     "label": "Governance (1.3)",
+     "sub": "Strategy, roles, frameworks, due care",
+     "detail": "How the board sets direction and holds management to account for security."
+    },
+    {
+     "label": "Law and investigations (1.4, 1.5)",
+     "sub": "Crime, IP, privacy, evidence standards",
+     "detail": "The external rules you must meet and how breaches of them are investigated."
+    },
+    {
+     "label": "Policy framework (1.6)",
+     "sub": "Policy, standard, procedure, guideline, baseline",
+     "detail": "How management intent becomes enforceable, measurable instructions."
+    },
+    {
+     "label": "Risk and threat modelling (1.9, 1.10)",
+     "sub": "Identify, analyse, treat, monitor",
+     "detail": "The decision engine of the domain: what can go wrong, how bad, and what we do about it."
+    },
+    {
+     "label": "People, suppliers, continuity, awareness (1.7, 1.8, 1.11, 1.12)",
+     "sub": "Where risk is carried out",
+     "detail": "BIA, personnel controls, supply chain assurance and training turn the risk decisions into daily practice."
+    }
+   ]
+  }
+ },
+ "modules": [
+  {
+   "id": "1.1",
+   "title": "Professional ethics",
+   "hook": "When your employer, your client and the public want different things, the Code tells you who wins. The exam tests that order relentlessly.",
+   "sections": [
+    {
+     "heading": "The ISC2 Code of Ethics: preamble and four canons",
+     "topic": "ISC2 Code of Ethics (preamble and four canons)",
+     "body": [
+      "The preamble says why the Code exists: the safety and welfare of society, duty to principals and duty to each other require the highest ethical standards, and strict adherence is a condition of certification. You do not opt in canon by canon; you hold the certification on the condition that you follow all of it.",
+      "The four canons are mandatory and are applied in order. The order is the whole point: when two duties conflict, the earlier canon wins. ISC2 itself says the canons are high-level guidance and not a substitute for professional judgement, so the exam gives you a dilemma and asks you to apply the order."
+     ],
+     "points": [
+      "Canon I: Protect society, the common good, necessary public trust and confidence, and the infrastructure.",
+      "Canon II: Act honourably, honestly, justly, responsibly and legally.",
+      "Canon III: Provide diligent and competent service to principals (employers and clients).",
+      "Canon IV: Advance and protect the profession.",
+      "Members who see another member breach the Code must use the complaint procedure. Failing to do so can itself breach Canon IV.",
+      "Who may complain: anyone injured may complain under Canons I and II; only principals (an employer or client relationship) under Canon III; only other professionals who subscribe to a code of ethics under Canon IV.",
+      "Complaints must be a written sworn affidavit naming the canon breached. The committee is not an investigative body; where facts stay disputed the benefit of the doubt goes to the respondent. Sanctions can include revocation of certification."
+     ],
+     "example": "A client asks you to stay quiet about a flaw in a water-treatment controller because disclosure would hurt sales. Canon III says serve the client; Canon I says protect society and infrastructure. Canon I wins, so you escalate through proper channels (client leadership, then the responsible authority) rather than keep quiet or leak it to the press."
+    },
+    {
+     "heading": "Organisational codes of ethics",
+     "topic": "Organisational code of ethics",
+     "body": [
+      "Every organisation should have its own code of ethics or conduct, approved by senior management, communicated to staff, acknowledged in writing and enforced through HR. It covers matters the ISC2 Code does not: conflicts of interest, gifts, acceptable use, speaking to the media, use of company data.",
+      "The two codes sit side by side. The ISC2 Code binds you personally because you are certified; the organisation's code binds you because you are employed. ISC2 enforces its Code through peer review and certification action; the employer enforces its code through discipline and contract. If an employer instruction would make you breach the ISC2 Code, the ISC2 Code and the law win, and you raise it through legitimate channels."
+     ],
+     "points": [
+      "A code of ethics only works if management models it: tone at the top.",
+      "Signed acknowledgement at hire and at least annually gives the organisation evidence of due care.",
+      "Ethics hotlines and whistleblower protection let staff report without retaliation.",
+      "RFC 1087 (Ethics and the Internet, 1989) is still quoted for its list of unethical acts: unauthorised access, disrupting intended use, wasting resources, destroying integrity, compromising privacy."
+     ]
+    },
+    {
+     "heading": "Ethics in artificial intelligence",
+     "topic": "Ethics in artificial intelligence",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "The 2027 outline adds AI ethics to 1.1. The exam angle is not machine learning theory; it is the professional's duty when an organisation designs, buys or deploys AI. The recurring principles across major frameworks are fairness and non-discrimination, transparency and explainability, accountability with human oversight, privacy, safety and robustness, and security of the model and its data.",
+      "Apply the canons. An AI hiring tool that discriminates harms society and is likely illegal (Canons I and II) even if it saves the client money (Canon III). A security professional's job is to raise the risk, insist on governance (impact assessments, human review of consequential decisions, testing for bias and adversarial attack) and document the decision of the accountable owner."
+     ],
+     "points": [
+      "Accountability stays with people: an AI system cannot be the accountable owner of a decision.",
+      "Human-in-the-loop for decisions with legal or similarly significant effects on individuals.",
+      "Transparency: tell people when they are dealing with AI and how decisions about them were reached.",
+      "Data used to train or prompt models is still personal data where it identifies people, so privacy law applies.",
+      "ISC2 launched a Code of Professional Conduct in February 2026 that builds on the Code of Ethics and gives explicit guidance on AI and other emerging technology. The four canons are unchanged."
+     ],
+     "example": "Marketing wants to feed customer complaints into a public generative AI service to draft replies. The ethical and legal issues are disclosure of personal data to a third party, lack of a contract or data processing terms, and accuracy of replies sent in the company's name. You advise, propose an approved enterprise service with contractual protections, and let the business owner decide with that information."
+    }
+   ],
+   "diagram": {
+    "type": "layers",
+    "title": "The canons in priority order",
+    "caption": "Tap each canon. In the order challenge, put them back from highest priority to lowest.",
+    "ordered": true,
+    "pyramid": false,
+    "layers": [
+     {
+      "label": "I. Protect society and infrastructure",
+      "sub": "Public safety and trust come first",
+      "detail": "Highest priority. Overrides loyalty to an employer or client when public safety, trust or infrastructure is at stake.",
+      "example": "Reporting a life-safety flaw in a medical device even though the client wants silence."
+     },
+     {
+      "label": "II. Act honourably, honestly, justly, responsibly, legally",
+      "sub": "Integrity and the law",
+      "detail": "You do not lie, you do not break the law, and you act fairly, even when a principal asks you to.",
+      "example": "Refusing to backdate an audit report for a client."
+     },
+     {
+      "label": "III. Diligent, competent service to principals",
+      "sub": "Serve employer and client well",
+      "detail": "Do the job properly: competence, diligence, confidentiality of the principal's information, avoiding conflicts of interest.",
+      "example": "Declining an assessment outside your competence, or bringing in someone qualified."
+     },
+     {
+      "label": "IV. Advance and protect the profession",
+      "sub": "Uphold the profession's standing",
+      "detail": "Mentor, share knowledge, report breaches of the Code by other members, avoid bringing the profession into disrepute.",
+      "example": "Filing a complaint about a certified colleague who sells exam dumps."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "Canon order in a conflict: the question gives two duties and asks which comes first.",
+     "The right channel: escalate internally, then to the proper authority. Going public or vigilante action is almost never the answer.",
+     "The obligation to report another member's breach, and that failing to report can be a breach.",
+     "Distinguishing ISC2 enforcement (peer review, certification) from employer enforcement (HR, contract) and from law enforcement."
+    ],
+    "traps": [
+     {
+      "trap": "Loyalty to the employer is the first duty because they pay you.",
+      "truth": "Principals are Canon III. Society (I) and honesty and legality (II) outrank them."
+     },
+     {
+      "trap": "Protecting society means you should go straight to the media.",
+      "truth": "Canon II requires acting responsibly and legally. Use legitimate escalation: management, then regulators or law enforcement."
+     },
+     {
+      "trap": "The Code only applies when you are at work.",
+      "truth": "It binds you as a certified member at all times. Off-duty conduct that brings the profession into disrepute can still be actionable."
+     },
+     {
+      "trap": "ISC2 investigates complaints and can compel evidence.",
+      "truth": "The committee is not investigative and cannot compel testimony. It considers sworn written evidence only."
+     }
+    ],
+    "mindset": "Pick the answer that protects people, stays legal and honest, and uses the proper channel. The 'heroic' answer that breaks the law or confidentiality is a distractor."
+   },
+   "memory": "Society, Honesty, Principals, Profession: 'Some Honest People Prosper'.",
+   "recall": [
+    {
+     "q": "Name the four canons in order.",
+     "a": "Protect society, the common good, public trust and the infrastructure; act honourably, honestly, justly, responsibly and legally; provide diligent and competent service to principals; advance and protect the profession."
+    },
+    {
+     "q": "Two canons conflict. How do you decide?",
+     "a": "The earlier canon takes priority. Canon I beats II, II beats III, III beats IV."
+    },
+    {
+     "q": "Who may file a complaint under Canon III?",
+     "a": "Only principals: those with an employer or client relationship with the member."
+    },
+    {
+     "q": "What form must an ISC2 ethics complaint take?",
+     "a": "A written sworn affidavit that names the respondent, the behaviour, the canon breached, the complainant's standing and any corroborating evidence."
+    },
+    {
+     "q": "You see a certified colleague breach the Code. What is your obligation?",
+     "a": "Follow the ISC2 complaint procedure. Failing to report may itself breach Canon IV."
+    },
+    {
+     "q": "What does the ISC2 Code of Professional Conduct (2026) change about the canons?",
+     "a": "Nothing. It builds on the Code of Ethics with practical guidance, including on AI, under two principles: Ethics and Professional Conduct."
+    },
+    {
+     "q": "Give three recurring principles of ethical AI.",
+     "a": "Any three of: fairness and non-discrimination, transparency and explainability, accountability with human oversight, privacy, safety and robustness, security."
+    }
+   ],
+   "board": {
+    "title": "The silent client",
+    "brief": "You are an ISC2-certified consultant engaged by a manufacturer of insulin pumps. Your contract has a strict confidentiality clause.",
+    "stages": [
+     {
+      "situation": "During testing you find that the pump's wireless interface accepts unauthenticated dosing commands from up to 20 metres away. Several thousand patients use the current model.",
+      "prompt": "What do you do first?",
+      "options": [
+       {
+        "text": "Report it in writing to the client's accountable executive, with evidence",
+        "verdict": "best",
+        "feedback": "This serves the principal (Canon III) while starting the path that protects patients (Canon I). It uses the legitimate first channel and creates a record."
+       },
+       {
+        "text": "Post a technical advisory on a public security mailing list today, so that patients, clinicians and hospitals can protect themselves before attackers find it",
+        "verdict": "wrong",
+        "feedback": "Uncontrolled public disclosure breaches confidentiality and may increase harm by arming attackers before a fix exists. It skips legitimate channels (Canon II)."
+       },
+       {
+        "text": "Mention it informally to your contact in engineering and carry on with the agreed test plan",
+        "verdict": "defensible",
+        "feedback": "It informs the client, but informally and at the wrong level. A life-safety issue needs formal reporting to someone who can make the decision, with evidence."
+       },
+       {
+        "text": "Leave the flaw out of the report because the contract scope covers only the mobile app",
+        "verdict": "wrong",
+        "feedback": "Suppressing a life-safety finding because of scope wording violates Canons I and II. Scope limits what you test, not what you may conceal."
+       }
+      ]
+     },
+     {
+      "situation": "Two weeks later the executive replies: the next model fixes it in nine months, the current model will not be patched, and you are reminded of your confidentiality clause.",
+      "prompt": "What is your best next step?",
+      "options": [
+       {
+        "text": "Accept the decision, because risk acceptance belongs to the client's senior management and you have already documented and reported your finding properly",
+        "verdict": "wrong",
+        "feedback": "Senior management owns business risk, but not the right to expose patients to life-threatening harm. Canon I overrides Canon III here."
+       },
+       {
+        "text": "Escalate in writing to the client's board, noting you will otherwise notify the regulator",
+        "verdict": "best",
+        "feedback": "You exhaust internal escalation at the highest level, give notice, and then use the proper external authority. Responsible, legal and protective of society."
+       },
+       {
+        "text": "Quietly brief a journalist who covers medical device safety",
+        "verdict": "wrong",
+        "feedback": "Leaking to the media is not a legitimate channel and may breach law and contract (Canon II). It can also cause panic without a fix."
+       },
+       {
+        "text": "Resign from the engagement and say nothing further",
+        "verdict": "defensible",
+        "feedback": "Resigning avoids complicity but leaves patients exposed. It satisfies part of Canon II but fails Canon I."
+       }
+      ]
+     },
+     {
+      "situation": "The board does not respond. You notify the medical device regulator through its formal reporting process. Later you learn a certified colleague at the client helped draft the decision to stay silent.",
+      "prompt": "What does the Code require of you regarding your colleague?",
+      "options": [
+       {
+        "text": "Nothing; your duty was to the patients and you have discharged it",
+        "verdict": "wrong",
+        "feedback": "Members are obliged to follow the complaint procedure when they observe another member breaching the Code. Failure can breach Canon IV."
+       },
+       {
+        "text": "File an ISC2 complaint by sworn affidavit",
+        "verdict": "best",
+        "feedback": "This is the required procedure. As a fellow professional you also have standing to complain under Canon IV, and anyone injured can complain under I and II."
+       },
+       {
+        "text": "Post about the colleague's conduct on LinkedIn to warn the community",
+        "verdict": "wrong",
+        "feedback": "Public accusation is not the procedure, risks defamation and harms the profession's reputation."
+       },
+       {
+        "text": "Raise it with the colleague privately first and give them a fair chance to correct course before taking any formal step",
+        "verdict": "defensible",
+        "feedback": "A reasonable human step, but it does not discharge the obligation to use the complaint procedure."
+       }
+      ]
+     }
+    ],
+    "debrief": "The Board wants to see the canon order applied with the right channel at each step: report formally to the principal, escalate to the top, then to the proper authority, and use the ISC2 procedure for a colleague's breach. Silence, leaks and vigilante disclosure all lose marks."
+   }
+  },
+  {
+   "id": "1.2",
+   "title": "Core security concepts",
+   "hook": "Every control in the CBK protects one of five properties. Name the property at risk and the right control usually names itself.",
+   "sections": [
+    {
+     "heading": "Confidentiality, integrity and availability",
+     "topic": "Confidentiality, integrity, availability, authenticity, non-repudiation",
+     "body": [
+      "Confidentiality means information is disclosed only to authorised people, processes and systems. Its threats are disclosure: eavesdropping, theft, shoulder surfing, misconfigured storage, social engineering. Its controls are access control, encryption, classification and labelling, and need to know.",
+      "Integrity means information and systems are protected from unauthorised or accidental change, and that change is detectable. Threats include tampering, input errors, malware and man-in-the-middle modification. Controls include hashing, digital signatures, input validation, change control, separation of duties and file integrity monitoring.",
+      "Availability means authorised users get timely, reliable access. Threats are denial of service, hardware failure, disaster, ransomware and human error. Controls are redundancy, fault tolerance, backups, capacity planning, DDoS protection and business continuity."
+     ],
+     "points": [
+      "The opposite of CIA is DAD: Disclosure, Alteration, Destruction (or Denial).",
+      "Integrity has three goals in the classic models: prevent unauthorised users making changes, prevent authorised users making improper changes, and keep data internally and externally consistent.",
+      "The balance is a business decision: a public website values availability and integrity over confidentiality; a merger file values confidentiality."
+     ]
+    },
+    {
+     "heading": "Authenticity and non-repudiation",
+     "topic": "Confidentiality, integrity, availability, authenticity, non-repudiation",
+     "body": [
+      "Authenticity means you can trust the claimed origin of data or the claimed identity of a party: the message really came from the CFO, the update really came from the vendor. It rests on authentication and on integrity together.",
+      "Non-repudiation means the sender cannot credibly deny having sent, and the recipient cannot deny having received. It needs proof that only that party could have produced: a digital signature made with a private key that only they control, plus trustworthy time-stamping and logging. A shared secret, such as a symmetric key or an HMAC, gives integrity and authenticity between the two parties but not non-repudiation, because either party could have produced it."
+     ],
+     "points": [
+      "Hash alone: integrity, no authenticity (anyone can recompute a hash).",
+      "HMAC or MAC: integrity plus authenticity between key holders, no non-repudiation.",
+      "Digital signature: integrity, authenticity and non-repudiation, provided the private key is protected.",
+      "Encryption alone gives confidentiality, not integrity. Authenticated encryption (such as AES-GCM) adds integrity.",
+      "Other terms the exam uses: accountability (actions traceable to an individual), privacy, possession, utility, assurance (confidence that controls work as intended)."
+     ],
+     "example": "A payment instruction arrives by email apparently from the CFO. A signed email with a valid certificate chain gives authenticity and non-repudiation; a matching hash in the email body proves nothing, because an attacker can compute one too."
+    },
+    {
+     "heading": "Supporting principles the exam assumes",
+     "topic": "Confidentiality, integrity, availability, authenticity, non-repudiation",
+     "body": [
+      "The core properties are delivered through a set of design principles that recur in every domain. Learn them as one family so you can recognise them under different names."
+     ],
+     "points": [
+      "Identification, authentication, authorisation, accountability (IAAA): claim, prove, permit, trace.",
+      "Least privilege: the minimum rights to do the job. Need to know: access to specific information only when the task requires it, even within your clearance.",
+      "Separation of duties: no single person can complete a sensitive task alone. Job rotation and mandatory vacation detect fraud that separation missed.",
+      "Defence in depth: layered, diverse controls so one failure does not mean compromise.",
+      "Fail securely, economy of mechanism, complete mediation, open design: the Saltzer and Schroeder principles revisited in Domain 3."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "matrix",
+    "title": "Which mechanism gives which property",
+    "caption": "Use Test me to hide the cells and recall them. Tap a row heading for the reasoning.",
+    "corner": "Mechanism",
+    "cols": [
+     "Confidentiality",
+     "Integrity",
+     "Authenticity",
+     "Non-repudiation"
+    ],
+    "rows": [
+     {
+      "label": "Symmetric encryption (e.g. AES-CBC)",
+      "cells": [
+       "Yes",
+       "No",
+       "No",
+       "No"
+      ],
+      "detail": "Only key holders can read it, but without an integrity check ciphertext can be altered undetected."
+     },
+     {
+      "label": "Hash (e.g. SHA-256)",
+      "cells": [
+       "No",
+       "Yes (detects change)",
+       "No",
+       "No"
+      ],
+      "detail": "Detects accidental or malicious change only if the hash itself is protected; anyone can compute a new one."
+     },
+     {
+      "label": "HMAC",
+      "cells": [
+       "No",
+       "Yes",
+       "Yes (between key holders)",
+       "No"
+      ],
+      "detail": "A shared secret proves the message came from someone holding the key, but either party could have made it."
+     },
+     {
+      "label": "Digital signature",
+      "cells": [
+       "No",
+       "Yes",
+       "Yes",
+       "Yes"
+      ],
+      "detail": "Only the private key holder can sign. Combine with a trusted timestamp and certificate validation."
+     },
+     {
+      "label": "Authenticated encryption (AES-GCM)",
+      "cells": [
+       "Yes",
+       "Yes",
+       "Yes (between key holders)",
+       "No"
+      ],
+      "detail": "Encrypts and adds an authentication tag. Still a shared key, so no non-repudiation."
+     },
+     {
+      "label": "Redundant servers and backups",
+      "cells": [
+       "No",
+       "Partly (restore known-good)",
+       "No",
+       "No"
+      ],
+      "detail": "Primarily availability. Backups also support integrity by restoring a known-good state."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "Map a threat to the property it attacks (ransomware: availability and integrity; data leak: confidentiality).",
+     "Choose the mechanism that gives non-repudiation (digital signature, not HMAC or hashing).",
+     "Distinguish least privilege from need to know.",
+     "Recognise that business priorities decide which property matters most for a given asset."
+    ],
+    "traps": [
+     {
+      "trap": "Encrypting a file protects its integrity.",
+      "truth": "Plain encryption gives confidentiality. Without a MAC or authenticated mode, ciphertext can be tampered with."
+     },
+     {
+      "trap": "An HMAC provides non-repudiation because it uses a key.",
+      "truth": "The key is shared, so either party could have produced the HMAC. Only an asymmetric signature binds one party."
+     },
+     {
+      "trap": "Availability is an operations concern, not security.",
+      "truth": "Availability is one of the three core security properties. DoS and ransomware are security incidents."
+     },
+     {
+      "trap": "Least privilege and need to know are the same thing.",
+      "truth": "Least privilege limits rights and permissions; need to know limits access to specific information even for those cleared for its level."
+     }
+    ],
+    "mindset": "Before reading the options, name the property under threat. Then reject answers that protect a different property, however good they sound."
+   },
+   "memory": "Hash proves change; HMAC proves a key holder; signature proves the person.",
+   "recall": [
+    {
+     "q": "What is the DAD triad?",
+     "a": "Disclosure, Alteration, Destruction or Denial: the opposites of confidentiality, integrity and availability."
+    },
+    {
+     "q": "Which mechanism provides non-repudiation?",
+     "a": "A digital signature with a private key controlled by one party, ideally with trusted time-stamping and certificate validation."
+    },
+    {
+     "q": "Why does an HMAC not provide non-repudiation?",
+     "a": "Both parties share the key, so either could have created the HMAC."
+    },
+    {
+     "q": "Ransomware encrypts a file server. Which properties are hit?",
+     "a": "Availability first, and integrity. If data is also stolen (double extortion), confidentiality too."
+    },
+    {
+     "q": "Difference between least privilege and need to know?",
+     "a": "Least privilege: minimum rights and permissions. Need to know: access only to the specific information a task needs, regardless of clearance level."
+    },
+    {
+     "q": "What are the three integrity goals of the classic models?",
+     "a": "Prevent unauthorised changes by unauthorised users, prevent improper changes by authorised users, and keep data internally and externally consistent."
+    },
+    {
+     "q": "What does IAAA stand for?",
+     "a": "Identification, authentication, authorisation, accountability."
+    }
+   ],
+   "board": {
+    "title": "The payment that never was",
+    "brief": "You are security manager at a regional retailer. Treasury paid a supplier invoice of USD 180,000 after an emailed instruction to change the supplier's bank details.",
+    "stages": [
+     {
+      "situation": "The supplier says it never sent the instruction. The email came from a look-alike domain.",
+      "prompt": "Which security property failed most directly?",
+      "options": [
+       {
+        "text": "Authenticity of the instruction's origin",
+        "verdict": "best",
+        "feedback": "Treasury trusted a message whose origin was never verified. Confidentiality and availability were not the failure."
+       },
+       {
+        "text": "Confidentiality of supplier records",
+        "verdict": "wrong",
+        "feedback": "No evidence of disclosure is given; the attacker forged rather than stole."
+       },
+       {
+        "text": "Integrity of the payment system database",
+        "verdict": "defensible",
+        "feedback": "The database was changed, but by an authorised user acting on a forged instruction. The root failure is trusting an unauthenticated origin."
+       },
+       {
+        "text": "Availability of the treasury platform",
+        "verdict": "wrong",
+        "feedback": "The system worked as designed. Availability was not affected."
+       }
+      ]
+     },
+     {
+      "prompt": "Which control would most directly prevent a repeat?",
+      "options": [
+       {
+        "text": "Encrypt all email between the retailer and its suppliers",
+        "verdict": "wrong",
+        "feedback": "Encryption gives confidentiality. A look-alike domain can send encrypted email too."
+       },
+       {
+        "text": "Call back on a number already on file, with a second approver, before any bank detail change",
+        "verdict": "best",
+        "feedback": "Verifies authenticity through an independent channel and adds separation of duties. It targets the actual failure."
+       },
+       {
+        "text": "Deploy DMARC, SPF and DKIM on the retailer's own domain so that spoofed messages are rejected or quarantined by receiving mail servers",
+        "verdict": "defensible",
+        "feedback": "Useful hygiene, but it protects your domain from spoofing. The attacker used a different, look-alike domain."
+       },
+       {
+        "text": "Run annual phishing awareness training for treasury staff",
+        "verdict": "wrong",
+        "feedback": "Helpful but weak on its own. A process control that does not rely on staff spotting the fake is stronger."
+       }
+      ]
+     },
+     {
+      "situation": "The CFO now wants supplier instructions to carry proof that the supplier cannot later deny sending them.",
+      "prompt": "What should you recommend?",
+      "options": [
+       {
+        "text": "Have suppliers include a SHA-256 hash of the instruction in the email body",
+        "verdict": "wrong",
+        "feedback": "Anyone can compute a hash. It proves nothing about who sent it."
+       },
+       {
+        "text": "Agree a shared secret key with each supplier and require a keyed HMAC on every payment instruction, checked automatically before treasury acts",
+        "verdict": "defensible",
+        "feedback": "Gives authenticity between the two parties, but because the key is shared it cannot prove which party created the message."
+       },
+       {
+        "text": "Require instructions signed with the supplier's own certificate",
+        "verdict": "best",
+        "feedback": "Only the supplier's private key can produce the signature, giving non-repudiation, integrity and authenticity."
+       },
+       {
+        "text": "Accept instructions only as scanned letters on supplier letterhead",
+        "verdict": "wrong",
+        "feedback": "Letterhead is trivially forged. This adds no cryptographic or procedural assurance."
+       }
+      ]
+     }
+    ],
+    "debrief": "Name the property first: this was an authenticity failure, not a confidentiality one. The strongest fix verifies origin independently and splits the duty; non-repudiation needs an asymmetric signature, not a hash or shared secret."
+   }
+  },
+  {
+   "id": "1.3",
+   "title": "Security governance",
+   "hook": "Governance answers three questions: who decides, against what objectives, and how we prove we did what we promised. Security exists to serve the business, not the other way round.",
+   "sections": [
+    {
+     "heading": "Aligning security with business strategy, mission and objectives",
+     "topic": "Aligning security with business strategy, mission and objectives",
+     "body": [
+      "Governance is the board and senior management setting direction, assigning accountability and monitoring performance. Management executes within that direction. Security governance is the part that makes sure information risk is handled in line with what the organisation is trying to achieve.",
+      "Plans cascade. A strategic plan (three to five years) sets the security vision aligned to the business strategy. Tactical plans (around a year) deliver projects and budgets toward it. Operational plans (weeks to months) are the day-to-day procedures and schedules. When the exam asks what drives a security programme, the answer is the business mission and objectives, not the latest threat or tool.",
+      "The 2027 outline frames this as apply and sustain governance: not a one-off design but a living system with regular review, metrics reported to the board and adjustment as the business changes."
+     ],
+     "points": [
+      "Security is a business enabler; it supports objectives and must justify cost against risk reduced.",
+      "A security programme charter or policy signed by senior management is the mandate. Without it, the programme has no authority.",
+      "Top-down approach: senior management initiates and supports. Bottom-up (IT starting on its own) is the classic failure pattern.",
+      "Metrics: key performance indicators measure how well the programme is executing; key risk indicators warn that risk is moving toward appetite."
+     ]
+    },
+    {
+     "heading": "Organisational processes: acquisitions, divestitures and governance committees",
+     "topic": "Organisational processes: acquisitions, divestitures, governance committees",
+     "body": [
+      "Acquisitions bring in unknown risk: different policies, unpatched systems, live compromises, contracts and regulatory obligations. Security must be in the due diligence before the deal, assessing the target's posture and liabilities, then plan integration: keep networks separate until the target is assessed, align policies, and review accounts and trust relationships.",
+      "Divestitures take assets and people out. The risks are data leaving with the divested unit that should not, lingering access and trusts, and shared services still connected. Inventory what goes, sanitise what does not, revoke access and break trusts on a planned date, and handle staff departures as terminations or transfers.",
+      "Governance committees give security a seat where decisions are made: a board-level audit or risk committee, a security steering committee of business leaders that sets priorities and approves policy, and a change advisory board for operational changes."
+     ],
+     "points": [
+      "In an acquisition, assume the target may already be compromised until proven otherwise.",
+      "Integration order: assess, isolate, remediate, then connect.",
+      "Divestiture: data retention and transfer obligations go into the sale agreement.",
+      "The steering committee includes business owners, not just IT. That is what makes it governance."
+     ],
+     "example": "A grocery chain buys a smaller competitor with 30 stores. Before connecting the competitor's stores to the corporate WAN, the security team runs a compromise assessment, checks the POS estate against card industry requirements and keeps the two networks segmented until gaps are closed."
+    },
+    {
+     "heading": "Organisational roles and responsibilities",
+     "topic": "Organisational roles and responsibilities",
+     "body": [
+      "The exam is strict about who owns what. Senior management (the board and executives) holds ultimate accountability for security and approves risk appetite. The CISO or security officer manages the programme and advises; they do not own business risk.",
+      "Data or information owners are senior business managers accountable for an information asset: they classify it, decide who may access it and approve controls. Custodians (usually IT) implement and operate the controls the owner decided: backups, patching, access configuration. Users follow policy. Auditors give independent assurance to senior management and must not audit their own work."
+     ],
+     "points": [
+      "Accountability cannot be delegated; responsibility for tasks can.",
+      "Data owner decides classification and access; custodian implements.",
+      "Security steering committee: sets direction and resolves cross-business priorities.",
+      "Auditor independence: reports to the audit committee, not to the person audited.",
+      "RACI charts make roles explicit: Responsible, Accountable, Consulted, Informed. Only one A per activity."
+     ]
+    },
+    {
+     "heading": "Control frameworks",
+     "topic": "Control frameworks: ISO, NIST, COBIT, SABSA, PCI DSS, FedRAMP",
+     "body": [
+      "Frameworks give structure so you do not invent controls from scratch. Know what each is for, because the exam asks which fits a situation.",
+      "ISO/IEC 27001:2022 specifies requirements for an information security management system (ISMS) and is certifiable. ISO/IEC 27002:2022 is the guidance for the 93 Annex A controls, grouped into four themes: organisational, people, physical and technological. NIST Cybersecurity Framework 2.0 (2024) organises outcomes into six functions: Govern, Identify, Protect, Detect, Respond, Recover, with Govern new in version 2.0. NIST SP 800-53 Rev. 5 is the large control catalogue used by US federal systems and widely beyond.",
+      "COBIT 2019 (ISACA) is a governance and management framework for enterprise IT, aligning IT with business goals. SABSA is a risk-driven enterprise security architecture method working down six layers from business requirements (contextual) to components (physical, component, operational). PCI DSS (current version 4.0.1) is the contractual standard for anyone storing, processing or transmitting payment card data. FedRAMP is the US government programme that authorises cloud services for federal use, built on NIST SP 800-53."
+     ],
+     "points": [
+      "Certifiable management system: ISO 27001. Control guidance: ISO 27002.",
+      "Governance of enterprise IT: COBIT. Security architecture from business drivers: SABSA.",
+      "Voluntary outcome framework: NIST CSF. Federal control catalogue: SP 800-53.",
+      "Card data: PCI DSS, enforced by contract through acquirers and card brands, not by law.",
+      "Federal cloud authorisation: FedRAMP."
+     ]
+    },
+    {
+     "heading": "Due care and due diligence",
+     "topic": "Due care and due diligence",
+     "body": [
+      "Due diligence is investigating and understanding the risks before acting: researching a vendor, assessing a target company, finding out which laws apply. Due care is acting on that knowledge as a reasonable, prudent person would: implementing and operating the controls, and maintaining them.",
+      "In law, failing to exercise due care can be negligence. The prudent person rule asks what a reasonable professional in the same position would have done. Showing due care and due diligence is what shields senior management from liability after an incident."
+     ],
+     "points": [
+      "Diligence is knowing; care is doing. Diligence comes first.",
+      "Due care is continuous: a control installed and then left unpatched is not due care.",
+      "Evidence matters: policies, risk assessments, training records and audit results are how you prove both.",
+      "Negligence needs a duty, a breach of that duty, and harm caused by the breach."
+     ],
+     "example": "Researching a payroll bureau's SOC 2 report and breach history before signing is due diligence. Writing security clauses into the contract, then reviewing their controls every year, is due care."
+    }
+   ],
+   "diagrams": [
+    {
+     "type": "compare",
+     "title": "Who does what: owner, custodian, user, auditor",
+     "caption": "Tap a role for its single most-tested duty. Use Test me to hide the duties.",
+     "columns": [
+      {
+       "label": "Senior management",
+       "points": [
+        "Ultimately accountable",
+        "Sets risk appetite",
+        "Approves policy and budget"
+       ],
+       "detail": "Accountability for security sits here and cannot be delegated."
+      },
+      {
+       "label": "Data owner",
+       "points": [
+        "Classifies the asset",
+        "Approves who gets access",
+        "Decides protection level"
+       ],
+       "detail": "A senior business manager, not IT."
+      },
+      {
+       "label": "Custodian",
+       "points": [
+        "Implements controls",
+        "Backups and patching",
+        "Grants access as approved"
+       ],
+       "detail": "Usually IT operations. Does what the owner decided."
+      },
+      {
+       "label": "Auditor",
+       "points": [
+        "Independent assurance",
+        "Reports to audit committee",
+        "Never audits own work"
+       ],
+       "detail": "Independence is the point. An auditor who designed the control cannot assess it."
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "NIST CSF 2.0 functions",
+     "caption": "Govern sits at the centre and informs the other five. Order challenge: go round from Identify.",
+     "ordered": true,
+     "centre": "Govern",
+     "centreDetail": "New in CSF 2.0: organisational context, risk strategy, roles, policy, oversight and supply chain risk management.",
+     "steps": [
+      {
+       "label": "Identify",
+       "detail": "Understand assets, risks and improvement opportunities."
+      },
+      {
+       "label": "Protect",
+       "detail": "Safeguards: identity and access, awareness, data security, platform security, resilience."
+      },
+      {
+       "label": "Detect",
+       "detail": "Find and analyse possible attacks and compromises: continuous monitoring and adverse event analysis."
+      },
+      {
+       "label": "Respond",
+       "detail": "Act on a detected incident: management, analysis, mitigation, reporting and communication."
+      },
+      {
+       "label": "Recover",
+       "detail": "Restore assets and operations, and communicate during recovery."
+      }
+     ]
+    }
+   ],
+   "examiner": {
+    "tests": [
+     "Who is ultimately accountable (senior management) versus who implements (custodian).",
+     "Which framework fits: certification (ISO 27001), IT governance (COBIT), architecture (SABSA), card data (PCI DSS), federal cloud (FedRAMP).",
+     "Due care versus due diligence in a scenario.",
+     "What security must do in an acquisition before networks are joined."
+    ],
+    "traps": [
+     {
+      "trap": "The CISO is accountable for the organisation's security risk.",
+      "truth": "Senior management is accountable. The CISO manages the programme and advises."
+     },
+     {
+      "trap": "PCI DSS is a law.",
+      "truth": "It is a contractual industry standard, enforced through card brand and acquirer agreements. Some jurisdictions reference it in law, but it is not legislation."
+     },
+     {
+      "trap": "Due diligence is implementing controls.",
+      "truth": "That is due care. Due diligence is the research and understanding that comes first."
+     },
+     {
+      "trap": "NIST CSF has five functions.",
+      "truth": "CSF 2.0 (2024) has six: Govern was added."
+     }
+    ],
+    "mindset": "When a question asks who should decide, go up the organisation to the person accountable for the business outcome. When it asks what drives the programme, the answer is business objectives."
+   },
+   "memory": "Diligence Discovers, Care Carries out.",
+   "recall": [
+    {
+     "q": "Who holds ultimate accountability for information security?",
+     "a": "Senior management (the board and executives)."
+    },
+    {
+     "q": "Data owner versus custodian?",
+     "a": "The owner is a senior business manager who classifies and decides access and protection. The custodian, usually IT, implements and operates those controls."
+    },
+    {
+     "q": "Name the six NIST CSF 2.0 functions.",
+     "a": "Govern, Identify, Protect, Detect, Respond, Recover."
+    },
+    {
+     "q": "Which framework is a certifiable ISMS standard?",
+     "a": "ISO/IEC 27001 (2022 edition)."
+    },
+    {
+     "q": "What is SABSA?",
+     "a": "A risk-driven enterprise security architecture method that works from business requirements down through six layers."
+    },
+    {
+     "q": "Due diligence or due care: patching servers every month?",
+     "a": "Due care: acting on known risk as a prudent person would."
+    },
+    {
+     "q": "First security step in an acquisition?",
+     "a": "Take part in due diligence: assess the target's security posture, compromise status and obligations before integration."
+    },
+    {
+     "q": "Strategic, tactical, operational plan horizons?",
+     "a": "Strategic about three to five years, tactical about one year, operational weeks to months."
+    }
+   ],
+   "board": {
+    "title": "The acquisition",
+    "brief": "Your retail group is acquiring a smaller chain with 40 stores. The CEO wants the new stores on the group network and payment platform within 30 days.",
+    "stages": [
+     {
+      "prompt": "The deal has not closed yet. What is the most important security contribution now?",
+      "options": [
+       {
+        "text": "Order network switches so the stores can connect on day one",
+        "verdict": "wrong",
+        "feedback": "Logistics before risk. Nothing here addresses what you are inheriting."
+       },
+       {
+        "text": "Assess the target's security posture and liabilities as part of due diligence",
+        "verdict": "best",
+        "feedback": "This is due diligence: understand what you are buying before you are liable for it."
+       },
+       {
+        "text": "Draft the group security policy, standards and baselines that the new stores will have to follow from the day they join the network",
+        "verdict": "defensible",
+        "feedback": "Needed eventually, but it does not reveal the inherited risk that should inform the deal and the plan."
+       },
+       {
+        "text": "Tell the CEO 30 days is impossible and refuse to proceed",
+        "verdict": "wrong",
+        "feedback": "Security advises and supports the business. Refusal without analysis is not the role."
+       }
+      ]
+     },
+     {
+      "situation": "The assessment finds the target's POS systems run an unsupported operating system and there are signs of a past card skimming malware infection.",
+      "prompt": "Who should decide whether to connect the stores within 30 days?",
+      "options": [
+       {
+        "text": "The CISO, because it is a security risk",
+        "verdict": "defensible",
+        "feedback": "The CISO must present the risk and options clearly, but accepting business risk sits with senior management."
+       },
+       {
+        "text": "Senior management, on the CISO's advice",
+        "verdict": "best",
+        "feedback": "The accountable executive owns the decision. Security provides analysis, options and a recommendation."
+       },
+       {
+        "text": "The network team, because they will do the connection",
+        "verdict": "wrong",
+        "feedback": "The custodian implements decisions; it does not own business risk."
+       },
+       {
+        "text": "The acquired chain's IT manager, because they know the systems, the vendors and the history of the skimming incident better than anyone",
+        "verdict": "wrong",
+        "feedback": "Useful input, but they do not hold accountability for the group's risk."
+       }
+      ]
+     },
+     {
+      "prompt": "Management accepts a 30-day target with conditions. Which plan best reflects due care?",
+      "options": [
+       {
+        "text": "Connect the stores, then assess and remediate over the following year",
+        "verdict": "wrong",
+        "feedback": "Joins a possibly compromised, non-compliant estate to the group card environment. Not what a prudent person would do."
+       },
+       {
+        "text": "Keep the stores segmented, fix POS and confirm they are clean, then integrate",
+        "verdict": "best",
+        "feedback": "Assess, isolate, remediate, then connect. Business keeps trading while inherited risk is contained."
+       },
+       {
+        "text": "Delay the stores from trading until all systems are replaced",
+        "verdict": "wrong",
+        "feedback": "Disproportionate. It harms the business when containment would manage the risk."
+       },
+       {
+        "text": "Connect them on schedule, but install additional anti-malware and file integrity monitoring on every POS terminal and review the alerts daily",
+        "verdict": "defensible",
+        "feedback": "Adds a control, but connects an unsupported, possibly compromised estate. Compensating, not sufficient."
+       }
+      ]
+     }
+    ],
+    "debrief": "In mergers the Board expects security in due diligence, senior management making the risk decision on clear advice, and integration only after assessment and isolation. That is due diligence followed by due care."
+   }
+  },
+  {
+   "id": "1.4",
+   "title": "Legal, regulatory and compliance issues",
+   "hook": "You are not a lawyer and the exam knows it. It tests whether you recognise which body of law applies, what it demands of you, and when to call legal counsel.",
+   "sections": [
+    {
+     "heading": "Cybercrime and data breaches",
+     "topic": "Cybercrime and data breaches",
+     "body": [
+      "Computer crime laws criminalise unauthorised access, exceeding authorised access, interference with data or systems, and misuse of devices. Examples the exam may name: the US Computer Fraud and Abuse Act, the UK Computer Misuse Act 1990, and the Council of Europe Budapest Convention on Cybercrime (2001), the first international treaty, which harmonises offences and supports cross-border cooperation. Zimbabwe's Cyber and Data Protection Act (2021) is a local example of the same pattern: offences plus a data protection regime.",
+      "Breach notification laws require organisations to tell regulators and affected people when personal data is compromised. The timelines differ, which is exactly what makes them testable. Under GDPR the controller notifies the supervisory authority within 72 hours of becoming aware, unless the breach is unlikely to result in risk, and notifies individuals without undue delay where the risk is high. Processors must notify the controller without undue delay. HIPAA requires notice to individuals without unreasonable delay and no later than 60 days after discovery. US states each have their own laws."
+     ],
+     "points": [
+      "Categories of computer crime: computer as target (hacking, DoS), computer as tool (fraud, phishing), computer incidental (evidence on a device).",
+      "Your first step on suspecting a reportable breach is to involve legal counsel and follow the incident response plan, not to notify on your own authority.",
+      "Notification clocks usually start at awareness, so delay in escalating internally eats the legal deadline.",
+      "Attribution is hard and jurisdiction is messy: attacker, victim and servers are often in different countries."
+     ]
+    },
+    {
+     "heading": "Licensing and intellectual property",
+     "topic": "Licensing and intellectual property",
+     "body": [
+      "Four kinds of intellectual property protection appear on the exam. Copyright protects the expression of an idea (code, documentation, images), arises automatically, and in most jurisdictions lasts for the author's life plus 70 years. Trademarks protect names, logos and marks that identify a source; they last as long as they are used and renewed. Patents protect inventions that are novel, useful and non-obvious, for 20 years from filing, in exchange for public disclosure. Trade secrets protect valuable confidential information for as long as it stays secret and the owner takes reasonable steps, such as NDAs and access control, to keep it so.",
+      "Software licensing decides what you may do with code you did not write. Commercial licences include end-user licence agreements, click-through and shrink-wrap agreements. Open source licences range from permissive (MIT, BSD, Apache 2.0: reuse with attribution) to copyleft (GPL: derivatives must be released under the same terms). Using a copyleft component in a commercial product without understanding the licence is a classic compliance failure, and why SBOMs record licences."
+     ],
+     "points": [
+      "The recipe for a soft drink: trade secret, because a patent would expire and disclose it.",
+      "Copyright protects code, not the underlying algorithm or idea.",
+      "Licence compliance is audited: unlicensed software exposes the organisation to legal action and fines.",
+      "The Digital Millennium Copyright Act (US) and similar laws prohibit circumventing digital rights management.",
+      "Typosquatting and cybersquatting abuse trademarks in domain names."
+     ]
+    },
+    {
+     "heading": "Import and export controls",
+     "topic": "Import and export controls",
+     "body": [
+      "Many countries control the export of dual-use goods: items with both civilian and military uses, including strong cryptography, intrusion software and some network surveillance tools. The Wassenaar Arrangement is the multilateral regime through which participating states agree control lists; each country implements it in its own law.",
+      "In the US, the Export Administration Regulations (EAR, Department of Commerce) govern dual-use items including most encryption, and the International Traffic in Arms Regulations (ITAR, Department of State) govern defence articles. Sanctions programmes add restrictions on dealing with named countries, entities and people. Import controls also matter: some countries restrict importing or using encryption without a licence."
+     ],
+     "points": [
+      "Sending a laptop with encryption software to certain destinations can be an export.",
+      "Releasing controlled technology to a foreign national inside your own country can be a deemed export.",
+      "Cloud and support arrangements count: where the data and the administrators are located matters.",
+      "Ask legal or trade compliance before shipping security products or source code abroad."
+     ]
+    },
+    {
+     "heading": "Transborder data flow",
+     "topic": "Transborder data flow",
+     "body": [
+      "Personal data leaving a jurisdiction usually needs a legal mechanism. Under GDPR Chapter V, transfers outside the European Economic Area are allowed to countries with an adequacy decision; otherwise you need appropriate safeguards such as Standard Contractual Clauses or Binding Corporate Rules (for transfers within a corporate group), or, narrowly, a derogation such as explicit consent for an occasional transfer. Transfers to the US can rely on the EU-US Data Privacy Framework for certified organisations; it has applied since July 2023 and has faced legal challenge, so check its current status before relying on it.",
+      "Other laws impose data localisation or approval: China's PIPL requires, depending on volume and type of data, a security assessment by the Cyberspace Administration of China, a standard contract or certification before export, plus separate consent from individuals. When a cloud provider stores data in several regions, transborder rules apply even if no person moves the data deliberately."
+     ],
+     "points": [
+      "Know where your data lives, including backups, logs and support access.",
+      "Transfer impact assessments evaluate whether the destination's laws undermine the safeguards.",
+      "Data sovereignty: data is subject to the laws of the country where it is stored.",
+      "The safest exam answer usually involves legal review and a documented transfer mechanism."
+     ]
+    },
+    {
+     "heading": "Privacy law: GDPR, CCPA, PIPL and POPIA",
+     "topic": "Privacy law: GDPR, CCPA, China PIPL, South Africa POPIA",
+     "body": [
+      "GDPR (EU, applies since May 2018) applies to anyone processing personal data of people in the EU when offering them goods or services or monitoring their behaviour, wherever the processor is. Its principles are lawfulness, fairness and transparency; purpose limitation; data minimisation; accuracy; storage limitation; integrity and confidentiality; and accountability. Processing needs one of six lawful bases: consent, contract, legal obligation, vital interests, public task, legitimate interests. Data subjects have rights of access, rectification, erasure, restriction, portability and objection, and rights around automated decision-making. Fines reach EUR 20 million or 4% of worldwide annual turnover, whichever is higher.",
+      "CCPA, as amended by CPRA, gives California residents the right to know, delete, correct, and opt out of the sale or sharing of their personal information, and to limit use of sensitive personal information. It is enforced by the California Privacy Protection Agency and the Attorney General. China's PIPL (November 2021) is GDPR-like but stricter on cross-border transfer and requires separate consent for sensitive data; fines reach RMB 50 million or 5% of annual turnover. South Africa's POPIA (in force July 2021) sets eight conditions for lawful processing, is enforced by the Information Regulator and requires each organisation to register an Information Officer."
+     ],
+     "points": [
+      "Controller decides why and how personal data is processed; processor acts on the controller's instructions.",
+      "A Data Protection Impact Assessment is required under GDPR for processing likely to result in high risk.",
+      "Privacy by design and by default is a legal requirement under GDPR Article 25.",
+      "Pseudonymised data is still personal data; truly anonymised data is not."
+     ]
+    },
+    {
+     "heading": "Privacy law: HIPAA",
+     "topic": "Privacy law: HIPAA",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "HIPAA (US, 1996), strengthened by the HITECH Act (2009), protects individually identifiable health information, called protected health information (PHI). It applies to covered entities (health plans, healthcare clearinghouses and most healthcare providers) and to their business associates, which must sign a business associate agreement.",
+      "Three rules matter. The Privacy Rule governs uses and disclosures of PHI and patients' rights. The Security Rule requires administrative, physical and technical safeguards for electronic PHI, starting with a risk analysis. The Breach Notification Rule requires notifying affected individuals within 60 days of discovery, the Department of Health and Human Services, and the media for breaches affecting more than 500 residents of a state or jurisdiction."
+     ],
+     "points": [
+      "Minimum necessary standard: use and disclose only the minimum PHI needed.",
+      "Some Security Rule specifications are 'required', others 'addressable': addressable means implement or document why an equivalent alternative is reasonable, not optional.",
+      "Enforced by the HHS Office for Civil Rights; criminal cases by the Department of Justice."
+     ]
+    },
+    {
+     "heading": "Contractual, legal, industry and regulatory requirements",
+     "topic": "Contractual, legal, industry and regulatory requirements",
+     "body": [
+      "Requirements come from four sources and the exam expects you to tell them apart. Legal requirements come from legislation (privacy acts, computer crime laws). Regulatory requirements come from regulators acting under law (a central bank's cyber guidance, a telecoms authority's rules). Industry requirements come from sector bodies (PCI DSS from the card brands). Contractual requirements are agreed between parties (a customer's security schedule, an SLA).",
+      "All of them feed the compliance programme: identify which apply, map them to controls, assign owners, gather evidence, and monitor. Where requirements overlap, a common control framework lets one control satisfy several obligations and one piece of evidence answer several auditors."
+     ],
+     "points": [
+      "Sarbanes-Oxley (US public companies): internal controls over financial reporting, which includes IT general controls.",
+      "GLBA (US financial institutions) and FISMA (US federal agencies) are other legal examples.",
+      "PCI DSS is enforced by contract through acquiring banks and card brands.",
+      "Compliance is a floor, not a ceiling: compliant is not the same as secure."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "matrix",
+    "title": "Intellectual property at a glance",
+    "caption": "Tap a row heading for an example. Test me hides the cells.",
+    "corner": "Protection",
+    "cols": [
+     "Protects",
+     "Duration",
+     "Must you register?"
+    ],
+    "rows": [
+     {
+      "label": "Copyright",
+      "cells": [
+       "Expression: code, text, images",
+       "Typically life of author + 70 years",
+       "No, arises on creation"
+      ],
+      "detail": "Protects your source code as written, not the idea or algorithm behind it.",
+      "example": "A competitor copies your app's source code."
+     },
+     {
+      "label": "Trademark",
+      "cells": [
+       "Names, logos, marks",
+       "As long as used and renewed",
+       "Registration strengthens it"
+      ],
+      "detail": "Stops confusion about the source of goods or services.",
+      "example": "A phishing site uses your logo and a look-alike domain."
+     },
+     {
+      "label": "Patent",
+      "cells": [
+       "Novel, useful, non-obvious inventions",
+       "20 years from filing",
+       "Yes, and it is published"
+      ],
+      "detail": "A temporary monopoly in exchange for full public disclosure.",
+      "example": "A new hardware key-storage mechanism."
+     },
+     {
+      "label": "Trade secret",
+      "cells": [
+       "Confidential business value",
+       "As long as kept secret",
+       "No, but you must protect it"
+      ],
+      "detail": "Lost the moment it is disclosed or reverse engineered lawfully. NDAs and access control are the 'reasonable steps'.",
+      "example": "A retailer's pricing algorithm."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "Which IP protection fits a scenario, especially trade secret versus patent.",
+     "GDPR's 72-hour notification to the supervisory authority and who must notify (the controller).",
+     "Legal transfer mechanisms for personal data leaving the EEA.",
+     "That export controls can apply to encryption and to people, not only shipments.",
+     "That the right first move on a legal question is to involve legal counsel."
+    ],
+    "traps": [
+     {
+      "trap": "GDPR applies only to companies based in the EU.",
+      "truth": "It applies to anyone offering goods or services to, or monitoring, people in the EU, wherever the organisation is located."
+     },
+     {
+      "trap": "Patents protect software source code.",
+      "truth": "Copyright protects the code. A patent may protect a novel technical invention, for 20 years, in exchange for disclosure."
+     },
+     {
+      "trap": "PCI DSS non-compliance is a criminal offence.",
+      "truth": "PCI DSS is contractual. Consequences are fines from acquirers, higher fees or losing the ability to take cards, plus any separate legal liability."
+     },
+     {
+      "trap": "Encrypting data before sending it abroad removes transborder obligations.",
+      "truth": "Encrypted personal data is still personal data. You still need a lawful transfer mechanism."
+     },
+     {
+      "trap": "HIPAA 'addressable' specifications are optional.",
+      "truth": "You must implement them or document why an equivalent alternative is reasonable and appropriate."
+     }
+    ],
+    "mindset": "Identify the jurisdiction and the type of requirement, then pick the answer that brings in legal counsel and documents a lawful basis. Security professionals advise on law; they do not interpret it alone."
+   },
+   "memory": "Copyright = Copy of the expression; Patent = Public in exchange for protection; Trade secret = Tight lips forever.",
+   "recall": [
+    {
+     "q": "GDPR deadline for notifying the supervisory authority of a personal data breach?",
+     "a": "Within 72 hours of the controller becoming aware, unless the breach is unlikely to result in a risk to individuals."
+    },
+    {
+     "q": "Name the six GDPR lawful bases.",
+     "a": "Consent, contract, legal obligation, vital interests, public task, legitimate interests."
+    },
+    {
+     "q": "How long does a patent last?",
+     "a": "Twenty years from the filing date."
+    },
+    {
+     "q": "What is the Wassenaar Arrangement?",
+     "a": "A multilateral export control regime for conventional arms and dual-use goods and technologies, including some cryptography and intrusion software."
+    },
+    {
+     "q": "Name two GDPR mechanisms for transfers to a country without adequacy.",
+     "a": "Standard Contractual Clauses and Binding Corporate Rules (plus narrow derogations such as explicit consent)."
+    },
+    {
+     "q": "Who does HIPAA apply to?",
+     "a": "Covered entities (health plans, clearinghouses, most providers) and their business associates."
+    },
+    {
+     "q": "Which body enforces POPIA, and what role must organisations register?",
+     "a": "The Information Regulator; each organisation registers an Information Officer."
+    },
+    {
+     "q": "Is PCI DSS law, regulation, industry or contract?",
+     "a": "An industry standard enforced contractually."
+    }
+   ],
+   "board": {
+    "title": "The cloud migration",
+    "brief": "You are security lead at a Johannesburg-headquartered retailer that also sells online to customers in Germany and France. IT plans to move the customer database to a cloud provider's US region to cut costs.",
+    "stages": [
+     {
+      "prompt": "Which concern should you raise first?",
+      "options": [
+       {
+        "text": "Whether the US region offers the same uptime SLA as the current data centre and whether failover to another region is automatic",
+        "verdict": "defensible",
+        "feedback": "Availability matters, but the bigger issue is that a transfer of EU and South African personal data needs a lawful mechanism first."
+       },
+       {
+        "text": "The legal basis for transferring EU and South African customers' personal data to the US",
+        "verdict": "best",
+        "feedback": "GDPR and POPIA both restrict cross-border transfers. Without a lawful mechanism the migration itself is unlawful."
+       },
+       {
+        "text": "Whether the cloud provider's staff have passed background checks to the same standard as your own employees",
+        "verdict": "wrong",
+        "feedback": "A due diligence point for later. It does not address the legal barrier to moving the data at all."
+       },
+       {
+        "text": "The cost of egress fees if you later move the data back",
+        "verdict": "wrong",
+        "feedback": "A commercial point, not the security or compliance priority."
+       }
+      ]
+     },
+     {
+      "prompt": "Legal confirms a mechanism is needed for the EU data. What is the most appropriate option to propose?",
+      "options": [
+       {
+        "text": "Encrypt the database so the transfer no longer counts as personal data",
+        "verdict": "wrong",
+        "feedback": "Encrypted personal data is still personal data. Encryption is a safeguard, not a transfer mechanism."
+       },
+       {
+        "text": "Rely on the provider being certified under the EU-US Data Privacy Framework, or use Standard Contractual Clauses with a transfer impact assessment",
+        "verdict": "best",
+        "feedback": "These are recognised Chapter V mechanisms. Checking current DPF status and documenting the assessment is due care."
+       },
+       {
+        "text": "Add a line to the website privacy notice saying customer data may be stored in the US",
+        "verdict": "wrong",
+        "feedback": "Transparency is required, but a notice is not a lawful transfer mechanism."
+       },
+       {
+        "text": "Ask every EU customer for explicit consent",
+        "verdict": "defensible",
+        "feedback": "Consent is a derogation meant for occasional transfers. It is fragile for systematic transfers and can be withdrawn at any time."
+       }
+      ]
+     },
+     {
+      "situation": "Six months after migration, an attacker exfiltrates customer records through a misconfigured storage bucket. You discover it on a Monday morning.",
+      "prompt": "What is the correct sequence of action?",
+      "options": [
+       {
+        "text": "Contain, invoke the incident response plan and involve legal counsel and the DPO immediately",
+        "verdict": "best",
+        "feedback": "The 72-hour GDPR clock started on awareness. Legal and the DPO assess notification duties under GDPR and POPIA in parallel with containment."
+       },
+       {
+        "text": "Contain the bucket, finish a full forensic investigation, then decide whether to notify anyone",
+        "verdict": "defensible",
+        "feedback": "Containment is right, but waiting for a full investigation before involving legal risks missing the notification deadline."
+       },
+       {
+        "text": "Email all customers immediately to warn them and apologise",
+        "verdict": "wrong",
+        "feedback": "Uncoordinated notification may be inaccurate and premature. Notification decisions go through legal and the incident process."
+       },
+       {
+        "text": "Report the attacker to the police and wait for their investigation before telling regulators, so evidence is not compromised",
+        "verdict": "wrong",
+        "feedback": "Law enforcement involvement does not suspend the regulatory deadline unless the authority itself allows a delay."
+       }
+      ]
+     }
+    ],
+    "debrief": "The Board rewards spotting the legal barrier before the technical one, knowing a real transfer mechanism from a cosmetic one, and engaging legal counsel early enough to meet notification clocks."
+   }
+  },
+  {
+   "id": "1.5",
+   "title": "Investigation types",
+   "hook": "The type of investigation decides who leads it, what standard of proof applies and how carefully evidence must be handled. Get the type wrong and the evidence may be useless.",
+   "sections": [
+    {
+     "heading": "Administrative, criminal, civil and regulatory investigations",
+     "topic": "Administrative, criminal, civil and regulatory investigations",
+     "body": [
+      "Administrative (operational) investigations are internal: policy violations, misuse, performance or operational problems. The organisation leads them, usually HR, security and legal, and the outcome is discipline or process change. The standard of proof is the lowest, but handle evidence carefully anyway, because an internal matter can become a criminal or civil one.",
+      "Criminal investigations concern breaches of criminal law. Law enforcement leads, a prosecutor brings the case, and the standard is beyond reasonable doubt. Penalties include imprisonment and fines. Evidence must meet the strictest admissibility rules and chain of custody.",
+      "Civil investigations support lawsuits between parties: breach of contract, IP disputes, negligence. The standard is the preponderance of evidence (the balance of probabilities: more likely than not). The remedy is usually damages or an order to do or stop something. Discovery (disclosure) obliges parties to hand over relevant records, including electronic ones, so legal holds matter.",
+      "Regulatory investigations are run by government regulators into whether an organisation met regulatory obligations: a data protection authority after a breach, a financial regulator after a control failure. The standard varies by regulator and law; outcomes are fines, sanctions, orders and licence conditions."
+     ],
+     "points": [
+      "Strongest to weakest standard of proof: beyond reasonable doubt (criminal), clear and convincing evidence (some civil and regulatory matters), preponderance of evidence (most civil).",
+      "When an internal investigation finds evidence of a crime, involve legal counsel before contacting law enforcement and preserve evidence as if for court.",
+      "Once law enforcement is involved, the organisation loses control of the timing and publicity of the investigation.",
+      "A legal hold suspends normal retention and deletion for records relevant to anticipated litigation."
+     ],
+     "example": "An employee is suspected of selling customer lists. HR's disciplinary process is administrative; the customers' lawsuit against the company is civil; the prosecution for data theft is criminal; the data protection authority's inquiry is regulatory. One set of facts, four investigations, four standards."
+    },
+    {
+     "heading": "Industry-standards investigations",
+     "topic": "Industry-standards investigations",
+     "tags": [
+      "2024"
+     ],
+     "body": [
+      "The 2024 outline lists investigations against industry standards: checking whether an organisation complied with a standard it is bound to by contract or membership. The best-known example is a card data breach, after which the card brands require a PCI Forensic Investigator (PFI) to determine the cause and whether the merchant was PCI DSS compliant at the time.",
+      "These are not legal proceedings, but their findings drive contractual penalties, card brand fines and remediation requirements, and can later be used in civil cases. The 2027 outline drops this item, folding the idea into regulatory and contractual compliance."
+     ],
+     "points": [
+      "Run by or for the standards body or the contractual counterparty, not by law enforcement.",
+      "Outcome: findings of non-compliance, fines, mandated remediation, loss of certification or the right to process.",
+      "Evidence handling still matters because findings can feed civil claims."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "compare",
+    "title": "Four investigations side by side",
+    "caption": "Tap a column heading for the key distinction. Test me hides the details.",
+    "columns": [
+     {
+      "label": "Administrative",
+      "points": [
+       "Led by the organisation",
+       "Policy and operational issues",
+       "Outcome: discipline or process change"
+      ],
+      "detail": "Lowest bar, but treat evidence as if it may go to court."
+     },
+     {
+      "label": "Criminal",
+      "points": [
+       "Led by law enforcement",
+       "Beyond reasonable doubt",
+       "Outcome: prison, fines"
+      ],
+      "detail": "Strictest evidence and custody requirements. Organisation loses control of timing."
+     },
+     {
+      "label": "Civil",
+      "points": [
+       "Between parties",
+       "Preponderance of evidence",
+       "Outcome: damages, injunctions"
+      ],
+      "detail": "Discovery obliges both sides to disclose relevant records, so legal holds matter."
+     },
+     {
+      "label": "Regulatory",
+      "points": [
+       "Led by a regulator",
+       "Standard set by the regulator's law",
+       "Outcome: fines, sanctions, orders"
+      ],
+      "detail": "Triggered by breaches of regulatory obligations, such as data protection or financial rules."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "Match a scenario to its investigation type and standard of proof.",
+     "Recognise when an administrative matter has become criminal and what changes.",
+     "Who leads each type and what control the organisation keeps.",
+     "Legal holds and discovery in civil matters."
+    ],
+    "traps": [
+     {
+      "trap": "Civil cases need proof beyond reasonable doubt.",
+      "truth": "That is the criminal standard. Civil is usually the preponderance of evidence."
+     },
+     {
+      "trap": "Internal investigations do not need careful evidence handling.",
+      "truth": "They can turn into criminal or civil cases. Preserve chain of custody from the start."
+     },
+     {
+      "trap": "The security team should call the police as soon as it suspects a crime.",
+      "truth": "Involve legal counsel and management first. Calling law enforcement is a business decision with consequences."
+     },
+     {
+      "trap": "A regulatory investigation is the same as a criminal one.",
+      "truth": "Regulators enforce regulatory obligations and impose fines and orders; criminal prosecution is a separate track."
+     }
+    ],
+    "mindset": "Ask who brings the case and what they must prove. That decides the evidence standard and the right next step."
+   },
+   "memory": "Criminal: Certain beyond doubt. Civil: Coin tip, more likely than not.",
+   "recall": [
+    {
+     "q": "Standard of proof in a criminal case?",
+     "a": "Beyond reasonable doubt."
+    },
+    {
+     "q": "Standard of proof in most civil cases?",
+     "a": "Preponderance of evidence: more likely than not."
+    },
+    {
+     "q": "Who leads an administrative investigation?",
+     "a": "The organisation itself, usually HR, security and legal."
+    },
+    {
+     "q": "What is a legal hold?",
+     "a": "An instruction to preserve records relevant to anticipated or actual litigation, overriding normal deletion schedules."
+    },
+    {
+     "q": "What is lost when law enforcement takes over an investigation?",
+     "a": "The organisation's control over timing, scope and publicity."
+    },
+    {
+     "q": "Example of an industry-standards investigation (2024 outline)?",
+     "a": "A PCI Forensic Investigator examining a card data breach for the card brands."
+    }
+   ],
+   "board": {
+    "title": "The quiet resignation",
+    "brief": "You are security manager at a logistics company. A departing sales manager's account downloaded the full customer and pricing database to a personal cloud drive two days before resigning.",
+    "stages": [
+     {
+      "prompt": "What kind of investigation is this at the outset, and who should be involved?",
+      "options": [
+       {
+        "text": "Criminal; call the police and hand over the logs",
+        "verdict": "wrong",
+        "feedback": "Premature. You do not yet know the facts, and involving police is a management and legal decision."
+       },
+       {
+        "text": "Administrative; involve HR and legal and preserve evidence",
+        "verdict": "best",
+        "feedback": "It starts as an internal policy matter, but evidence is preserved as though it may go further."
+       },
+       {
+        "text": "Civil; instruct external lawyers to sue the employee immediately for breach of contract and misuse of confidential information",
+        "verdict": "defensible",
+        "feedback": "A civil claim may follow, but first establish facts internally with legal involved."
+       },
+       {
+        "text": "Regulatory; notify the data protection authority now",
+        "verdict": "wrong",
+        "feedback": "Notification may become necessary, but legal must assess first; you do not yet know the scope or risk."
+       }
+      ]
+     },
+     {
+      "prompt": "Which evidence step is most important now?",
+      "options": [
+       {
+        "text": "Log in as the user and browse the cloud drive to see what was taken",
+        "verdict": "wrong",
+        "feedback": "Accessing a personal account without authority may be unlawful and taints evidence."
+       },
+       {
+        "text": "Forensically image the laptop and preserve logs with documented chain of custody",
+        "verdict": "best",
+        "feedback": "Preserves admissibility for any later criminal or civil case."
+       },
+       {
+        "text": "Ask the employee's manager to look through the laptop and write a short summary of what they find for HR",
+        "verdict": "wrong",
+        "feedback": "An untrained person handling the device alters evidence and breaks chain of custody."
+       },
+       {
+        "text": "Disable the account and wipe and reissue the laptop to stop further loss",
+        "verdict": "defensible",
+        "feedback": "Disabling access is right; wiping destroys evidence."
+       }
+      ]
+     },
+     {
+      "situation": "Legal reviews the evidence and the company decides to sue for misuse of confidential information.",
+      "prompt": "What standard of proof will the company need to meet?",
+      "options": [
+       {
+        "text": "Beyond reasonable doubt, because data theft may also be a crime",
+        "verdict": "wrong",
+        "feedback": "That is the criminal standard. The company's lawsuit is civil."
+       },
+       {
+        "text": "Preponderance of evidence",
+        "verdict": "best",
+        "feedback": "Civil cases are decided on the balance of probabilities."
+       },
+       {
+        "text": "No formal standard, because civil cases are settled by negotiation",
+        "verdict": "wrong",
+        "feedback": "Many settle, but a court decides contested civil cases against a defined standard."
+       },
+       {
+        "text": "Clear and convincing evidence",
+        "verdict": "defensible",
+        "feedback": "Some civil matters use this higher standard, but the general civil standard is preponderance."
+       }
+      ]
+     }
+    ],
+    "debrief": "Start administrative, preserve like it is criminal, and let legal and management choose the track. Know the standard of proof each track demands."
+   }
+  },
+  {
+   "id": "1.6",
+   "title": "Policies, standards, procedures and guidelines",
+   "hook": "Five document types, one hierarchy. The exam gives you a sentence and asks which document it belongs in.",
+   "sections": [
+    {
+     "heading": "The hierarchy",
+     "body": [
+      "A policy is a high-level statement of management intent and direction, approved by senior management. It says what and why, not how. It is mandatory, technology-neutral and changes rarely. Policies give the security programme its authority.",
+      "Standards are mandatory, specific requirements that support a policy: 'all laptops use full-disk encryption with AES-256', 'remote access requires multi-factor authentication'. Baselines are mandatory minimum configurations for a class of system, often derived from benchmarks such as the CIS Benchmarks or vendor hardening guides. Procedures are mandatory step-by-step instructions to carry out a task consistently: 'how to provision a new user'. Guidelines are recommended, discretionary advice for situations the standards do not cover."
+     ],
+     "points": [
+      "Mandatory: policy, standard, baseline, procedure. Discretionary: guideline.",
+      "Policy changes need senior management approval; procedures can be updated by the process owner.",
+      "Exceptions to policy or standards must be requested, risk-assessed, approved by the right authority, time-limited and documented.",
+      "Every document needs an owner, a review cycle (usually at least annual) and version control."
+     ]
+    },
+    {
+     "heading": "Kinds of policy",
+     "body": [
+      "An organisational (programme) policy establishes the security programme, assigns responsibilities and gives it authority. Issue-specific policies address a topic across the organisation: acceptable use, email, remote working, use of AI tools. System-specific policies set rules for a particular system: who may administer the payroll system and how.",
+      "Policies are written for the audience: brief and clear for staff, with standards and procedures carrying the detail. Staff acknowledge key policies at hire and periodically, which is evidence of due care if a violation leads to discipline or court."
+     ],
+     "points": [
+      "Acceptable use policy: what users may and may not do with organisational systems; signed before access is granted.",
+      "A policy without enforcement is a wish: link violations to HR sanctions.",
+      "Policy drives standards drives procedures. If a procedure conflicts with a policy, the policy wins and the procedure must be fixed."
+     ],
+     "example": "Policy: 'Customer data is protected from unauthorised disclosure.' Standard: 'Databases holding customer data are encrypted at rest with AES-256.' Baseline: 'SQL Server builds follow the approved CIS-derived hardening template.' Procedure: 'Steps to enable TDE on a new database.' Guideline: 'Consider column-level encryption for especially sensitive fields.'"
+    }
+   ],
+   "diagram": {
+    "type": "layers",
+    "title": "From intent to instruction",
+    "caption": "Policy sits at the top: broadest in scope and least likely to change. Order challenge: from policy down to the discretionary layer.",
+    "ordered": true,
+    "pyramid": true,
+    "layers": [
+     {
+      "label": "Policy",
+      "sub": "Mandatory: management intent",
+      "detail": "What and why. Approved by senior management. Technology-neutral, changes rarely.",
+      "example": "All customer data is protected from unauthorised disclosure."
+     },
+     {
+      "label": "Standard",
+      "sub": "Mandatory: specific requirement",
+      "detail": "Specific, measurable requirement supporting the policy. Often names technologies or strengths.",
+      "example": "Laptops use full-disk encryption with AES-256."
+     },
+     {
+      "label": "Baseline",
+      "sub": "Mandatory: minimum configuration",
+      "detail": "The minimum security configuration for a class of system, often from a benchmark.",
+      "example": "Windows Server builds meet the approved CIS Level 1 profile."
+     },
+     {
+      "label": "Procedure",
+      "sub": "Mandatory: step by step",
+      "detail": "Exact steps to perform a task consistently and auditable.",
+      "example": "Steps to provision a new branch user in Active Directory."
+     },
+     {
+      "label": "Guideline",
+      "sub": "Discretionary: advice",
+      "detail": "Recommended practice where no standard applies. Not mandatory.",
+      "example": "Suggested ways to spot a phishing email."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "Classify a statement as policy, standard, baseline, procedure or guideline.",
+     "Which documents are mandatory and which are discretionary.",
+     "Who approves a policy and why that matters.",
+     "How exceptions are handled."
+    ],
+    "traps": [
+     {
+      "trap": "Guidelines are mandatory because they come from the security team.",
+      "truth": "Guidelines are discretionary recommendations. Standards, baselines and procedures are mandatory."
+     },
+     {
+      "trap": "A policy should name the encryption algorithm.",
+      "truth": "That detail belongs in a standard. Policies stay high level so they survive technology changes."
+     },
+     {
+      "trap": "The CISO approves security policies.",
+      "truth": "Senior management approves policy. The CISO drafts and recommends."
+     },
+     {
+      "trap": "A baseline is the same as a procedure.",
+      "truth": "A baseline is a minimum configuration state; a procedure is a sequence of steps."
+     }
+    ],
+    "mindset": "Look for the giveaway words: 'must use X' is a standard, 'minimum configuration' is a baseline, 'step 1, step 2' is a procedure, 'should consider' is a guideline, 'management intends' is a policy."
+   },
+   "memory": "Please Stop By Pressing Go: Policy, Standard, Baseline, Procedure, Guideline (only the Go is optional).",
+   "recall": [
+    {
+     "q": "Which of the five document types is discretionary?",
+     "a": "Guidelines."
+    },
+    {
+     "q": "Who approves security policy?",
+     "a": "Senior management."
+    },
+    {
+     "q": "'All administrator accounts must use phishing-resistant MFA.' Which document?",
+     "a": "A standard."
+    },
+    {
+     "q": "What is a baseline?",
+     "a": "A mandatory minimum security configuration for a class of systems."
+    },
+    {
+     "q": "Name the three kinds of policy.",
+     "a": "Organisational (programme), issue-specific and system-specific."
+    },
+    {
+     "q": "How should an exception to a standard be handled?",
+     "a": "Requested formally, risk-assessed, approved by the appropriate authority, time-limited, documented and reviewed."
+    }
+   ],
+   "board": {
+    "title": "The policy rewrite",
+    "brief": "You have joined a retailer whose 'Information Security Policy' is 60 pages and lists firewall ports, password rules and backup steps. Managers ignore it.",
+    "stages": [
+     {
+      "prompt": "What is the main structural problem?",
+      "options": [
+       {
+        "text": "It mixes policy with standards and procedures",
+        "verdict": "best",
+        "feedback": "Technical detail inside policy makes it unreadable, outdated quickly and hard to approve. Separate the layers."
+       },
+       {
+        "text": "It is too long, so it should be cut to five pages by deleting the technical sections entirely",
+        "verdict": "defensible",
+        "feedback": "Length is a symptom. Deleting the detail loses requirements that belong in standards and procedures."
+       },
+       {
+        "text": "It was not written by an external consultancy, so it lacks the authority of an independent expert view",
+        "verdict": "wrong",
+        "feedback": "Authority comes from senior management approval, not authorship."
+       },
+       {
+        "text": "It does not use the ISO 27001 numbering scheme",
+        "verdict": "wrong",
+        "feedback": "Alignment helps, but numbering is not why it fails."
+       }
+      ]
+     },
+     {
+      "prompt": "You draft a short policy. What gives it authority?",
+      "options": [
+       {
+        "text": "Publishing it on the intranet with a news item from the IT department explaining why it matters",
+        "verdict": "wrong",
+        "feedback": "Communication is needed, but publication does not confer authority."
+       },
+       {
+        "text": "Your signature as the security manager, since you are the subject matter expert",
+        "verdict": "wrong",
+        "feedback": "Security drafts and recommends; it does not mandate for the organisation."
+       },
+       {
+        "text": "Approval by senior management",
+        "verdict": "best",
+        "feedback": "Policy expresses management intent, so management approves it."
+       },
+       {
+        "text": "Endorsement by the IT steering group",
+        "verdict": "defensible",
+        "feedback": "Useful review step, but an IT group is not senior management unless delegated that authority."
+       }
+      ]
+     },
+     {
+      "situation": "A branch asks to keep an old till system that cannot meet the new password standard for another 18 months.",
+      "prompt": "How should this be handled?",
+      "options": [
+       {
+        "text": "Allow it quietly; it is only one branch",
+        "verdict": "wrong",
+        "feedback": "Undocumented exceptions erode the standard and leave risk unowned."
+       },
+       {
+        "text": "Rewrite the standard so the old till system meets it",
+        "verdict": "wrong",
+        "feedback": "Weakening the standard for everyone to fit one system lowers the bar across the estate."
+       },
+       {
+        "text": "Formal exception: risk assessment, compensating controls, owner approval, expiry date",
+        "verdict": "best",
+        "feedback": "Exceptions are allowed when documented, risk-assessed, approved by the accountable owner and time-limited."
+       },
+       {
+        "text": "Refuse and require the branch to replace the till system before the standard takes effect next month",
+        "verdict": "defensible",
+        "feedback": "Strict, and may be right for high risk, but ignores the business impact and a managed exception route."
+       }
+      ]
+     }
+    ],
+    "debrief": "Keep policy short and approved by management, push detail into standards, baselines and procedures, and manage exceptions formally with an owner and an expiry date."
+   }
+  },
+  {
+   "id": "1.7",
+   "title": "Business continuity requirements",
+   "hook": "The BIA turns 'everything is critical' into numbers: how long each process can be down and how much data it can lose. Every recovery decision in Domain 7 depends on those numbers.",
+   "sections": [
+    {
+     "heading": "Business impact analysis (BIA)",
+     "topic": "Business impact analysis (BIA)",
+     "body": [
+      "The BIA identifies the organisation's critical business processes, the resources they depend on, and the impact of their disruption over time: financial, operational, legal and regulatory, reputational and safety. It is done before choosing recovery strategies, and it is owned by the business, facilitated by continuity or security staff, with senior management sponsoring and approving.",
+      "From the BIA come the recovery metrics. Maximum tolerable downtime (MTD, also called maximum tolerable period of disruption, MTPD) is the longest a process can be unavailable before the damage is unacceptable. Recovery time objective (RTO) is the target time to restore the system or resources. Work recovery time (WRT) is the time to verify, test and catch up after the system is back. RTO plus WRT must not exceed MTD. Recovery point objective (RPO) is the maximum acceptable data loss measured in time, and drives backup and replication frequency."
+     ],
+     "points": [
+      "BIA steps: identify processes and owners; determine criticality and impact over time; set MTD; identify dependencies and resources; set RTO and RPO; identify recovery priorities.",
+      "Impacts are both quantitative (lost revenue per hour, fines) and qualitative (reputation, customer trust).",
+      "Lower RTO and RPO cost more. The BIA justifies that spend.",
+      "Business continuity planning keeps the business running; disaster recovery planning restores IT. BC is the umbrella.",
+      "ISO 22301 is the international standard for business continuity management systems."
+     ],
+     "example": "A supermarket's tills can be down for four hours before queues, spoilage and lost sales become unacceptable (MTD 4 h). Restoring the store server is targeted at 2 hours (RTO) and reconciling sales after restore takes 1 hour (WRT): 3 hours, inside the MTD. Losing more than 15 minutes of sales data is unacceptable (RPO 15 min)."
+    },
+    {
+     "heading": "External dependencies",
+     "topic": "External dependencies",
+     "body": [
+      "Critical processes rarely depend only on things you own. External dependencies include utilities (power, water), telecommunications and internet providers, cloud and SaaS providers, payment processors, logistics partners, key suppliers and outsourced services. The BIA must map them, because your RTO is meaningless if a supplier's recovery time is longer.",
+      "Manage them through contracts and evidence: continuity clauses, SLAs with recovery commitments, the supplier's own BC plan and test results, right to audit, alternative suppliers for single points of failure, and joint testing. Concentration risk is the danger of many processes depending on one provider."
+     ],
+     "points": [
+      "Ask: what does this process need from outside, and what happens if it is unavailable for one hour, one day, one week?",
+      "Confirm the supplier's RTO and RPO are at least as good as yours.",
+      "Diverse connectivity (for example fixed line plus satellite) reduces single provider risk for remote sites.",
+      "Include suppliers in exercises where possible."
+     ]
+    }
+   ],
+   "diagrams": [
+    {
+     "type": "flow",
+     "title": "Running a BIA",
+     "caption": "Order challenge: put the BIA steps in sequence.",
+     "ordered": true,
+     "steps": [
+      {
+       "label": "Identify processes and owners",
+       "sub": "Inventory what the business does",
+       "detail": "Work with business owners to list processes, not systems."
+      },
+      {
+       "label": "Assess impact over time",
+       "sub": "Financial, legal, operational, reputational",
+       "detail": "How does damage grow after 1 hour, 1 day, 1 week?"
+      },
+      {
+       "label": "Set MTD",
+       "sub": "Tolerable limit",
+       "detail": "The point at which the impact becomes unacceptable to senior management."
+      },
+      {
+       "label": "Map dependencies",
+       "sub": "People, systems, sites, suppliers",
+       "detail": "Including external dependencies that may cap what you can achieve."
+      },
+      {
+       "label": "Set RTO and RPO",
+       "sub": "Recovery targets",
+       "detail": "RTO plus WRT within MTD; RPO drives backup frequency."
+      },
+      {
+       "label": "Prioritise recovery",
+       "sub": "Approved by senior management",
+       "detail": "The ranked list that recovery strategies and plans are built on."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "The recovery metrics",
+     "caption": "Tap a metric. The rule to remember: RTO + WRT ≤ MTD.",
+     "columns": [
+      {
+       "label": "MTD / MTPD",
+       "points": [
+        "Longest tolerable outage",
+        "Set by the business",
+        "The outer limit"
+       ],
+       "detail": "Maximum tolerable downtime: beyond this the damage is unacceptable."
+      },
+      {
+       "label": "RTO",
+       "points": [
+        "Target to restore systems",
+        "Must be less than MTD",
+        "Drives recovery strategy"
+       ],
+       "detail": "Recovery time objective: how quickly resources must be back."
+      },
+      {
+       "label": "WRT",
+       "points": [
+        "Verify, test, catch up",
+        "After systems are restored",
+        "RTO + WRT ≤ MTD"
+       ],
+       "detail": "Work recovery time: the time to make the restored system usable for business again."
+      },
+      {
+       "label": "RPO",
+       "points": [
+        "Acceptable data loss, in time",
+        "Drives backup frequency",
+        "Looks backwards from the incident"
+       ],
+       "detail": "Recovery point objective: how much data you can afford to lose."
+      }
+     ]
+    }
+   ],
+   "examiner": {
+    "tests": [
+     "Order of BC activities: BIA before strategy selection.",
+     "Calculate whether RTO plus WRT fits within MTD.",
+     "Which metric drives backup frequency (RPO).",
+     "Who owns the BIA and who approves it."
+    ],
+    "traps": [
+     {
+      "trap": "RTO is the maximum time the business can be down.",
+      "truth": "That is MTD. RTO is the target to restore systems, and must leave room for WRT inside MTD."
+     },
+     {
+      "trap": "IT should run the BIA because it knows the systems.",
+      "truth": "The business owns process criticality. IT and continuity staff facilitate."
+     },
+     {
+      "trap": "RPO is about how fast you recover.",
+      "truth": "RPO is about how much data you can lose. RTO is about time to recover."
+     },
+     {
+      "trap": "Disaster recovery and business continuity are the same.",
+      "truth": "DR restores technology; BC keeps business functions running and includes DR."
+     }
+    ],
+    "mindset": "The business sets tolerance; technology meets it. If a question asks what comes first, it is understanding impact (the BIA)."
+   },
+   "memory": "RPO looks back at the data you lose; RTO looks forward to when you are back.",
+   "recall": [
+    {
+     "q": "Define MTD.",
+     "a": "Maximum tolerable downtime: the longest a business process can be disrupted before the impact is unacceptable."
+    },
+    {
+     "q": "What is the relationship between RTO, WRT and MTD?",
+     "a": "RTO plus WRT must be less than or equal to MTD."
+    },
+    {
+     "q": "Which metric determines backup frequency?",
+     "a": "RPO."
+    },
+    {
+     "q": "Who owns the BIA?",
+     "a": "The business (process owners), sponsored and approved by senior management."
+    },
+    {
+     "q": "Name four external dependencies a BIA should map.",
+     "a": "Any four of: power and utilities, telecoms and internet, cloud or SaaS providers, payment processors, key suppliers, logistics, outsourced services."
+    },
+    {
+     "q": "Which ISO standard covers business continuity management?",
+     "a": "ISO 22301."
+    }
+   ],
+   "board": {
+    "title": "Tills down",
+    "brief": "You are leading the BIA for a supermarket group with 60 branches. Each branch runs tills against a local store server that syncs to head office.",
+    "stages": [
+     {
+      "prompt": "The IT manager offers to set recovery targets for each system to save time. How do you respond?",
+      "options": [
+       {
+        "text": "Accept, since IT knows best how long restores take and can document realistic targets quickly",
+        "verdict": "wrong",
+        "feedback": "IT knows restore times, not business tolerance. Targets set without the business may be wrong in both directions."
+       },
+       {
+        "text": "Decline; process owners must define impact and tolerance first",
+        "verdict": "best",
+        "feedback": "The BIA is business-owned. IT capability is checked against business need afterwards."
+       },
+       {
+        "text": "Accept but have the CISO approve the targets",
+        "verdict": "defensible",
+        "feedback": "Adds review, but still skips the business owners who should define tolerance."
+       },
+       {
+        "text": "Use industry averages for retail instead",
+        "verdict": "wrong",
+        "feedback": "Averages ignore your own processes and dependencies."
+       }
+      ]
+     },
+     {
+      "situation": "Store operations set an MTD of 4 hours for tills. IT says restoring a failed store server takes 3 hours, and reconciling and testing afterwards takes 2 hours.",
+      "prompt": "What does this tell you?",
+      "options": [
+       {
+        "text": "The plan meets the requirement because 3 hours is under 4",
+        "verdict": "wrong",
+        "feedback": "It ignores work recovery time. 3 + 2 = 5 hours, beyond the MTD."
+       },
+       {
+        "text": "RTO plus WRT exceeds MTD; the strategy must change",
+        "verdict": "best",
+        "feedback": "Reduce restore or reconciliation time (for example a standby server or offline till mode) or have the business revisit the MTD."
+       },
+       {
+        "text": "The MTD is unrealistic, so tell store operations to change it to 6 hours to match what IT can deliver",
+        "verdict": "wrong",
+        "feedback": "Tolerance is a business fact. You can present the cost of meeting it, but not redefine it to fit IT."
+       },
+       {
+        "text": "Accept the gap and record it in the risk register",
+        "verdict": "defensible",
+        "feedback": "Recording is right if management chooses to accept it, but first present options to close the gap."
+       }
+      ]
+     },
+     {
+      "prompt": "The branches depend on a single internet provider for card authorisation. What is the best BIA follow-up?",
+      "options": [
+       {
+        "text": "Record the dependency and assess a second, diverse link or offline authorisation",
+        "verdict": "best",
+        "feedback": "Maps the external dependency and addresses the single point of failure against the MTD."
+       },
+       {
+        "text": "Ask the provider for a higher SLA with service credits paid for every hour of downtime beyond the agreed target",
+        "verdict": "defensible",
+        "feedback": "Credits compensate after the fact; they do not keep tills running."
+       },
+       {
+        "text": "Ignore it; connectivity is the provider's responsibility",
+        "verdict": "wrong",
+        "feedback": "The business impact is yours whoever causes it."
+       },
+       {
+        "text": "Move card processing to the head office",
+        "verdict": "wrong",
+        "feedback": "Branches would still need connectivity to reach it. The dependency remains."
+       }
+      ]
+     }
+    ],
+    "debrief": "The business sets tolerance; IT proves it can meet it. Always add WRT to RTO before comparing with MTD, and map external dependencies because they cap your recovery."
+   }
+  },
+  {
+   "id": "1.8",
+   "title": "Personnel security",
+   "hook": "People are hired, moved and leave every week. Each transition is a security control point, and the exam loves the one most often missed: transfers.",
+   "sections": [
+    {
+     "heading": "Candidate screening and hiring",
+     "topic": "Candidate screening and hiring",
+     "body": [
+      "Security starts before day one. A job description should state the role's security responsibilities and the sensitivity of the access it needs, because that decides the depth of screening. Screening, within the law of the jurisdiction and with the candidate's consent, can include identity and right-to-work checks, employment and education verification, references, professional certification checks, criminal record checks where lawful and relevant, and credit checks for roles with financial authority.",
+      "Screening proportionate to risk is due care. Over-screening can breach privacy and anti-discrimination law, so HR and legal define the scope."
+     ],
+     "points": [
+      "Verify claimed certifications directly with the issuing body.",
+      "Higher-risk roles (administrators, finance, security) warrant deeper and periodic re-screening.",
+      "Document consent and keep screening results confidential."
+     ]
+    },
+    {
+     "heading": "Onboarding, transfers and termination",
+     "topic": "Onboarding, transfers and termination",
+     "body": [
+      "Onboarding provisions access based on the role, not on copying a colleague's account, and includes signing the acceptable use policy and NDA and completing security awareness training before or as access is granted.",
+      "Transfers are where privilege creep happens: people collect access from every role they have held. A transfer should trigger removal of the old role's access and provisioning of the new, confirmed by the new manager. Periodic access reviews catch what the process misses.",
+      "Termination is either friendly (resignation, retirement) or unfriendly (dismissal). Disable access at or before the moment the person is told in an unfriendly termination, recover equipment, badges and tokens, revoke remote access and shared credentials, run an exit interview reminding them of continuing obligations (NDA), and escort if needed. Do not delete accounts immediately: disable them, preserve data, then remove after retention review."
+     ],
+     "points": [
+      "Joiner, mover, leaver (JML): automate from HR as the source of truth.",
+      "Unfriendly termination: disable access while the person is in the meeting.",
+      "Change passwords of shared or service accounts the person knew.",
+      "Retain the person's mailbox and files for legal and business needs before deletion."
+     ]
+    },
+    {
+     "heading": "Employment agreements and policy-driven requirements",
+     "topic": "Employment agreements and policy-driven requirements",
+     "body": [
+      "Employment agreements set the legal basis for security obligations: confidentiality and non-disclosure, acceptable use, ownership of intellectual property created at work, and in some jurisdictions non-compete or non-solicitation terms. Staff acknowledge policies at hire and periodically.",
+      "Policy-driven administrative controls reduce fraud and error. Separation of duties prevents one person completing a sensitive transaction alone. Job rotation and mandatory vacations expose fraud that depends on one person being continuously present, and build cross-training. Least privilege and need to know limit what any one person can do or see. Dual control and two-person integrity require two people for critical actions, such as opening a vault or releasing a large payment."
+     ],
+     "points": [
+      "Collusion defeats separation of duties; rotation and vacations make collusion harder to sustain.",
+      "Mandatory vacation is a detective control: someone else does the job and finds anomalies.",
+      "Separation of duties is preventive."
+     ]
+    },
+    {
+     "heading": "Vendor, consultant and contractor agreements and controls",
+     "topic": "Vendor, consultant and contractor agreements and controls",
+     "body": [
+      "Non-employees often need privileged access with less oversight. Contracts should require compliance with your security policies, confidentiality, background screening of their staff to an agreed level, breach notification, the right to audit, return or destruction of data at the end, and liability terms.",
+      "Operationally, give non-employees named accounts sponsored by an internal manager, with expiry dates matched to the contract, least privilege, monitored and time-boxed remote access, and removal at contract end."
+     ],
+     "points": [
+      "Never share accounts with contractors; named accounts give accountability.",
+      "Supplier staff changes must trigger the same leaver process as employees.",
+      "Escorting and badges that visibly differ for visitors and contractors are physical controls."
+     ]
+    },
+    {
+     "heading": "Service-level agreements in third-party contracts",
+     "topic": "Service-level agreements in third-party contracts",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "The 2027 outline moves SLAs from Domain 7 to 1.8, framing them as part of governing third parties. An SLA defines measurable service levels: availability (for example 99.9% per month), response and resolution times by severity, recovery times, security obligations such as patching windows and incident notification times, and how performance is measured and reported.",
+      "SLAs need consequences and monitoring to work: service credits or penalties, escalation, and termination rights for persistent failure. Internally, operational level agreements (OLAs) between teams support the SLA you give customers. Before signing, write service level requirements (SLRs) from the BIA so the SLA actually meets business need."
+     ],
+     "points": [
+      "99.9% monthly availability allows about 43 minutes of downtime a month; 99.99% about 4.3 minutes.",
+      "Service credits compensate; they do not restore service. Size SLAs to the BIA, not to credits.",
+      "Include the supplier's security incident notification time, measured in hours."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "flow",
+    "title": "Employee lifecycle control points",
+    "caption": "Tap each stage. Order challenge: put the lifecycle in sequence.",
+    "ordered": true,
+    "steps": [
+     {
+      "label": "Job description",
+      "sub": "Defines sensitivity",
+      "detail": "States security responsibilities and access needed, which sets the screening level."
+     },
+     {
+      "label": "Screening",
+      "sub": "Proportionate to risk, lawful, consented",
+      "detail": "Identity, employment, references, certifications; criminal and credit checks where lawful and relevant."
+     },
+     {
+      "label": "Agreements",
+      "sub": "NDA, AUP, IP ownership",
+      "detail": "Signed before access. The legal basis for later enforcement."
+     },
+     {
+      "label": "Onboarding",
+      "sub": "Role-based access and training",
+      "detail": "Provision from the role definition, not by copying someone else."
+     },
+     {
+      "label": "Transfer",
+      "sub": "Remove old, add new",
+      "detail": "The step most often missed: without removal, privilege creep builds."
+     },
+     {
+      "label": "Termination",
+      "sub": "Disable, recover, remind",
+      "detail": "Disable at or before notification for unfriendly exits; recover assets; exit interview; retain data before deletion."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "What to do first in an unfriendly termination.",
+     "Recognise privilege creep and the control that fixes it.",
+     "Which administrative control is detective (mandatory vacation, rotation) versus preventive (separation of duties).",
+     "What a contractor agreement must contain."
+    ],
+    "traps": [
+     {
+      "trap": "Delete a terminated user's account immediately.",
+      "truth": "Disable it first and preserve data for legal and business needs, then remove after review."
+     },
+     {
+      "trap": "New staff should get the same access as their predecessor.",
+      "truth": "Provision from the role definition. Copying accounts copies accumulated privilege creep."
+     },
+     {
+      "trap": "Mandatory vacation is mainly for staff wellbeing.",
+      "truth": "In security terms it is a detective control that exposes fraud requiring continuous presence."
+     },
+     {
+      "trap": "A strong SLA with service credits protects the business from outages.",
+      "truth": "Credits compensate after the fact. Size service levels to the BIA so outages stay within tolerance."
+     }
+    ],
+    "mindset": "Every people change is a risk event. The best answer controls access at the moment of change and keeps an audit trail."
+   },
+   "memory": "Join, Move, Leave: each one Grants, Swaps or Kills access.",
+   "recall": [
+    {
+     "q": "When should access be disabled in an unfriendly termination?",
+     "a": "At or before the moment the person is notified."
+    },
+    {
+     "q": "What is privilege creep and what controls it?",
+     "a": "Accumulation of access across roles over time. Controlled by removing old access on transfer and by periodic access reviews."
+    },
+    {
+     "q": "Is mandatory vacation preventive or detective?",
+     "a": "Detective: another person covering the role may uncover fraud."
+    },
+    {
+     "q": "Name four clauses a contractor agreement should include.",
+     "a": "Any four of: compliance with policies, confidentiality, staff screening, breach notification, right to audit, data return or destruction, liability."
+    },
+    {
+     "q": "Roughly how much monthly downtime does 99.9% availability allow?",
+     "a": "About 43 minutes."
+    },
+    {
+     "q": "What does an OLA support?",
+     "a": "An internal operational level agreement between teams that supports the SLA given to customers."
+    }
+   ],
+   "board": {
+    "title": "The finance transfer",
+    "brief": "You run security for a retail group. Tendai moves from Accounts Payable to the Treasury team. Six months later an internal audit finds Tendai can still create suppliers in AP and approve payments in Treasury.",
+    "stages": [
+     {
+      "prompt": "What control failure does this show most directly?",
+      "options": [
+       {
+        "text": "A failure of the onboarding process, because Tendai should never have been given supplier creation rights in the first place",
+        "verdict": "wrong",
+        "feedback": "The AP access was appropriate for the old role. The failure was not removing it."
+       },
+       {
+        "text": "Privilege creep from a transfer that added access but removed none",
+        "verdict": "best",
+        "feedback": "Classic mover failure, and here it also breaks separation of duties."
+       },
+       {
+        "text": "Lack of security awareness training",
+        "verdict": "wrong",
+        "feedback": "Training would not remove access. This is a provisioning process failure."
+       },
+       {
+        "text": "Missing periodic access reviews",
+        "verdict": "defensible",
+        "feedback": "Reviews should have caught it, so they are part of the problem, but the root failure is the transfer process."
+       }
+      ]
+     },
+     {
+      "prompt": "What is the most serious risk created?",
+      "options": [
+       {
+        "text": "Tendai could create a fictitious supplier and approve payment to it",
+        "verdict": "best",
+        "feedback": "A separation of duties breach that enables fraud without collusion."
+       },
+       {
+        "text": "Tendai's account has more licences than needed, increasing software costs",
+        "verdict": "wrong",
+        "feedback": "A cost issue, not the security risk."
+       },
+       {
+        "text": "Auditors will issue a finding that may affect the group's annual audit opinion and create extra remediation work",
+        "verdict": "defensible",
+        "feedback": "A real consequence, but secondary to the fraud risk itself."
+       },
+       {
+        "text": "Tendai might forget which role they are in",
+        "verdict": "wrong",
+        "feedback": "Not a meaningful security risk."
+       }
+      ]
+     },
+     {
+      "prompt": "Which combination best fixes this and prevents a repeat?",
+      "options": [
+       {
+        "text": "Remove the AP access, run a quarterly review of all finance users, and add an HR-triggered mover workflow",
+        "verdict": "best",
+        "feedback": "Fixes the instance, detects others, and fixes the process at the source."
+       },
+       {
+        "text": "Remove the AP access and warn Tendai",
+        "verdict": "defensible",
+        "feedback": "Fixes this case but nothing stops it happening to the next mover."
+       },
+       {
+        "text": "Introduce mandatory two-week vacations for all Treasury staff so another person reviews their work and spots anomalies",
+        "verdict": "wrong",
+        "feedback": "A good detective control, but it does not address the access problem or the broken transfer process."
+       },
+       {
+        "text": "Investigate Tendai for fraud before changing anything",
+        "verdict": "wrong",
+        "feedback": "Review the transactions, yes, but leaving the conflict open while you do so keeps the risk live."
+       }
+      ]
+     }
+    ],
+    "debrief": "Transfers are the forgotten control point. Fix the instance, review the population, and repair the process so HR changes drive access changes."
+   }
+  },
+  {
+   "id": "1.9",
+   "title": "Risk management",
+   "hook": "Risk management is the decision engine of the whole CBK: find what can go wrong, size it, decide what to do, and keep watching. The maths is easy; the judgement is what gets tested.",
+   "sections": [
+    {
+     "heading": "Threat and vulnerability identification",
+     "topic": "Threat and vulnerability identification",
+     "body": [
+      "Start with assets and their value to the business, because risk only exists where something of value can be harmed. A threat is a potential cause of harm: a threat agent (criminal group, insider, storm, failing disk) exploiting something. A vulnerability is a weakness that a threat can exploit: an unpatched server, a missing procedure, an untrained clerk. Risk is the likelihood of a threat exploiting a vulnerability combined with the impact on the asset. No threat or no vulnerability means no risk.",
+      "Sources for identification include threat intelligence, incident history, vulnerability scans and penetration tests, audits, interviews with process owners and threat modelling (1.10). Exposure is being open to loss from a threat; a safeguard or countermeasure reduces the vulnerability or the impact."
+     ],
+     "points": [
+      "Threat: what could happen. Vulnerability: why it could succeed. Impact: how bad. Likelihood: how often.",
+      "Threat agents are natural, human (intentional or accidental) or technical/environmental.",
+      "An exploit is the method or code that takes advantage of a vulnerability."
+     ]
+    },
+    {
+     "heading": "Risk analysis, assessment and scope",
+     "topic": "Risk analysis, assessment and scope",
+     "body": [
+      "Scope first: which business units, processes, systems and sites, which threats, and over what period. A risk assessment without agreed scope produces numbers nobody can act on.",
+      "Quantitative analysis puts money on risk. Asset value (AV) times exposure factor (EF, the fraction of the asset lost in one event) gives single loss expectancy (SLE). SLE times annualised rate of occurrence (ARO) gives annualised loss expectancy (ALE). A safeguard is worth it when its value, ALE before minus ALE after minus the safeguard's annual cost, is positive.",
+      "Qualitative analysis ranks risks using scales (low, medium, high; 1 to 5) for likelihood and impact, often plotted on a heat map, and draws on expert judgement through interviews, workshops or the Delphi technique (anonymous rounds of expert opinion to avoid groupthink). Most organisations use both: qualitative to triage, quantitative where data and stakes justify the effort. NIST SP 800-30 Rev. 1 describes the assessment process as prepare, conduct, communicate and maintain; ISO/IEC 27005 gives ISMS risk guidance."
+     ],
+     "points": [
+      "SLE = AV × EF. ALE = SLE × ARO.",
+      "Safeguard value = (ALE before − ALE after) − annual cost of safeguard.",
+      "ARO of once every 10 years = 0.1.",
+      "Quantitative: objective, costly, needs good data. Qualitative: faster, subjective, good for intangibles like reputation.",
+      "Inherent risk is risk before controls; residual risk is what remains after controls. Total risk minus controls gap gives residual risk."
+     ],
+     "example": "A branch server worth USD 50,000 would lose 40% of its value in a flood (SLE USD 20,000). Floods are expected once in 5 years (ARO 0.2), so ALE is USD 4,000. Raising the server off the floor costs USD 500 a year and cuts EF to 5% (new ALE USD 500). Value: 4,000 − 500 − 500 = USD 3,000 a year. Worth doing."
+    },
+    {
+     "heading": "Risk response and treatment, including cyber insurance",
+     "topic": "Risk response and treatment, including cyber insurance",
+     "body": [
+      "There are four legitimate responses. Avoid: stop the activity that creates the risk. Mitigate (reduce): apply controls to cut likelihood or impact. Transfer (share): move the financial impact to a third party, through insurance or contract. Accept: knowingly take the risk, recorded and approved by someone with authority. Ignoring or rejecting a risk, pretending it is not there, is never acceptable.",
+      "Cyber insurance transfers financial loss, not accountability or reputational harm. Policies have conditions (for example MFA, EDR, offline backups), exclusions (war and state-backed attack clauses, prior known incidents, unpatched known vulnerabilities), sub-limits for ransomware and panels of approved incident responders you must use. Failing a condition can void cover, so security must know the policy terms."
+     ],
+     "points": [
+      "Senior management, as risk owner, chooses the response; security recommends.",
+      "Risk acceptance must be documented with the owner's name, the residual risk and a review date.",
+      "Transfer does not move legal accountability: you remain the controller of your customers' data.",
+      "Risk appetite is the amount of risk the organisation is willing to pursue; risk tolerance is the acceptable variation around it."
+     ]
+    },
+    {
+     "heading": "Risk mitigation strategies",
+     "topic": "Risk mitigation strategies",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "The 2027 outline names mitigation strategies explicitly. Mitigation is chosen to address the specific factor that makes the risk high: reduce likelihood (patching, hardening, MFA, segmentation, training), reduce impact (backups, encryption, redundancy, incident response readiness), or reduce exposure (minimising data held, shortening retention, removing internet-facing services).",
+      "Good mitigation follows defence in depth, prefers controls that address root causes over symptoms, is proportionate to the risk and appetite, and has an owner, budget and due date in a risk treatment plan. Every mitigation leaves residual risk, which the risk owner must formally accept."
+     ],
+     "points": [
+      "Risk treatment plan: risk, chosen response, controls, owner, cost, target date, expected residual risk.",
+      "Compensating controls mitigate when the primary control is not feasible, for example extra monitoring around a legacy system.",
+      "Measure whether mitigation worked by re-assessing and tracking key risk indicators."
+     ]
+    },
+    {
+     "heading": "Types of control",
+     "topic": "Types of control: preventive, detective, corrective",
+     "body": [
+      "Controls are classified two ways. By category: administrative (managerial: policies, training, background checks), technical (logical: firewalls, encryption, access control lists) and physical (locks, guards, fences, CCTV). By function: preventive (stop it happening), detective (find it), corrective (fix the damage and restore), deterrent (discourage), recovery (restore to normal, broader than corrective), compensating (alternative when the primary is not possible) and directive (tell people what to do: policy, signs).",
+      "Every control has a category and a function. CCTV is physical and detective (and deterrent when visible). A firewall rule is technical and preventive. A backup restore is technical and recovery. Security awareness training is administrative and preventive (and directive)."
+     ],
+     "points": [
+      "Preventive is preferred, but detective controls are needed because prevention fails.",
+      "Corrective fixes the immediate problem (antivirus quarantines a file); recovery restores capability (restore from backup).",
+      "Compensating controls must be documented and approved, as in PCI DSS compensating control worksheets."
+     ]
+    },
+    {
+     "heading": "Control assessments (security and privacy)",
+     "topic": "Control assessments (security and privacy)",
+     "body": [
+      "A control assessment checks whether controls are implemented correctly, operating as intended and producing the desired outcome. Methods are examine (documents, configurations), interview (staff) and test (exercise the control), as described in NIST SP 800-53A. Privacy controls (consent management, data minimisation, retention enforcement, subject rights handling) are assessed alongside security controls because they protect a different interest: the individual's.",
+      "Assessments should be independent of those who run the controls, risk-based in frequency, and evidence-driven. Findings feed the risk register and the plan of action and milestones (POA&M)."
+     ],
+     "points": [
+      "Design effectiveness: would the control work if operated? Operating effectiveness: did it actually work over the period?",
+      "A privacy impact assessment examines a process's effect on individuals' privacy, not only security."
+     ]
+    },
+    {
+     "heading": "Continuous improvement and maturity modelling",
+     "topic": "Continuous improvement and maturity modelling",
+     "body": [
+      "Risk management is a cycle, often expressed as Plan-Do-Check-Act. Maturity models describe how far an organisation's processes have developed. Capability Maturity Model Integration (CMMI) uses five levels: initial (ad hoc), managed (repeatable at project level), defined (standardised organisation-wide), quantitatively managed (measured and controlled) and optimising (continuous improvement).",
+      "Maturity assessments let you set a target level for each process based on risk and budget, rather than aiming for level 5 everywhere."
+     ],
+     "points": [
+      "Moving one maturity level at a time is realistic; skipping levels rarely sticks.",
+      "Mature risk management is embedded in decisions, not a yearly spreadsheet."
+     ]
+    },
+    {
+     "heading": "Risk frameworks",
+     "topic": "Risk frameworks: ISO, NIST, COBIT, SABSA, PCI",
+     "body": [
+      "ISO 31000 gives generic enterprise risk management principles and process; ISO/IEC 27005 applies risk management to information security within an ISO 27001 ISMS. The NIST Risk Management Framework (SP 800-37 Rev. 2) has seven steps: Prepare, Categorise, Select, Implement, Assess, Authorise, Monitor; it is used with SP 800-53 controls and SP 800-30 assessments. NIST SP 800-39 sets the three tiers: organisation, mission/business process and information system.",
+      "COBIT includes risk optimisation as a governance objective; SABSA starts architecture from business risk; PCI DSS 4.0 introduced targeted risk analyses that let organisations justify the frequency of some controls."
+     ],
+     "points": [
+      "In the RMF, Authorise means a senior official (the authorising official) formally accepts the residual risk of operating the system.",
+      "Categorise uses FIPS 199 impact levels (low, moderate, high) for confidentiality, integrity and availability."
+     ]
+    },
+    {
+     "heading": "HIPAA as a risk framework",
+     "topic": "HIPAA as a risk framework",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "The HIPAA Security Rule is itself risk-based. It requires covered entities and business associates to conduct an accurate and thorough risk analysis of threats to electronic protected health information, implement risk management measures that reduce risk to a reasonable and appropriate level, apply a sanction policy and regularly review information system activity.",
+      "Its flexibility of approach lets a small clinic and a national insurer choose different controls, as long as each decision is justified by its own risk analysis and documented."
+     ]
+    },
+    {
+     "heading": "Continuous monitoring and measurement",
+     "topic": "Continuous monitoring and measurement",
+     "body": [
+      "Risk changes daily, so assessment cannot be annual only. Information security continuous monitoring (NIST SP 800-137) maintains ongoing awareness of threats, vulnerabilities and control effectiveness to support risk decisions. It combines automated data (vulnerability scans, configuration compliance, SIEM alerts) with periodic manual assessment.",
+      "Measure with key risk indicators (KRIs) that warn when risk is rising toward appetite, such as the percentage of critical vulnerabilities older than 30 days, and key performance indicators (KPIs) that show the programme is delivering, such as patch compliance within SLA."
+     ]
+    },
+    {
+     "heading": "Risk reporting (internal and external)",
+     "topic": "Risk reporting (internal and external)",
+     "body": [
+      "Internally, the risk register records each risk with its owner, rating, treatment and status, and heat maps and trend reports summarise it for senior management and the board. Reports should speak business language: impact on revenue, operations, customers and compliance.",
+      "Externally, reporting goes to regulators, auditors, insurers, customers and, for listed companies, investors. For example, the US SEC requires registrants to disclose material cybersecurity incidents on Form 8-K within four business days of determining materiality, and to describe their risk management and governance annually."
+     ],
+     "points": [
+      "Report risk against appetite, not as raw technical findings.",
+      "External reports are legal statements: involve legal and communications."
+     ]
+    }
+   ],
+   "diagrams": [
+    {
+     "type": "quadrant",
+     "title": "Choosing a risk response",
+     "caption": "A rule of thumb, not a law: the risk owner decides. Tap each quadrant.",
+     "x": "Impact",
+     "y": "Likelihood",
+     "cells": [
+      {
+       "label": "Mitigate",
+       "sub": "Likely, low impact",
+       "detail": "Frequent small losses: reduce likelihood with controls and process fixes.",
+       "example": "Repeated small till shortages: tighten cash-up procedure."
+      },
+      {
+       "label": "Avoid or mitigate hard",
+       "sub": "Likely and severe",
+       "detail": "Unacceptable. Stop the activity or invest heavily to bring it within appetite.",
+       "example": "Internet-exposed legacy remote access with known exploits: decommission it."
+      },
+      {
+       "label": "Accept",
+       "sub": "Rare, low impact",
+       "detail": "Cheaper to accept than to control. Document the owner's acceptance and review it.",
+       "example": "Occasional printer outage at one branch."
+      },
+      {
+       "label": "Transfer",
+       "sub": "Rare but severe",
+       "detail": "Share the financial impact through insurance or contract, while still mitigating sensibly.",
+       "example": "Major ransomware event: cyber insurance plus offline backups."
+      }
+     ]
+    },
+    {
+     "type": "cycle",
+     "title": "NIST Risk Management Framework (SP 800-37 Rev. 2)",
+     "caption": "Seven steps. Order challenge: start at Prepare.",
+     "ordered": true,
+     "centre": "RMF",
+     "centreDetail": "Applies to systems and organisations; used with SP 800-53 controls and SP 800-30 risk assessments.",
+     "steps": [
+      {
+       "label": "Prepare",
+       "detail": "Establish context, roles, risk strategy and common controls at organisation and system level."
+      },
+      {
+       "label": "Categorise",
+       "detail": "Determine impact level of the system and its information using FIPS 199."
+      },
+      {
+       "label": "Select",
+       "detail": "Choose and tailor the SP 800-53 control baseline."
+      },
+      {
+       "label": "Implement",
+       "detail": "Put the controls in place and document how."
+      },
+      {
+       "label": "Assess",
+       "detail": "Independent assessment of whether controls are implemented and effective (SP 800-53A)."
+      },
+      {
+       "label": "Authorise",
+       "detail": "The authorising official accepts the residual risk and authorises operation."
+      },
+      {
+       "label": "Monitor",
+       "detail": "Continuously monitor controls, changes and risk; report and reauthorise as needed."
+      }
+     ]
+    }
+   ],
+   "examiner": {
+    "tests": [
+     "SLE, ALE and safeguard value calculations, usually with one distractor using the wrong formula.",
+     "Choosing among avoid, mitigate, transfer and accept, and who decides.",
+     "Classifying controls by category and function.",
+     "The RMF step order and what Authorise means.",
+     "That insurance transfers financial impact, not accountability."
+    ],
+    "traps": [
+     {
+      "trap": "ALE = AV × ARO.",
+      "truth": "ALE = SLE × ARO, and SLE = AV × EF. Forgetting EF overstates the loss."
+     },
+     {
+      "trap": "Rejecting a risk is a valid response if it is unlikely.",
+      "truth": "Rejecting or ignoring risk is never valid. Accepting it must be a documented decision by the owner."
+     },
+     {
+      "trap": "Buying cyber insurance transfers responsibility for a breach.",
+      "truth": "It transfers some financial loss. Legal accountability and reputational harm stay with you."
+     },
+     {
+      "trap": "A safeguard is worth buying if it reduces ALE.",
+      "truth": "Only if the reduction in ALE exceeds the safeguard's annual cost."
+     },
+     {
+      "trap": "Security decides which risks to accept.",
+      "truth": "The risk owner in senior management decides; security advises."
+     }
+    ],
+    "mindset": "Value the asset, size the risk, pick a proportionate response, get the owner to sign, and keep measuring. Answers that spend more on a control than the loss it prevents are wrong."
+   },
+   "memory": "SLE = AV × EF; ALE = SLE × ARO. 'Single Losses Escalate Annually.' Responses: ATMA, Avoid, Transfer, Mitigate, Accept.",
+   "recall": [
+    {
+     "q": "Formula for single loss expectancy?",
+     "a": "SLE = asset value × exposure factor."
+    },
+    {
+     "q": "Formula for annualised loss expectancy?",
+     "a": "ALE = SLE × ARO."
+    },
+    {
+     "q": "How do you calculate a safeguard's value?",
+     "a": "ALE before − ALE after − annual cost of the safeguard."
+    },
+    {
+     "q": "Name the four valid risk responses.",
+     "a": "Avoid, mitigate (reduce), transfer (share), accept."
+    },
+    {
+     "q": "Name the seven NIST RMF steps.",
+     "a": "Prepare, Categorise, Select, Implement, Assess, Authorise, Monitor."
+    },
+    {
+     "q": "CCTV: what category and function?",
+     "a": "Physical; detective (and deterrent when visible)."
+    },
+    {
+     "q": "Name the five CMMI maturity levels.",
+     "a": "Initial, managed, defined, quantitatively managed, optimising."
+    },
+    {
+     "q": "What is the Delphi technique?",
+     "a": "Anonymous, iterative rounds of expert opinion used in qualitative analysis to reach consensus without groupthink."
+    },
+    {
+     "q": "KRI versus KPI?",
+     "a": "A KRI warns that risk is rising toward appetite; a KPI measures how well a process or programme is performing."
+    }
+   ],
+   "board": {
+    "title": "The ransomware budget",
+    "brief": "You are the CISO of a retail group. The board asks whether to fund an immutable backup platform costing USD 60,000 a year.",
+    "stages": [
+     {
+      "situation": "Your analysis: a major ransomware event would cost USD 2,000,000 in lost trading and recovery (asset value at risk), destroying about 50% of that value without immutable backups and about 10% with them. You estimate such an event once every four years.",
+      "prompt": "What is the ALE without the new platform?",
+      "options": [
+       {
+        "text": "USD 500,000",
+        "verdict": "wrong",
+        "feedback": "That is AV × ARO, which ignores the exposure factor."
+       },
+       {
+        "text": "USD 250,000",
+        "verdict": "best",
+        "feedback": "SLE = 2,000,000 × 0.5 = 1,000,000. ALE = 1,000,000 × 0.25 = 250,000."
+       },
+       {
+        "text": "USD 1,000,000",
+        "verdict": "defensible",
+        "feedback": "That is the SLE, the loss from one event, not the annualised figure."
+       },
+       {
+        "text": "USD 50,000",
+        "verdict": "wrong",
+        "feedback": "That is the ALE with the platform (2,000,000 × 0.1 × 0.25)."
+       }
+      ]
+     },
+     {
+      "prompt": "What is the annual value of the safeguard?",
+      "options": [
+       {
+        "text": "USD 200,000, the reduction in ALE from 250,000 to 50,000",
+        "verdict": "defensible",
+        "feedback": "Correct reduction, but the safeguard's own annual cost must be deducted."
+       },
+       {
+        "text": "USD 140,000",
+        "verdict": "best",
+        "feedback": "250,000 − 50,000 − 60,000 = 140,000 per year. Worth funding on these numbers."
+       },
+       {
+        "text": "USD 190,000",
+        "verdict": "wrong",
+        "feedback": "Arithmetic error: it subtracts only part of the safeguard cost."
+       },
+       {
+        "text": "Negative, because USD 60,000 a year is spent every year whether or not ransomware actually happens",
+        "verdict": "wrong",
+        "feedback": "ALE already accounts for likelihood. The expected annual benefit exceeds the cost."
+       }
+      ]
+     },
+     {
+      "situation": "A board member suggests buying cyber insurance instead and skipping the backup platform.",
+      "prompt": "What is the best advice?",
+      "options": [
+       {
+        "text": "Agree: insurance transfers the risk, so mitigation is unnecessary",
+        "verdict": "wrong",
+        "feedback": "Insurance transfers part of the financial loss only, and insurers usually require backups and MFA as conditions of cover."
+       },
+       {
+        "text": "Use both: insurance for residual financial loss, backups to reduce impact and meet cover conditions",
+        "verdict": "best",
+        "feedback": "Transfer and mitigation complement each other. Without backups the claim itself may fail, and recovery time is still yours."
+       },
+       {
+        "text": "Reject insurance because ransomware payments are unethical",
+        "verdict": "wrong",
+        "feedback": "Insurance covers much more than ransom payments, such as forensics, legal and business interruption."
+       },
+       {
+        "text": "Buy insurance now and revisit backups next year, once the premium savings and any claims history are known",
+        "verdict": "defensible",
+        "feedback": "Better than nothing, but leaves the impact high and risks breaching policy conditions."
+       }
+      ]
+     },
+     {
+      "prompt": "The board approves the platform. Who should formally accept the remaining residual risk?",
+      "options": [
+       {
+        "text": "The CISO, as the person who recommended the control and understands the technical risk best",
+        "verdict": "wrong",
+        "feedback": "The CISO advises; the business risk owner accepts."
+       },
+       {
+        "text": "The backup vendor, under its contract",
+        "verdict": "wrong",
+        "feedback": "A vendor can carry contractual liability, but it cannot accept your organisation's risk."
+       },
+       {
+        "text": "The accountable executive (risk owner)",
+        "verdict": "best",
+        "feedback": "Residual risk is accepted, documented and reviewed by the senior owner of the business risk."
+       },
+       {
+        "text": "The IT operations manager",
+        "verdict": "defensible",
+        "feedback": "Owns the platform's operation, but not the business risk of a ransomware event."
+       }
+      ]
+     }
+    ],
+    "debrief": "Get the formulas right (SLE needs EF; safeguard value subtracts its cost), combine mitigation with transfer rather than substituting one for the other, and have the business owner accept what remains."
+   }
+  },
+  {
+   "id": "1.10",
+   "title": "Threat modelling",
+   "hook": "Threat modelling is thinking like an attacker before the attacker does, while change is still cheap. The exam wants the methods by name and the timing: early.",
+   "sections": [
+    {
+     "heading": "The process",
+     "body": [
+      "Every method follows the same broad steps. Identify what you are protecting and the security objectives. Decompose the system: data flow diagrams showing processes, data stores, data flows, external entities and trust boundaries. Identify threats at each element and especially where data crosses a trust boundary. Rank them by risk. Decide mitigations. Validate that the model and mitigations are complete, and update the model when the design changes.",
+      "The best time is during design, where fixing a flaw costs far less than after release. Threat modelling is also useful for existing systems, before major changes, and to plan penetration tests."
+     ],
+     "points": [
+      "Trust boundaries are where privilege or ownership changes: internet to DMZ, user to kernel, your company to a supplier.",
+      "Four questions (Shostack): What are we working on? What can go wrong? What are we going to do about it? Did we do a good job?"
+     ]
+    },
+    {
+     "heading": "The methods",
+     "body": [
+      "STRIDE (developed at Microsoft) classifies threats against each element: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege. Each maps to a property it violates. PASTA (Process for Attack Simulation and Threat Analysis) is risk-centric and runs seven stages from business objectives to risk and impact analysis. VAST (Visual, Agile and Simple Threat) is designed to scale across agile teams. Trike starts from a requirements model of who may do what to which asset. DREAD (Damage, Reproducibility, Exploitability, Affected users, Discoverability) is a scoring scheme for ranking threats, now considered subjective and little used, but still examinable.",
+      "Attacker-centric models describe how attacks unfold. Attack trees decompose an attacker's goal into alternative paths. The Lockheed Martin Cyber Kill Chain has seven phases: reconnaissance, weaponisation, delivery, exploitation, installation, command and control, actions on objectives. MITRE ATT&CK is a knowledge base of real-world adversary tactics and techniques, used to map detection coverage and plan defences."
+     ],
+     "points": [
+      "STRIDE is threat-classification; PASTA is risk-centric process; DREAD is scoring; ATT&CK is a knowledge base of observed behaviour.",
+      "Breaking the kill chain early (at delivery or exploitation) is cheaper than detecting actions on objectives.",
+      "Data flow diagrams are the usual input to STRIDE."
+     ]
+    }
+   ],
+   "diagrams": [
+    {
+     "type": "matrix",
+     "title": "STRIDE: threat, property violated, typical control",
+     "caption": "Test me hides the cells. Tap a threat for an example.",
+     "corner": "Threat",
+     "cols": [
+      "Violates",
+      "Typical control"
+     ],
+     "rows": [
+      {
+       "label": "Spoofing",
+       "cells": [
+        "Authenticity",
+        "Strong authentication, MFA, certificates"
+       ],
+       "detail": "Pretending to be another user or system.",
+       "example": "Using a stolen session cookie to act as a customer."
+      },
+      {
+       "label": "Tampering",
+       "cells": [
+        "Integrity",
+        "Hashing, signatures, input validation, access control"
+       ],
+       "detail": "Modifying data in storage or in transit.",
+       "example": "Altering the price field in a web request."
+      },
+      {
+       "label": "Repudiation",
+       "cells": [
+        "Non-repudiation",
+        "Secure audit logs, digital signatures, timestamps"
+       ],
+       "detail": "Denying having performed an action.",
+       "example": "A user claims they never approved a refund."
+      },
+      {
+       "label": "Information disclosure",
+       "cells": [
+        "Confidentiality",
+        "Encryption, access control, data minimisation"
+       ],
+       "detail": "Exposing data to people who should not see it.",
+       "example": "Verbose error messages leaking database structure."
+      },
+      {
+       "label": "Denial of service",
+       "cells": [
+        "Availability",
+        "Rate limiting, redundancy, DDoS protection"
+       ],
+       "detail": "Making a service unavailable.",
+       "example": "Flooding the checkout API."
+      },
+      {
+       "label": "Elevation of privilege",
+       "cells": [
+        "Authorisation",
+        "Least privilege, input validation, patching"
+       ],
+       "detail": "Gaining rights beyond those granted.",
+       "example": "Exploiting a flaw to run commands as administrator."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Lockheed Martin Cyber Kill Chain",
+     "caption": "Order challenge: seven phases, first to last.",
+     "ordered": true,
+     "steps": [
+      {
+       "label": "Reconnaissance",
+       "detail": "Research the target: staff, technology, exposed services."
+      },
+      {
+       "label": "Weaponisation",
+       "detail": "Pair an exploit with a payload, such as a malicious document."
+      },
+      {
+       "label": "Delivery",
+       "detail": "Send the weapon: phishing email, malicious link, USB, compromised site."
+      },
+      {
+       "label": "Exploitation",
+       "detail": "Trigger the vulnerability to run code."
+      },
+      {
+       "label": "Installation",
+       "detail": "Install persistence: backdoor, implant, scheduled task."
+      },
+      {
+       "label": "Command and control",
+       "detail": "Establish a channel to direct the compromised host."
+      },
+      {
+       "label": "Actions on objectives",
+       "detail": "Steal, encrypt, destroy or move laterally toward the goal."
+      }
+     ]
+    }
+   ],
+   "examiner": {
+    "tests": [
+     "Map a scenario to a STRIDE category.",
+     "Name the method that fits: risk-centric (PASTA), classification (STRIDE), scoring (DREAD), adversary knowledge base (ATT&CK).",
+     "When threat modelling should be done (early in design).",
+     "Kill chain phase order and where defences break it."
+    ],
+    "traps": [
+     {
+      "trap": "Threat modelling is done after the system is built, before go-live.",
+      "truth": "It is most valuable during design, and repeated when the design changes."
+     },
+     {
+      "trap": "Repudiation is the same as spoofing.",
+      "truth": "Spoofing is pretending to be someone; repudiation is denying you did something. Logs and signatures address repudiation."
+     },
+     {
+      "trap": "DREAD is a threat modelling methodology like PASTA.",
+      "truth": "DREAD is a risk-rating scheme used to prioritise threats, not a full process."
+     },
+     {
+      "trap": "MITRE ATT&CK is a vulnerability database.",
+      "truth": "It catalogues adversary tactics and techniques. Vulnerabilities are catalogued in CVE."
+     }
+    ],
+    "mindset": "The earliest, cheapest point to fix a design flaw is the right answer. Look for trust boundaries in the scenario; that is where the threat is."
+   },
+   "memory": "STRIDE in order: Spoofing, Tampering, Repudiation, Info disclosure, DoS, Elevation. Kill chain: 'Real Women Don't Eat Ice Cream Again'.",
+   "recall": [
+    {
+     "q": "What does STRIDE stand for?",
+     "a": "Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege."
+    },
+    {
+     "q": "Which STRIDE threat violates non-repudiation?",
+     "a": "Repudiation."
+    },
+    {
+     "q": "What kind of method is PASTA?",
+     "a": "A seven-stage, risk-centric threat modelling process."
+    },
+    {
+     "q": "Name the seven Cyber Kill Chain phases.",
+     "a": "Reconnaissance, weaponisation, delivery, exploitation, installation, command and control, actions on objectives."
+    },
+    {
+     "q": "What is MITRE ATT&CK?",
+     "a": "A knowledge base of real-world adversary tactics and techniques."
+    },
+    {
+     "q": "Where should you look hardest for threats on a data flow diagram?",
+     "a": "Where data crosses trust boundaries."
+    }
+   ],
+   "board": {
+    "title": "The click-and-collect app",
+    "brief": "Your retailer is designing a mobile click-and-collect app that lets customers pay in the app and collect at a branch by showing a QR code.",
+    "stages": [
+     {
+      "prompt": "When should the threat model be done?",
+      "options": [
+       {
+        "text": "Now, during design, and updated as the design changes",
+        "verdict": "best",
+        "feedback": "Design-stage flaws are cheapest to fix and the model stays current."
+       },
+       {
+        "text": "After the first release, when there is real traffic to analyse and the team can see how attackers actually behave",
+        "verdict": "wrong",
+        "feedback": "Too late for cheap fixes; design flaws become expensive rework."
+       },
+       {
+        "text": "Just before the penetration test",
+        "verdict": "defensible",
+        "feedback": "It helps scope the test, but much of the design is fixed by then."
+       },
+       {
+        "text": "Only if the app will store card numbers",
+        "verdict": "wrong",
+        "feedback": "Many threats exist without stored card data: account takeover, fraud, collection abuse."
+       }
+      ]
+     },
+     {
+      "situation": "Testers find that a customer can screenshot another person's QR code and collect their order at the branch.",
+      "prompt": "Which STRIDE category is this primarily?",
+      "options": [
+       {
+        "text": "Tampering",
+        "verdict": "wrong",
+        "feedback": "Nothing is modified; the code is reused as-is."
+       },
+       {
+        "text": "Spoofing",
+        "verdict": "best",
+        "feedback": "The attacker presents someone else's credential and is treated as them."
+       },
+       {
+        "text": "Information disclosure, because the QR code is being shown to someone who should not have seen it",
+        "verdict": "defensible",
+        "feedback": "Disclosure of the code enables it, but the threat realised is impersonation."
+       },
+       {
+        "text": "Elevation of privilege",
+        "verdict": "wrong",
+        "feedback": "The attacker does not gain higher rights, just another identity."
+       }
+      ]
+     },
+     {
+      "prompt": "Which mitigation best addresses the root cause?",
+      "options": [
+       {
+        "text": "Tell staff to check QR codes more carefully",
+        "verdict": "wrong",
+        "feedback": "A copied QR code looks identical. Staff cannot tell."
+       },
+       {
+        "text": "Short-lived, single-use codes bound to the account, plus a check against the customer's ID or PIN at collection for high-value orders",
+        "verdict": "best",
+        "feedback": "Makes replay fail and adds a second factor at the point of handover."
+       },
+       {
+        "text": "Log every collection so disputes can be investigated",
+        "verdict": "defensible",
+        "feedback": "Addresses repudiation and supports investigations but does not prevent the fraud."
+       },
+       {
+        "text": "Encrypt the QR code",
+        "verdict": "wrong",
+        "feedback": "An encrypted code can still be copied and replayed."
+       }
+      ]
+     }
+    ],
+    "debrief": "Model early, classify the threat precisely, and fix the root cause in the design (single-use, account-bound tokens) rather than relying on people to spot what they cannot see."
+   }
+  },
+  {
+   "id": "1.11",
+   "title": "Supply chain risk management",
+   "hook": "You can outsource the work but not the risk. Every supplier, component and update is a way in, and some of the largest breaches of the last decade came through one.",
+   "sections": [
+    {
+     "heading": "Supplier risks: tampering, counterfeits and implants",
+     "topic": "Supplier risks: tampering, counterfeits, implants",
+     "body": [
+      "Supply chain risk is the risk that something you buy, from hardware to software to a managed service, is compromised before or after it reaches you. Tampering is unauthorised modification in transit or in the supplier's build process. Counterfeits are fake or grey-market parts that may be unreliable or malicious. Implants are deliberately inserted malicious hardware or firmware components.",
+      "Software supply chain attacks are now the dominant pattern: a compromised build system pushing signed malicious updates (the 2020 SolarWinds Orion attack), a managed service provider's tool used to reach many customers (the 2021 Kaseya VSA ransomware), a backdoor slipped into an open source library by a long-term contributor (the 2024 xz utils incident). Supply chain failures also hit availability without any attacker: a faulty security product update crashed millions of Windows hosts in July 2024."
+     ],
+     "points": [
+      "Fourth parties, your suppliers' suppliers, carry risk you cannot see directly.",
+      "Signed code only proves who signed it, not that the signer's build was clean.",
+      "Buy hardware from authorised channels; grey-market parts break warranty and assurance."
+     ]
+    },
+    {
+     "heading": "Supplier reputational risk",
+     "topic": "Supplier reputational risk",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "The 2027 outline adds reputational risk: harm to your organisation's reputation from a supplier's conduct or failure. Customers blame the brand they dealt with, not the processor behind it. A supplier's breach of your customers' data, unethical labour practices, sanctions exposure or public scandal can damage trust in you.",
+      "Manage it in due diligence (adverse media and sanctions screening, ownership checks, ESG and ethics review), in contracts (conduct and notification obligations, termination rights) and in monitoring (news and threat intelligence on key suppliers)."
+     ]
+    },
+    {
+     "heading": "Mitigations: assessment, monitoring, minimum requirements and service levels",
+     "topic": "Mitigations: third-party assessment and monitoring, minimum requirements, service levels",
+     "body": [
+      "Tier suppliers by risk: what data and access they have and how critical the service is. Then scale assurance. Third-party assessment uses questionnaires, independent attestations (SOC 2 Type II reports covering operating effectiveness over a period, ISO/IEC 27001 certificates, with their scope checked), on-site or remote audits and penetration test summaries.",
+      "Set minimum security requirements in the contract: controls to maintain, breach notification within a set number of hours, right to audit, subcontractor approval, data location, return and deletion at exit. Service levels define availability and security response commitments. Monitoring continues after signing: annual reassessment, security ratings, news, and review of the supplier's incident reports. Plan the exit before you enter."
+     ],
+     "points": [
+      "SOC 2 Type I: design at a point in time. Type II: operating effectiveness over a period (usually 6 to 12 months). Prefer Type II.",
+      "Check that the certificate's scope covers the service you actually buy.",
+      "Right to audit is useless unless you can exercise it: agree how, when and at whose cost."
+     ]
+    },
+    {
+     "heading": "Hardware assurance: silicon root of trust and PUFs",
+     "topic": "Hardware assurance: silicon root of trust, physically unclonable functions",
+     "body": [
+      "A silicon root of trust is an immutable hardware component, anchored in the chip at manufacture, that verifies the first code a device runs. Each stage then verifies the next (a chain of trust through firmware, bootloader and operating system), so tampered firmware is detected or refused. Examples are TPMs, dedicated security chips in servers and phones, and hardware-anchored secure boot.",
+      "A physically unclonable function (PUF) exploits tiny, random manufacturing variations in silicon to produce a response unique to each chip. It acts as a device fingerprint and can derive cryptographic keys on demand instead of storing them, which makes cloning and key extraction far harder."
+     ],
+     "points": [
+      "Root of trust = trust anchor that cannot be changed by software.",
+      "PUF keys are regenerated each time, not stored in memory, so there is nothing at rest to steal.",
+      "Measured boot records hashes of each stage so a remote party can verify the boot state (attestation)."
+     ]
+    },
+    {
+     "heading": "Software bill of materials (SBOM)",
+     "topic": "Software bill of materials (SBOM)",
+     "body": [
+      "An SBOM is a formal, machine-readable inventory of the components in a piece of software, including open source libraries, their versions, suppliers and dependency relationships. When a new critical vulnerability appears in a widely used library, an SBOM tells you in minutes which of your products and systems contain it, instead of weeks of searching.",
+      "Common formats are SPDX and CycloneDX. US Executive Order 14028 (2021) pushed SBOMs into federal procurement, and the NTIA's minimum elements include supplier name, component name, version, unique identifiers, dependency relationships, author of the SBOM data and timestamp. Ask suppliers for SBOMs and keep them current with each release."
+     ],
+     "points": [
+      "An SBOM is an inventory, not a vulnerability scan; pair it with vulnerability data (for example VEX statements) to know what is exploitable.",
+      "SBOMs also expose licence obligations of open source components."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "cycle",
+    "title": "The supplier risk lifecycle",
+    "caption": "Assurance is continuous, not a one-off check at signing. Order challenge: start with tiering.",
+    "ordered": true,
+    "centre": "Supplier risk",
+    "centreDetail": "Owned by the business relationship owner, supported by procurement, legal and security.",
+    "steps": [
+     {
+      "label": "Tier by risk",
+      "detail": "Classify suppliers by data, access and criticality so assurance effort is proportionate."
+     },
+     {
+      "label": "Due diligence",
+      "detail": "Questionnaires, SOC 2 Type II or ISO 27001 with scope checked, sanctions and adverse media checks."
+     },
+     {
+      "label": "Contract",
+      "detail": "Minimum controls, breach notification, SLAs, right to audit, subcontractor approval, exit terms."
+     },
+     {
+      "label": "Onboard",
+      "detail": "Least-privilege, named, time-bound access; secure connection; SBOM received."
+     },
+     {
+      "label": "Monitor",
+      "detail": "Reassessment, security ratings, incident reports, SLA performance, news."
+     },
+     {
+      "label": "Exit",
+      "detail": "Revoke access, recover or certify destruction of data, transition service."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "The best evidence of a supplier's control effectiveness (SOC 2 Type II, scope checked).",
+     "What a silicon root of trust and a PUF do.",
+     "Why an SBOM matters when a new library vulnerability appears.",
+     "That accountability stays with you when you outsource."
+    ],
+    "traps": [
+     {
+      "trap": "Outsourcing a service transfers its security risk to the supplier.",
+      "truth": "You keep accountability, especially for your customers' data. Contracts allocate some liability."
+     },
+     {
+      "trap": "A SOC 2 Type I report proves controls worked all year.",
+      "truth": "Type I covers design at a point in time. Type II covers operating effectiveness over a period."
+     },
+     {
+      "trap": "Code signing guarantees software is safe.",
+      "truth": "It proves who signed it. A compromised build pipeline produces validly signed malware."
+     },
+     {
+      "trap": "An SBOM lists the vulnerabilities in a product.",
+      "truth": "It lists components. You match it against vulnerability data to find exposure."
+     }
+    ],
+    "mindset": "Choose the answer that gives continuing, independent evidence across the supplier lifecycle, proportionate to the supplier's risk."
+   },
+   "memory": "Root of trust: the first link no software can bend. PUF: the chip's fingerprint, never written down.",
+   "recall": [
+    {
+     "q": "SOC 2 Type I versus Type II?",
+     "a": "Type I assesses control design at a point in time; Type II assesses operating effectiveness over a period."
+    },
+    {
+     "q": "What is a physically unclonable function?",
+     "a": "A hardware feature using unique manufacturing variations to produce a device-specific response, used as a fingerprint or to derive keys without storing them."
+    },
+    {
+     "q": "What is a silicon root of trust?",
+     "a": "An immutable hardware trust anchor that verifies the first code run at boot and starts the chain of trust."
+    },
+    {
+     "q": "Name two SBOM formats.",
+     "a": "SPDX and CycloneDX."
+    },
+    {
+     "q": "Give two real supply chain attack examples.",
+     "a": "Any two of: SolarWinds Orion (2020), Kaseya VSA (2021), xz utils backdoor (2024), NotPetya via accounting software update (2017), Target via HVAC contractor (2013)."
+    },
+    {
+     "q": "What is supplier reputational risk (2027 outline)?",
+     "a": "Harm to your reputation from a supplier's breach, misconduct or scandal."
+    }
+   ],
+   "board": {
+    "title": "The POS software vendor",
+    "brief": "Your retail group is choosing a new point-of-sale software vendor for 200 stores. The vendor will push updates remotely to every till.",
+    "stages": [
+     {
+      "prompt": "Which evidence gives you the most assurance about the vendor's security controls?",
+      "options": [
+       {
+        "text": "A completed security questionnaire signed by the vendor's sales director",
+        "verdict": "wrong",
+        "feedback": "Self-attestation by sales is the weakest form of evidence."
+       },
+       {
+        "text": "A SOC 2 Type II report whose scope includes the update and build service",
+        "verdict": "best",
+        "feedback": "Independent, covers operating effectiveness over a period, and the scope covers what matters here."
+       },
+       {
+        "text": "An ISO 27001 certificate covering the vendor's head office and the support desk team",
+        "verdict": "defensible",
+        "feedback": "Independent, but the scope does not cover the build and update service that reaches your tills."
+       },
+       {
+        "text": "Customer references from three other retailers",
+        "verdict": "wrong",
+        "feedback": "Useful commercially, not evidence of security control effectiveness."
+       }
+      ]
+     },
+     {
+      "prompt": "What is the most important contract clause given the remote update capability?",
+      "options": [
+       {
+        "text": "Service credits if the POS system is unavailable",
+        "verdict": "defensible",
+        "feedback": "Useful, but compensates rather than controls the update risk."
+       },
+       {
+        "text": "Secure build and signing requirements, staged rollout, breach notification within hours and right to audit",
+        "verdict": "best",
+        "feedback": "Directly addresses a compromised or faulty update reaching all 200 stores at once."
+       },
+       {
+        "text": "A non-disclosure agreement",
+        "verdict": "wrong",
+        "feedback": "Protects confidentiality of information exchanged, not the integrity of updates."
+       },
+       {
+        "text": "Fixed pricing for five years",
+        "verdict": "wrong",
+        "feedback": "Commercial term, not a security control."
+       }
+      ]
+     },
+     {
+      "situation": "Two years later a critical vulnerability is announced in a logging library used by many vendors.",
+      "prompt": "What lets you determine your exposure fastest?",
+      "options": [
+       {
+        "text": "Asking the vendor by email whether they are affected and waiting for their response",
+        "verdict": "defensible",
+        "feedback": "Necessary, but slow and dependent on the vendor's own visibility."
+       },
+       {
+        "text": "Running antivirus scans on all tills",
+        "verdict": "wrong",
+        "feedback": "Antivirus does not inventory library versions."
+       },
+       {
+        "text": "The vendor's current SBOM checked against the vulnerability details",
+        "verdict": "best",
+        "feedback": "An up-to-date SBOM shows whether and where the library and version are present."
+       },
+       {
+        "text": "Waiting for the next scheduled penetration test",
+        "verdict": "wrong",
+        "feedback": "Far too slow for a critical, widely exploited vulnerability."
+       }
+      ]
+     }
+    ],
+    "debrief": "Demand independent evidence whose scope matches the risk, write the controls you rely on into the contract, and hold an SBOM so the next library crisis takes minutes, not weeks."
+   }
+  },
+  {
+   "id": "1.12",
+   "title": "Security awareness, education and training",
+   "hook": "Awareness changes what people notice, training changes what they can do, education changes how they think. A programme that cannot show behaviour change has not worked.",
+   "sections": [
+    {
+     "heading": "Awareness methods: security champions and gamification",
+     "topic": "Awareness methods: security champions, gamification",
+     "body": [
+      "Awareness, training and education are different. Awareness reaches everyone and aims at recognition: what phishing looks like, how to report. Training builds skills for a role: secure coding for developers, incident handling for the service desk. Education builds deep understanding over time: degrees, certifications, the why behind controls.",
+      "Security champions are volunteers embedded in business and development teams who act as a local first point of contact, carry messages in the team's own language and feed concerns back. Gamification uses points, leaderboards, challenges and simulations to raise engagement; it works when it rewards the right behaviour (reporting) and not the wrong one (shaming people who click)."
+     ],
+     "points": [
+      "Tailor content by role and risk: finance gets payment fraud; administrators get privileged access hygiene.",
+      "Short, frequent, relevant beats long annual sessions.",
+      "Awareness = what; training = how; education = why."
+     ]
+    },
+    {
+     "heading": "Social engineering and phishing exercises",
+     "topic": "Social engineering and phishing exercises",
+     "tags": [
+      "2024"
+     ],
+     "body": [
+      "The 2024 outline lists social engineering and phishing exercises as awareness methods. Simulated phishing, vishing (voice) and smishing (SMS) campaigns, and physical tests such as tailgating, measure susceptibility and give teachable moments. They need management approval, legal and HR agreement, and clear rules so tests do not harm trust or break privacy law.",
+      "The 2027 outline removes these as named examples, but the techniques remain good practice and still appear across the exam (social engineering is a threat in every domain)."
+     ],
+     "points": [
+      "Measure reporting rate as well as click rate: a rising report rate shows the culture is working.",
+      "Never use a simulation to punish; give immediate, private, constructive feedback.",
+      "Pretexting, baiting, quid pro quo, tailgating and piggybacking are the classic social engineering techniques."
+     ]
+    },
+    {
+     "heading": "Content reviews for emerging technology",
+     "topic": "Content reviews for emerging tech: AI, blockchain, cryptocurrency",
+     "body": [
+      "Awareness content goes stale quickly. Review it periodically, and when threats shift, to cover emerging technology. For AI: deepfake voice and video used in payment fraud and executive impersonation, the risk of pasting confidential data into public AI tools, and AI-generated phishing that no longer has spelling errors. For blockchain and cryptocurrency: investment and recovery scams, ransomware payment demands, wallet seed phrase theft, and the irreversibility of crypto transactions."
+     ],
+     "points": [
+      "Update verification procedures, not just slides: deepfakes defeat 'I recognised the voice'.",
+      "Schedule content review at least annually and after significant incidents."
+     ]
+    },
+    {
+     "heading": "Programme effectiveness evaluation",
+     "topic": "Programme effectiveness evaluation",
+     "body": [
+      "The 2027 outline adds 'measure' to the objective title. Completion rates prove attendance, not effect. Better metrics show knowledge and behaviour: assessment scores, phishing simulation report rates and time to report, reduction in incidents caused by human error, policy violations, help desk calls about suspicious messages.",
+      "The Kirkpatrick model gives four levels of evaluation: reaction (did they like it), learning (did they learn), behaviour (do they act differently) and results (did incidents and losses fall). Aim for evidence at levels three and four, and report trends to senior management."
+     ]
+    },
+    {
+     "heading": "Stakeholder engagement",
+     "topic": "Stakeholder engagement",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "New in the 2027 outline. A programme succeeds when business leaders own it, not only the security team. Engage executives as visible sponsors, HR for onboarding and policy, legal and privacy for content and testing limits, communications for messaging, and line managers to reinforce behaviour. Ask stakeholders what risks they worry about and build content around their reality."
+     ],
+     "points": [
+      "Executive participation in training is the strongest culture signal.",
+      "Report programme results in each stakeholder's terms: fewer fraud losses for finance, fewer outages for operations."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "layers",
+    "title": "Kirkpatrick's four levels of evaluation",
+    "caption": "Higher levels are harder to measure and worth more. Order challenge: from the easiest level to the most valuable.",
+    "ordered": true,
+    "layers": [
+     {
+      "label": "1. Reaction",
+      "sub": "Did they like it?",
+      "detail": "Satisfaction surveys. Easy to gather, weak evidence of effect."
+     },
+     {
+      "label": "2. Learning",
+      "sub": "Did they learn?",
+      "detail": "Quizzes and assessments before and after."
+     },
+     {
+      "label": "3. Behaviour",
+      "sub": "Do they act differently?",
+      "detail": "Phishing report rates, policy compliance, observed practice."
+     },
+     {
+      "label": "4. Results",
+      "sub": "Did risk fall?",
+      "detail": "Fewer human-caused incidents, lower fraud losses. The evidence senior management wants."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "Distinguish awareness, training and education.",
+     "Pick the best measure of programme effectiveness (behaviour and results, not attendance).",
+     "What makes phishing simulations ethical and effective.",
+     "The role of security champions and executive sponsorship."
+    ],
+    "traps": [
+     {
+      "trap": "A 100% training completion rate shows the programme is effective.",
+      "truth": "It shows attendance. Effectiveness is behaviour change and fewer incidents."
+     },
+     {
+      "trap": "Employees who click simulated phishing should be named publicly to deter others.",
+      "truth": "Shaming destroys trust and reporting. Give private, constructive feedback."
+     },
+     {
+      "trap": "Awareness and training are the same.",
+      "truth": "Awareness is broad recognition for everyone; training builds role-specific skills."
+     },
+     {
+      "trap": "The security team owns the awareness programme alone.",
+      "truth": "Executive sponsorship and stakeholder engagement make it work across the business."
+     }
+    ],
+    "mindset": "The best answer measures behaviour and outcomes, involves the business, and builds a reporting culture rather than a blame culture."
+   },
+   "memory": "Awareness: What. Training: How. Education: Why. Kirkpatrick: React, Learn, Behave, Results.",
+   "recall": [
+    {
+     "q": "Awareness versus training versus education?",
+     "a": "Awareness: broad recognition for everyone (what). Training: role skills (how). Education: deep understanding over time (why)."
+    },
+    {
+     "q": "Name Kirkpatrick's four levels.",
+     "a": "Reaction, learning, behaviour, results."
+    },
+    {
+     "q": "Better phishing metric than click rate?",
+     "a": "Report rate and time to report."
+    },
+    {
+     "q": "What is a security champion?",
+     "a": "A volunteer embedded in a business or development team who promotes security locally and acts as a link to the security team."
+    },
+    {
+     "q": "Two AI-related topics awareness content should now cover?",
+     "a": "Any two of: deepfake voice or video fraud, pasting confidential data into public AI tools, AI-written phishing."
+    },
+    {
+     "q": "What does stakeholder engagement add (2027 outline)?",
+     "a": "Business ownership: executive sponsorship and involvement of HR, legal, communications and managers so content fits real risks."
+    }
+   ],
+   "board": {
+    "title": "The deepfake call",
+    "brief": "A finance clerk at your group's head office received a call that sounded exactly like the CFO asking for an urgent supplier payment. She paid. Leadership wants 'more training'.",
+    "stages": [
+     {
+      "prompt": "What is the best immediate change?",
+      "options": [
+       {
+        "text": "Mandatory verification by call-back to a known number, plus dual approval, for payment changes",
+        "verdict": "best",
+        "feedback": "A process control that does not depend on spotting a perfect fake. Training then reinforces the process."
+       },
+       {
+        "text": "A one-hour all-staff session on spotting deepfake audio, with examples of real attacks played during the session so people learn the tell-tale signs",
+        "verdict": "defensible",
+        "feedback": "Raises awareness, but good deepfakes have no reliable tell. Process must carry the weight."
+       },
+       {
+        "text": "Discipline the clerk to show the seriousness of the issue",
+        "verdict": "wrong",
+        "feedback": "Blame discourages reporting and does not fix the gap that let a single person pay on a voice call."
+       },
+       {
+        "text": "Ban phone calls for finance requests",
+        "verdict": "wrong",
+        "feedback": "Impractical and still leaves email and video impersonation."
+       }
+      ]
+     },
+     {
+      "prompt": "How should finance staff training be designed?",
+      "options": [
+       {
+        "text": "The same annual generic module for all staff, so everyone hears a consistent message",
+        "verdict": "wrong",
+        "feedback": "Generic content misses the finance-specific fraud patterns that matter here."
+       },
+       {
+        "text": "Role-specific training on payment fraud, deepfakes and the verification procedure, with realistic exercises",
+        "verdict": "best",
+        "feedback": "Training tailored to the role's real risks, practising the new control."
+       },
+       {
+        "text": "An external degree programme in cybersecurity for the finance team",
+        "verdict": "wrong",
+        "feedback": "Education is valuable but disproportionate and slow for this need."
+       },
+       {
+        "text": "Posters about deepfakes in the finance office",
+        "verdict": "defensible",
+        "feedback": "Awareness support, but not training in the procedure."
+       }
+      ]
+     },
+     {
+      "prompt": "Six months on, how do you best show the board the programme works?",
+      "options": [
+       {
+        "text": "Training completion rates for finance staff",
+        "verdict": "wrong",
+        "feedback": "Completion proves attendance, not that behaviour changed."
+       },
+       {
+        "text": "Staff satisfaction scores from the course feedback forms, broken down by team and by module",
+        "verdict": "wrong",
+        "feedback": "Kirkpatrick level 1: weak evidence."
+       },
+       {
+        "text": "Results of simulated fraud calls showing staff followed call-back, plus payment fraud loss trends",
+        "verdict": "best",
+        "feedback": "Levels 3 and 4: behaviour and results."
+       },
+       {
+        "text": "Quiz scores before and after training",
+        "verdict": "defensible",
+        "feedback": "Level 2 shows learning, not that behaviour changed."
+       }
+      ]
+     }
+    ],
+    "debrief": "Fix the process first, then train the role on it, then prove behaviour and results changed. Training alone, or blame, is the wrong answer."
+   }
+  }
+ ]
+}

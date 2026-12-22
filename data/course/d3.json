@@ -1,0 +1,3008 @@
+{
+ "domain": 3,
+ "overview": {
+  "summary": [
+   "Domain 3 is the engineer's domain and the most technical: secure design principles, formal security models, evaluation, hardware and platform security, the weaknesses of every kind of architecture from mainframes to serverless, cryptography and its attacks, physical site design, and the system lifecycle. It is 13% of the 2024 outline and 12.8% in 2027.",
+   "Despite the depth, the exam still asks as a manager: which principle applies, which model fits the requirement, which crypto service solves the problem, and where in the lifecycle security belongs (as early as possible).",
+   "The 2027 outline adds well-architected frameworks, two-person integrity, privacy-enhancing technologies, HSMs, OT, FaaS, autonomous systems, quantum computing, post-quantum cryptography, key access management, zero-days, AI threats and continuous security review."
+  ],
+  "mindset": "Build security in, not on. Prefer simple, layered, least-privilege designs that fail securely. For crypto, name the service you need (confidentiality, integrity, authentication, non-repudiation) before picking the tool.",
+  "map": {
+   "type": "layers",
+   "title": "Domain 3 from principle to building",
+   "caption": "Tap each layer. The domain runs from abstract principle to physical site.",
+   "layers": [
+    {
+     "label": "Principles and models (3.1, 3.2)",
+     "sub": "How to think about secure design",
+     "detail": "Least privilege, defence in depth, zero trust; Bell-LaPadula, Biba, Clark-Wilson, Brewer-Nash."
+    },
+    {
+     "label": "Requirements and evaluation (3.3)",
+     "sub": "Choosing and proving controls",
+     "detail": "From system requirements to controls; Common Criteria and FIPS 140-3 evaluation."
+    },
+    {
+     "label": "Platform capabilities (3.4)",
+     "sub": "What the hardware gives you",
+     "detail": "Memory protection, TPM, HSM, hardware encryption."
+    },
+    {
+     "label": "Architecture weaknesses (3.5)",
+     "sub": "Client to cloud to quantum",
+     "detail": "Where each architecture breaks and how to mitigate it."
+    },
+    {
+     "label": "Cryptography and attacks (3.6, 3.7)",
+     "sub": "Tools and how they fail",
+     "detail": "Symmetric, asymmetric, PKI, PQC; cryptanalysis, side channels, Kerberos and AI threats."
+    },
+    {
+     "label": "Site and facility (3.8, 3.9)",
+     "sub": "Physical security by design",
+     "detail": "CPTED, zones, data centres, fire, power and environment."
+    },
+    {
+     "label": "System lifecycle (3.10)",
+     "sub": "Security from requirements to disposal",
+     "detail": "Engineering lifecycle with security at every stage."
+    }
+   ]
+  }
+ },
+ "modules": [
+  {
+   "id": "3.1",
+   "title": "Secure design principles",
+   "hook": "A dozen principles explain why most systems are secure or not. Learn them as a family, because the exam describes a principle and asks you to name it, or violates one and asks what went wrong.",
+   "sections": [
+    {
+     "heading": "Threat modelling in design",
+     "topic": "Threat modelling",
+     "body": [
+      "Threat modelling (covered in depth in 1.10) is the first design principle in the outline because it decides which other principles matter most for a given system. Model during architecture, at each trust boundary, and revisit when the design changes."
+     ]
+    },
+    {
+     "heading": "Least privilege and secure defaults",
+     "topics": [
+      "Least privilege",
+      "Secure defaults"
+     ],
+     "body": [
+      "Least privilege gives every user, process and service only the access needed for its task, for only as long as needed. It limits the blast radius of a compromise and of mistakes. Applied to systems: services run as non-privileged accounts, admins use separate admin accounts and just-in-time elevation, and applications request only the permissions they need.",
+      "Secure defaults means a system is secure out of the box: unnecessary services off, default passwords forced to change, strongest reasonable settings enabled, access denied unless granted (default deny). Users should have to choose to be less secure, not work to become more secure."
+     ],
+     "points": [
+      "Default deny on firewalls and access control is secure defaults in action.",
+      "Just-in-time and just-enough administration limit standing privilege."
+     ]
+    },
+    {
+     "heading": "Defence in depth",
+     "topic": "Defence in depth",
+     "body": [
+      "Use multiple, independent, diverse layers of control so that a single failure does not lead to compromise: policy and training, physical controls, perimeter, network segmentation, host hardening, application controls, data encryption, monitoring. Diversity matters: two firewalls from the same vendor with the same rules may fail together.",
+      "Defence in depth also mixes control functions (preventive, detective, corrective) and categories (administrative, technical, physical)."
+     ]
+    },
+    {
+     "heading": "Fail securely",
+     "topic": "Fail securely",
+     "body": [
+      "When a system fails, it should fail into a secure state: deny access rather than grant it, roll back incomplete transactions, keep errors generic for users while logging detail. A firewall that fails closed blocks traffic; one that fails open lets everything through.",
+      "Know the related terms the exam uses. Fail-secure (fail-closed) preserves security, for example a door that stays locked when power fails. Fail-safe protects people, for example fire exit doors that unlock when power fails. Where life safety and asset protection conflict, life safety wins. Fail-soft (resilient) keeps non-critical functions down while critical functions continue."
+     ],
+     "points": [
+      "People always come first: emergency exits fail safe.",
+      "Exception handling that skips an access check on error is a classic fail-open flaw."
+     ]
+    },
+    {
+     "heading": "Separation of duties",
+     "topic": "Separation (segregation) of duties",
+     "body": [
+      "Split critical tasks so no single person can complete them alone: request versus approve, develop versus deploy to production, create supplier versus pay supplier, administer systems versus review the audit logs of those systems. It prevents fraud and error and forces collusion, which is harder and riskier.",
+      "In design, it appears as separate roles in applications, separate admin accounts for different tiers, and security monitoring by a team independent of the administrators it watches."
+     ]
+    },
+    {
+     "heading": "Keep it simple and small",
+     "topic": "Keep it simple and small",
+     "body": [
+      "Complexity is the enemy of security. Smaller, simpler mechanisms (economy of mechanism) are easier to understand, test, verify and maintain, and have fewer places for flaws to hide. Reduce attack surface by removing unused features, services, ports and code. A small trusted computing base can be verified; a huge one cannot."
+     ]
+    },
+    {
+     "heading": "Zero trust",
+     "topic": "Zero trust",
+     "body": [
+      "Zero trust removes implicit trust based on network location. Every access request is authenticated, authorised and encrypted, based on identity, device health and context, per session, with least privilege, and assuming breach. NIST SP 800-207 describes the architecture: a policy decision point (policy engine plus policy administrator) decides, and a policy enforcement point in front of each resource enforces, fed by signals such as identity, device compliance, threat intelligence and activity logs.",
+      "Zero trust is a strategy, not a product: identity becomes the primary control plane, micro-segmentation limits lateral movement, and continuous monitoring re-evaluates trust during a session."
+     ],
+     "points": [
+      "Never trust, always verify; assume breach; least privilege per request.",
+      "Being on the corporate network grants nothing by itself.",
+      "Zero trust network access (ZTNA) replaces broad VPN access with per-application access."
+     ]
+    },
+    {
+     "heading": "Trust but verify",
+     "topic": "Trust but verify",
+     "tags": [
+      "2024"
+     ],
+     "body": [
+      "The 2024 outline lists trust but verify: grant trust based on role or location, then check through monitoring, logging and audit that it was not misused. It is the older perimeter-era model, and the 2027 outline removes it in favour of zero trust. Know the contrast: trust but verify extends trust first and checks afterwards; zero trust grants nothing until verified, every time."
+     ]
+    },
+    {
+     "heading": "Privacy by design",
+     "topic": "Privacy by design",
+     "body": [
+      "Privacy by design (Ann Cavoukian's seven foundational principles) builds privacy into systems from the start: proactive not reactive; privacy as the default setting; privacy embedded into design; full functionality (positive-sum, not privacy versus security); end-to-end security across the lifecycle; visibility and transparency; and respect for user privacy. GDPR Article 25 makes data protection by design and by default a legal duty.",
+      "In practice: collect the minimum, pseudonymise or anonymise early, restrict access, set short retention, and run a privacy impact assessment during design."
+     ]
+    },
+    {
+     "heading": "Privacy-enhancing technologies",
+     "topic": "Privacy-enhancing technologies",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "Privacy-enhancing technologies (PETs) let organisations use data while revealing less about individuals. Examples: pseudonymisation and tokenisation (replace identifiers), anonymisation techniques such as k-anonymity (each record indistinguishable from at least k-1 others), differential privacy (add calibrated statistical noise so results do not reveal any one person), homomorphic encryption (compute on encrypted data), secure multi-party computation (parties jointly compute a result without revealing their inputs), federated learning (train models where the data lives rather than pooling it), and trusted execution environments."
+     ],
+     "points": [
+      "Pseudonymised data is still personal data under GDPR; properly anonymised data is not.",
+      "Differential privacy is used for publishing statistics without exposing individuals."
+     ]
+    },
+    {
+     "heading": "Shared responsibility",
+     "topic": "Shared responsibility",
+     "body": [
+      "In cloud, security responsibility is split between provider and customer, and the split moves with the service model. The provider is always responsible for the physical facilities and the underlying infrastructure. In IaaS the customer secures the operating system, applications, data, identities and network configuration. In PaaS the provider also runs the OS and platform; the customer secures applications, data and access. In SaaS the provider runs almost everything; the customer still owns its data, user access and configuration.",
+      "The customer always remains accountable for its data and identities. Most cloud breaches are customer-side misconfigurations, not provider failures."
+     ]
+    },
+    {
+     "heading": "Secure access service edge (SASE)",
+     "topic": "Secure access service edge (SASE)",
+     "body": [
+      "SASE (a term coined by Gartner in 2019) converges wide-area networking and network security into a cloud-delivered service close to the user. It combines SD-WAN with security service edge (SSE) functions: secure web gateway (SWG), cloud access security broker (CASB), zero trust network access (ZTNA) and firewall as a service (FWaaS). Users and branches connect to the nearest point of presence, where policy is enforced consistently regardless of location.",
+      "It suits distributed organisations with many branches and remote workers, replacing backhauling traffic to a central data centre for inspection."
+     ]
+    },
+    {
+     "heading": "Well-architected frameworks",
+     "topic": "Well-architected frameworks",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "Cloud providers publish well-architected frameworks: structured best practice for designing workloads, reviewed with question sets and tools. The AWS Well-Architected Framework has six pillars: operational excellence, security, reliability, performance efficiency, cost optimisation and sustainability. Microsoft's Azure Well-Architected Framework has five: reliability, security, cost optimisation, operational excellence and performance efficiency. Google Cloud publishes a similar architecture framework.",
+      "Their value for security is that security is reviewed alongside reliability and cost, so trade-offs are made explicitly rather than by accident."
+     ]
+    },
+    {
+     "heading": "Rotation of duties and two-person integrity",
+     "topics": [
+      "Rotation of duties",
+      "Two-person integrity"
+     ],
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "Rotation of duties moves people between roles periodically so no one holds a sensitive role long enough to hide fraud, and so knowledge is spread (reducing key-person risk). It works with mandatory vacations as a detective control.",
+      "Two-person integrity (TPI), also called the two-person rule or dual control, requires two authorised people to be present or to act together for a critical operation: opening a vault, accessing a key ceremony, deploying a root CA key, launching a high-value payment. Each watches the other, so a single malicious insider cannot act alone. Split knowledge is related: each person holds only part of the secret (for example key components), so neither can reconstruct it alone."
+     ],
+     "points": [
+      "Separation of duties: different people for different steps. Two-person integrity: two people together for one step.",
+      "Split knowledge plus dual control is standard for HSM master keys and CA key ceremonies."
+     ]
+    }
+   ],
+   "diagrams": [
+    {
+     "type": "matrix",
+     "title": "Who secures what: the shared responsibility model",
+     "caption": "Test me hides the cells. Tap a layer for the reasoning.",
+     "corner": "Layer",
+     "cols": [
+      "IaaS",
+      "PaaS",
+      "SaaS"
+     ],
+     "rows": [
+      {
+       "label": "Data and its classification",
+       "cells": [
+        "Customer",
+        "Customer",
+        "Customer"
+       ],
+       "detail": "Always the customer's. Accountability for data never moves to the provider."
+      },
+      {
+       "label": "Identities and access",
+       "cells": [
+        "Customer",
+        "Customer",
+        "Customer (provider supplies tools)"
+       ],
+       "detail": "Who can log in and what they can do is always configured and owned by the customer."
+      },
+      {
+       "label": "Application",
+       "cells": [
+        "Customer",
+        "Customer",
+        "Provider"
+       ],
+       "detail": "In SaaS the provider runs the application; you configure it."
+      },
+      {
+       "label": "Operating system and runtime",
+       "cells": [
+        "Customer",
+        "Provider",
+        "Provider"
+       ],
+       "detail": "The OS moves to the provider from PaaS upward."
+      },
+      {
+       "label": "Virtualisation, network, hosts",
+       "cells": [
+        "Provider",
+        "Provider",
+        "Provider"
+       ],
+       "detail": "The provider runs the hypervisor and physical network."
+      },
+      {
+       "label": "Physical data centre",
+       "cells": [
+        "Provider",
+        "Provider",
+        "Provider"
+       ],
+       "detail": "Always the provider's."
+      }
+     ]
+    },
+    {
+     "type": "hub",
+     "title": "The family of design principles",
+     "caption": "Tap each principle for its one-line definition.",
+     "centre": "Secure design",
+     "centreDetail": "Principles that apply to every system, cloud or on premises.",
+     "spokes": [
+      {
+       "label": "Least privilege",
+       "detail": "Minimum access, for minimum time."
+      },
+      {
+       "label": "Defence in depth",
+       "detail": "Independent, diverse layers so one failure is not fatal."
+      },
+      {
+       "label": "Secure defaults",
+       "detail": "Secure out of the box; default deny."
+      },
+      {
+       "label": "Fail securely",
+       "detail": "On failure, deny access and protect data (people's safety first)."
+      },
+      {
+       "label": "Separation of duties",
+       "detail": "No one person completes a critical task alone."
+      },
+      {
+       "label": "Keep it simple",
+       "detail": "Small, simple mechanisms are verifiable."
+      },
+      {
+       "label": "Zero trust",
+       "detail": "Never trust by location; verify every request."
+      },
+      {
+       "label": "Privacy by design",
+       "detail": "Privacy built in and on by default."
+      }
+     ]
+    }
+   ],
+   "examiner": {
+    "tests": [
+     "Name the principle from a description or a failure.",
+     "Fail-secure versus fail-safe and which wins when life safety is involved.",
+     "Customer versus provider responsibility by service model.",
+     "Zero trust components (PDP, PEP) and its contrast with trust but verify.",
+     "Separation of duties versus two-person integrity versus split knowledge."
+    ],
+    "traps": [
+     {
+      "trap": "Fail-safe and fail-secure are the same.",
+      "truth": "Fail-safe protects people (doors unlock); fail-secure protects assets (doors stay locked). Life safety takes priority."
+     },
+     {
+      "trap": "In SaaS the provider is responsible for your data.",
+      "truth": "The customer always owns its data, identities and configuration."
+     },
+     {
+      "trap": "Zero trust means you no longer need a firewall or network controls.",
+      "truth": "Zero trust adds identity-based, per-request controls and micro-segmentation; it does not remove layered defences."
+     },
+     {
+      "trap": "Two-person integrity is another name for separation of duties.",
+      "truth": "SoD divides a process between people; TPI requires two people together for the same critical action."
+     }
+    ],
+    "mindset": "When the question describes a design flaw, ask which principle was broken. The fix is usually to restore that principle, not to add a new product."
+   },
+   "memory": "Zero trust: 'Who are you, what device, what context, every time.' Fail-safe saves people; fail-secure saves secrets.",
+   "recall": [
+    {
+     "q": "Fail-safe versus fail-secure?",
+     "a": "Fail-safe protects people (for example doors unlock on power failure); fail-secure protects assets (doors stay locked). Life safety wins."
+    },
+    {
+     "q": "In NIST SP 800-207, what are the PDP and PEP?",
+     "a": "The policy decision point (policy engine and administrator) decides on access; the policy enforcement point enforces that decision in front of the resource."
+    },
+    {
+     "q": "What does SASE combine?",
+     "a": "SD-WAN with security service edge functions: SWG, CASB, ZTNA and FWaaS, delivered from the cloud."
+    },
+    {
+     "q": "Name the six AWS Well-Architected pillars.",
+     "a": "Operational excellence, security, reliability, performance efficiency, cost optimisation, sustainability."
+    },
+    {
+     "q": "Two-person integrity versus split knowledge?",
+     "a": "TPI requires two people together for a critical action; split knowledge gives each person only part of a secret."
+    },
+    {
+     "q": "Give three privacy-enhancing technologies.",
+     "a": "Any three of: pseudonymisation, tokenisation, k-anonymity, differential privacy, homomorphic encryption, secure multi-party computation, federated learning, TEEs."
+    },
+    {
+     "q": "In PaaS, who secures the operating system?",
+     "a": "The provider."
+    },
+    {
+     "q": "What is economy of mechanism?",
+     "a": "Keep security mechanisms as small and simple as possible so they can be verified."
+    }
+   ],
+   "board": {
+    "title": "The branch redesign",
+    "brief": "Your retailer has 60 branches that connect over VPN to head office, where all traffic is inspected before reaching the internet and cloud apps. Users complain of slowness; an attacker recently moved from a branch PC to head office servers.",
+    "stages": [
+     {
+      "prompt": "Which design principle did the lateral movement most clearly violate?",
+      "options": [
+       {
+        "text": "Keep it simple",
+        "verdict": "wrong",
+        "feedback": "Complexity may contribute, but the failure is implicit trust once inside the network."
+       },
+       {
+        "text": "Implicit trust by network location, against zero trust and least privilege",
+        "verdict": "best",
+        "feedback": "A branch PC could reach head office servers because being on the network granted access."
+       },
+       {
+        "text": "Secure defaults on the branch PCs, which probably had unnecessary services enabled when they were deployed",
+        "verdict": "defensible",
+        "feedback": "Possibly true, but it does not explain why the PC could reach the servers."
+       },
+       {
+        "text": "Privacy by design",
+        "verdict": "wrong",
+        "feedback": "Not the principle at stake in lateral movement."
+       }
+      ]
+     },
+     {
+      "prompt": "Which target architecture best addresses both the slowness and the lateral movement?",
+      "options": [
+       {
+        "text": "SASE: SD-WAN with cloud-delivered SWG, CASB, ZTNA and firewall, and per-application access",
+        "verdict": "best",
+        "feedback": "Inspects traffic close to the branch and replaces network-level VPN trust with per-application access."
+       },
+       {
+        "text": "Bigger VPN concentrators and more bandwidth at head office",
+        "verdict": "wrong",
+        "feedback": "Fixes speed but keeps flat, implicit trust."
+       },
+       {
+        "text": "Install a next-generation firewall in every branch, configured with the same rules as head office",
+        "verdict": "defensible",
+        "feedback": "Adds local inspection, but many boxes to manage and still network-centric trust."
+       },
+       {
+        "text": "Let branches go direct to the internet with no inspection",
+        "verdict": "wrong",
+        "feedback": "Fast, but removes security controls entirely."
+       }
+      ]
+     },
+     {
+      "situation": "During the redesign, the network team asks how the branch door access controllers should behave if they lose power.",
+      "prompt": "What should you advise?",
+      "options": [
+       {
+        "text": "Fail-secure on all doors, so no one can enter during an outage",
+        "verdict": "wrong",
+        "feedback": "Applied to fire exits this endangers lives."
+       },
+       {
+        "text": "Fire exits fail-safe (unlock); stock rooms and server cupboards fail-secure",
+        "verdict": "best",
+        "feedback": "Life safety first, assets protected where it does not endanger people."
+       },
+       {
+        "text": "All doors fail-safe to protect staff",
+        "verdict": "defensible",
+        "feedback": "Protects people but leaves high-value rooms open needlessly."
+       },
+       {
+        "text": "Whatever the vendor default is",
+        "verdict": "wrong",
+        "feedback": "Defaults may not match your safety and security needs."
+       }
+      ]
+     }
+    ],
+    "debrief": "Name the broken principle (implicit trust), pick an architecture that restores it (SASE with ZTNA), and never trade life safety for asset protection."
+   }
+  },
+  {
+   "id": "3.2",
+   "title": "Security models",
+   "hook": "Formal models are the theory behind access control. The exam gives you a rule like 'no read up' and wants the model, or a business need like 'stop conflicts of interest' and wants Brewer-Nash.",
+   "sections": [
+    {
+     "heading": "Foundations: state machine, information flow, lattice, noninterference",
+     "body": [
+      "A state machine model says a system is secure if it starts in a secure state and every transition leads to another secure state. Bell-LaPadula and Biba are state machine models. An information flow model controls how information moves between security levels so it only flows in permitted directions. A lattice model arranges labels so every pair has a least upper bound and greatest lower bound, which supports mandatory access control. A noninterference model ensures actions at a higher level cannot be observed by, or influence, a lower level, which addresses covert channels and inference.",
+      "Two architectural concepts sit under all models. The reference monitor is an abstract machine that mediates every access by subjects to objects; it must be tamper-proof, always invoked and small enough to verify. The security kernel is the implementation of the reference monitor within the trusted computing base (TCB), the totality of protection mechanisms the system relies on."
+     ],
+     "points": [
+      "Reference monitor properties: complete mediation, tamper-proof, verifiable.",
+      "The security perimeter is the boundary between the TCB and the rest of the system."
+     ]
+    },
+    {
+     "heading": "Bell-LaPadula: confidentiality",
+     "body": [
+      "Bell-LaPadula (1973, US military) protects confidentiality with mandatory access control. The simple security property says no read up: a subject cannot read an object at a higher classification. The star (*) property says no write down: a subject cannot write to a lower classification, which stops leaks downward. The strong star property says read and write only at your own level. A discretionary security property adds an access matrix for need to know.",
+      "It does not address integrity or availability, and it does not handle covert channels well. The tranquillity principles govern whether labels can change while the system is running (strong tranquillity: never; weak tranquillity: not in a way that violates policy)."
+     ]
+    },
+    {
+     "heading": "Biba: integrity",
+     "body": [
+      "Biba (1977) is the integrity mirror of Bell-LaPadula. The simple integrity property says no read down: do not read lower-integrity data that could corrupt you. The star integrity property says no write up: do not write to higher-integrity objects you could corrupt. The invocation property says a subject cannot invoke (request service from) a subject of higher integrity.",
+      "Biba addresses only one integrity goal: preventing unauthorised users from making modifications. It says nothing about confidentiality."
+     ]
+    },
+    {
+     "heading": "Clark-Wilson: commercial integrity",
+     "body": [
+      "Clark-Wilson (1987) suits commercial systems. Users never touch data directly; they use well-formed transactions. Constrained data items (CDIs) are protected data; unconstrained data items (UDIs) are inputs that must be validated; transformation procedures (TPs) are the only programs allowed to change CDIs; integrity verification procedures (IVPs) check CDIs are in a valid state. The access triple (subject, program, object) binds users to the programs they may run on the data.",
+      "It enforces separation of duties and auditing, and addresses all three integrity goals: no unauthorised changes, no improper changes by authorised users, and internal and external consistency."
+     ]
+    },
+    {
+     "heading": "Brewer-Nash and the other models",
+     "body": [
+      "Brewer-Nash, the Chinese Wall model (1989), prevents conflicts of interest. Access rights change dynamically based on what a user has already accessed: once a consultant reads data for Bank A, they are blocked from Bank B's data in the same conflict-of-interest class. It suits consultancies, auditors and law firms.",
+      "Graham-Denning defines eight rules for securely creating and deleting subjects and objects and granting, transferring and deleting rights. Harrison-Ruzzo-Ullman (HRU) uses an access control matrix and shows that, in general, deciding whether a right can leak (the safety problem) is undecidable. Take-Grant uses a directed graph with take, grant, create and remove rules. Lipner combines Bell-LaPadula and Biba for commercial confidentiality and integrity. Goguen-Meseguer is a noninterference model. Sutherland is an integrity model based on information flow and preventing interference."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "matrix",
+    "title": "Bell-LaPadula versus Biba",
+    "caption": "The rules are mirror images. Test me hides them.",
+    "corner": "Model",
+    "cols": [
+     "Protects",
+     "Read rule",
+     "Write rule"
+    ],
+    "rows": [
+     {
+      "label": "Bell-LaPadula",
+      "cells": [
+       "Confidentiality",
+       "No read up (simple security)",
+       "No write down (* property)"
+      ],
+      "detail": "Military secrecy: keeps information from flowing to lower levels.",
+      "example": "A Secret-cleared analyst cannot open Top Secret files or paste Secret text into an Unclassified email."
+     },
+     {
+      "label": "Biba",
+      "cells": [
+       "Integrity",
+       "No read down (simple integrity)",
+       "No write up (* integrity)"
+      ],
+      "detail": "Keeps low-integrity data from contaminating high-integrity data.",
+      "example": "A payroll process does not ingest unvalidated web form data, and a guest user cannot edit the master price file."
+     },
+     {
+      "label": "Clark-Wilson",
+      "cells": [
+       "Integrity (all three goals)",
+       "Via TPs only",
+       "Via TPs only; SoD; audit"
+      ],
+      "detail": "Commercial integrity through well-formed transactions and the access triple.",
+      "example": "Clerks change ledger balances only through the posting program, never by editing the table."
+     },
+     {
+      "label": "Brewer-Nash",
+      "cells": [
+       "Conflict of interest",
+       "Dynamic: depends on history",
+       "Dynamic: depends on history"
+      ],
+      "detail": "Rights change as the user accesses data in a conflict-of-interest class.",
+      "example": "An auditor who opened Retailer A's files is walled off from Retailer B."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "Match a rule (no read up, no write down, no read down, no write up) to its model.",
+     "Pick the model for a requirement: confidentiality (BLP), integrity (Biba, Clark-Wilson), conflict of interest (Brewer-Nash).",
+     "Clark-Wilson components and the access triple.",
+     "Reference monitor properties."
+    ],
+    "traps": [
+     {
+      "trap": "Bell-LaPadula's star property is 'no write up'.",
+      "truth": "It is no write down. Biba's star integrity property is no write up."
+     },
+     {
+      "trap": "Biba protects confidentiality.",
+      "truth": "Biba is integrity only. Bell-LaPadula is confidentiality only."
+     },
+     {
+      "trap": "Brewer-Nash uses fixed labels like Bell-LaPadula.",
+      "truth": "Its permissions change dynamically with what the user has already accessed."
+     },
+     {
+      "trap": "Clark-Wilson lets users edit protected data directly if they are authorised.",
+      "truth": "Users change CDIs only through transformation procedures."
+     }
+    ],
+    "mindset": "Read the requirement: secrecy points to Bell-LaPadula, integrity to Biba or Clark-Wilson (Clark-Wilson for commercial transactions), conflicts of interest to Brewer-Nash."
+   },
+   "memory": "Bell-LaPadula: 'no read up, no write down' (secrets stay up). Biba flips it: 'no read down, no write up' (dirt stays down).",
+   "recall": [
+    {
+     "q": "Bell-LaPadula simple security property?",
+     "a": "No read up."
+    },
+    {
+     "q": "Bell-LaPadula star property?",
+     "a": "No write down."
+    },
+    {
+     "q": "Biba simple integrity and star integrity properties?",
+     "a": "No read down; no write up."
+    },
+    {
+     "q": "Clark-Wilson access triple?",
+     "a": "Subject, program (transformation procedure), object."
+    },
+    {
+     "q": "Which model prevents conflicts of interest?",
+     "a": "Brewer-Nash (Chinese Wall)."
+    },
+    {
+     "q": "Three properties of a reference monitor?",
+     "a": "Complete mediation (always invoked), tamper-proof, small enough to verify."
+    },
+    {
+     "q": "What does the HRU model show about the safety problem?",
+     "a": "In general it is undecidable whether a right can leak to an unauthorised subject."
+    }
+   ],
+   "board": {
+    "title": "The audit firm",
+    "brief": "You are advising an audit and consulting firm that serves competing retailers and banks. It also runs a document system for classified government work.",
+    "stages": [
+     {
+      "prompt": "Consultants must not see one client's data after working for a direct competitor. Which model fits?",
+      "options": [
+       {
+        "text": "Bell-LaPadula",
+        "verdict": "wrong",
+        "feedback": "Fixed confidentiality levels do not express conflicts between clients at the same level."
+       },
+       {
+        "text": "Brewer-Nash",
+        "verdict": "best",
+        "feedback": "Access depends on what the consultant has already accessed within a conflict-of-interest class."
+       },
+       {
+        "text": "Clark-Wilson, because it enforces separation of duties between the people who handle each client",
+        "verdict": "defensible",
+        "feedback": "SoD helps, but the dynamic conflict-of-interest rule is Brewer-Nash's core idea."
+       },
+       {
+        "text": "Biba",
+        "verdict": "wrong",
+        "feedback": "Integrity model; not about conflicts of interest."
+       }
+      ]
+     },
+     {
+      "prompt": "In the government system, an analyst cleared to Secret pastes text from a Secret report into an Unclassified newsletter draft. Which rule was broken?",
+      "options": [
+       {
+        "text": "Bell-LaPadula simple security property",
+        "verdict": "wrong",
+        "feedback": "That is no read up. The analyst read at their own level."
+       },
+       {
+        "text": "Bell-LaPadula star property (no write down)",
+        "verdict": "best",
+        "feedback": "Writing Secret information to a lower level leaks it downward."
+       },
+       {
+        "text": "Biba star integrity property",
+        "verdict": "wrong",
+        "feedback": "That is no write up, an integrity rule."
+       },
+       {
+        "text": "The discretionary security property, because the newsletter's access list includes people without need to know",
+        "verdict": "defensible",
+        "feedback": "Need to know may also be breached, but the mandatory rule broken is no write down."
+       }
+      ]
+     },
+     {
+      "prompt": "The firm's billing system must ensure fee records change only through approved processes, with separation of duties and audit. Which model fits best?",
+      "options": [
+       {
+        "text": "Clark-Wilson",
+        "verdict": "best",
+        "feedback": "Well-formed transactions, separation of duties and audit for commercial integrity."
+       },
+       {
+        "text": "Biba",
+        "verdict": "defensible",
+        "feedback": "Protects integrity levels but lacks well-formed transactions and SoD."
+       },
+       {
+        "text": "Brewer-Nash",
+        "verdict": "wrong",
+        "feedback": "Conflict of interest, not transaction integrity."
+       },
+       {
+        "text": "Bell-LaPadula with an extra integrity label added to each billing record",
+        "verdict": "wrong",
+        "feedback": "Bell-LaPadula is a confidentiality model; bolting on labels does not make it a commercial integrity model."
+       }
+      ]
+     }
+    ],
+    "debrief": "Match the requirement to the model: conflicts of interest to Brewer-Nash, secrecy to Bell-LaPadula (and know its rules exactly), commercial integrity to Clark-Wilson."
+   }
+  },
+  {
+   "id": "3.3",
+   "title": "Selecting controls based on system requirements",
+   "hook": "Controls should trace back to requirements, and independent evaluation tells you how far to trust a product's security claims. Common Criteria is the exam's favourite evaluation scheme.",
+   "sections": [
+    {
+     "heading": "From requirements to controls",
+     "body": [
+      "Start with what the system must do and protect: business and mission requirements, classification of the data, legal and contractual obligations, the threat model and risk appetite. Turn these into security requirements (functional: what the controls do, such as authentication; assurance: how confident you must be that they work). Select controls from a baseline (NIST SP 800-53, ISO 27002, CIS), then scope and tailor (2.6).",
+      "Keep traceability: every control maps to a requirement and every requirement to at least one control, so gaps and gold-plating are both visible."
+     ],
+     "points": [
+      "Functional requirements describe security behaviour; assurance requirements describe the evidence of correctness.",
+      "Consider operational and cost constraints: a control nobody can operate is not a control."
+     ]
+    },
+    {
+     "heading": "Common Criteria",
+     "body": [
+      "The Common Criteria for Information Technology Security Evaluation (ISO/IEC 15408) is the international scheme for evaluating products. A Protection Profile (PP) states the security requirements for a class of product, written from the buyer's side (for example, firewalls). A Security Target (ST) is the vendor's claim for a specific product. The Target of Evaluation (TOE) is the product and configuration being evaluated. Evaluation Assurance Levels (EAL1 to EAL7) express how rigorously it was evaluated, not how secure it is.",
+      "The levels are: EAL1 functionally tested; EAL2 structurally tested; EAL3 methodically tested and checked; EAL4 methodically designed, tested and reviewed (the highest commonly reached for commercial products); EAL5 semi-formally designed and tested; EAL6 semi-formally verified design and tested; EAL7 formally verified design and tested. The Common Criteria Recognition Arrangement (CCRA) lets certificates be recognised across member nations, mainly at collaborative Protection Profile level. The standard was revised in 2022 (CC:2022)."
+     ],
+     "points": [
+      "An evaluation applies to the evaluated configuration only; change the configuration and the assurance may not hold.",
+      "Older schemes you may see: TCSEC (the US 'Orange Book', divisions D to A1) and ITSEC (European, separating functionality and assurance). Both were replaced by Common Criteria."
+     ]
+    },
+    {
+     "heading": "Other evaluation and authorisation",
+     "body": [
+      "FIPS 140-3 validates cryptographic modules at four security levels (1 to 4, with increasing physical tamper resistance and assurance) through NIST's Cryptographic Module Validation Program. Certification is the technical evaluation of a system's controls against requirements; accreditation (called authorisation in the NIST RMF) is management's formal decision to accept the residual risk and operate the system. Accreditation can be type (one configuration deployed in many places), site (one location) or system."
+     ],
+     "points": [
+      "Certification is technical; accreditation is a management decision.",
+      "Reaccreditation is needed after significant change or on a cycle."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "layers",
+    "title": "Common Criteria evaluation assurance levels",
+    "caption": "Rigour of evaluation, not strength of security. Order challenge: EAL1 to EAL7.",
+    "ordered": true,
+    "layers": [
+     {
+      "label": "EAL1",
+      "sub": "Functionally tested",
+      "detail": "Some confidence in correct operation; threats not considered serious."
+     },
+     {
+      "label": "EAL2",
+      "sub": "Structurally tested",
+      "detail": "Developer cooperation; low to moderate assurance."
+     },
+     {
+      "label": "EAL3",
+      "sub": "Methodically tested and checked",
+      "detail": "Moderate assurance with thorough investigation."
+     },
+     {
+      "label": "EAL4",
+      "sub": "Methodically designed, tested, reviewed",
+      "detail": "Highest level usually economic for commercial products."
+     },
+     {
+      "label": "EAL5",
+      "sub": "Semi-formally designed and tested",
+      "detail": "High assurance; specialist security engineering."
+     },
+     {
+      "label": "EAL6",
+      "sub": "Semi-formally verified design and tested",
+      "detail": "High-risk environments."
+     },
+     {
+      "label": "EAL7",
+      "sub": "Formally verified design and tested",
+      "detail": "Extremely high-risk situations; formal methods."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "PP versus ST versus TOE.",
+     "What EAL measures and the names of the levels.",
+     "Certification versus accreditation.",
+     "Tracing controls back to requirements."
+    ],
+    "traps": [
+     {
+      "trap": "A higher EAL means the product is more secure.",
+      "truth": "It means it was evaluated more rigorously against its own security target. A low-ambition ST at EAL7 can still be weak."
+     },
+     {
+      "trap": "The Protection Profile is written by the vendor.",
+      "truth": "The PP expresses requirements for a product class (buyer's side). The vendor writes the Security Target."
+     },
+     {
+      "trap": "Certification and accreditation are the same.",
+      "truth": "Certification is technical evaluation; accreditation (authorisation) is management accepting risk to operate."
+     }
+    ],
+    "mindset": "Evaluation gives assurance about claims in a stated configuration. Management still decides to accept risk."
+   },
+   "memory": "PP = what Purchasers want; ST = what the Seller claims; TOE = the Thing On the bench.",
+   "recall": [
+    {
+     "q": "Protection Profile versus Security Target?",
+     "a": "A PP states requirements for a class of product (buyer's view); an ST states a vendor's security claims for a specific product."
+    },
+    {
+     "q": "What does EAL4 mean?",
+     "a": "Methodically designed, tested and reviewed: the highest level usually reached by commercial products."
+    },
+    {
+     "q": "What standard number is Common Criteria?",
+     "a": "ISO/IEC 15408."
+    },
+    {
+     "q": "What does FIPS 140-3 validate?",
+     "a": "Cryptographic modules, at security levels 1 to 4."
+    },
+    {
+     "q": "Certification versus accreditation?",
+     "a": "Certification is the technical evaluation of controls; accreditation (authorisation) is management's formal acceptance of residual risk to operate."
+    },
+    {
+     "q": "What does EAL7 mean?",
+     "a": "Formally verified design and tested."
+    }
+   ],
+   "board": {
+    "title": "The firewall purchase",
+    "brief": "You are selecting a firewall for a government contract that requires evaluated products.",
+    "stages": [
+     {
+      "prompt": "Vendor A shows an EAL4 certificate; vendor B says its product is 'designed to EAL5'. What do you check first?",
+      "options": [
+       {
+        "text": "Whether each product has a current certificate against a relevant firewall Protection Profile, and what configuration was evaluated",
+        "verdict": "best",
+        "feedback": "Only a real certificate counts, and the PP and evaluated configuration tell you what was actually assured."
+       },
+       {
+        "text": "Choose vendor B because EAL5 is higher",
+        "verdict": "wrong",
+        "feedback": "'Designed to' is not certified, and a higher EAL is not automatically more secure."
+       },
+       {
+        "text": "Choose the cheaper product",
+        "verdict": "wrong",
+        "feedback": "Cost matters, but the contract requires evaluated assurance."
+       },
+       {
+        "text": "Ask each vendor for a reference customer who has used the product in a similar environment",
+        "verdict": "defensible",
+        "feedback": "Useful practical input but no substitute for checking the certificate's scope."
+       }
+      ]
+     },
+     {
+      "situation": "You choose vendor A. Your engineers want to enable an unevaluated VPN module on the firewall.",
+      "prompt": "What is the implication?",
+      "options": [
+       {
+        "text": "None; the certificate covers the product",
+        "verdict": "wrong",
+        "feedback": "The certificate covers the evaluated configuration only."
+       },
+       {
+        "text": "The deployed configuration falls outside the evaluated TOE, so assurance claims may no longer hold and the risk must be assessed",
+        "verdict": "best",
+        "feedback": "Changing the configuration can invalidate the assurance basis; assess and record the risk."
+       },
+       {
+        "text": "The EAL drops by one level automatically",
+        "verdict": "wrong",
+        "feedback": "There is no such rule; the configuration is simply unevaluated."
+       },
+       {
+        "text": "It is fine as long as the vendor approves it",
+        "verdict": "defensible",
+        "feedback": "Vendor support helps, but it does not extend the certificate."
+       }
+      ]
+     },
+     {
+      "prompt": "After testing, who formally decides the system may go live?",
+      "options": [
+       {
+        "text": "The evaluation laboratory",
+        "verdict": "wrong",
+        "feedback": "The lab evaluates the product, not your system's risk."
+       },
+       {
+        "text": "The security engineer who led the testing and wrote the certification report",
+        "verdict": "defensible",
+        "feedback": "Certifies technically, but does not own the decision to accept risk."
+       },
+       {
+        "text": "The authorising official (accreditation)",
+        "verdict": "best",
+        "feedback": "A senior official accepts the residual risk and authorises operation."
+       },
+       {
+        "text": "The vendor",
+        "verdict": "wrong",
+        "feedback": "The vendor cannot accept your organisation's risk."
+       }
+      ]
+     }
+    ],
+    "debrief": "Trust certificates, not marketing; assurance applies only to the evaluated configuration; and management, not engineers or labs, authorises operation."
+   }
+  },
+  {
+   "id": "3.4",
+   "title": "Security capabilities of information systems",
+   "hook": "Hardware and the operating system give you security features for free if you use them: memory isolation, a TPM, an HSM, hardware encryption. The exam asks what each one does and when to use it.",
+   "sections": [
+    {
+     "heading": "Memory protection",
+     "topic": "Memory protection",
+     "body": [
+      "Memory protection stops one process reading or altering another's memory, or the kernel's. Mechanisms include process isolation through virtual memory (each process has its own address space mapped by the memory management unit), protection rings (ring 0 kernel, ring 3 user applications on x86; lower ring means more privilege), and supervisor versus user mode.",
+      "Exploit mitigations add defence: data execution prevention or no-execute bit (DEP/NX) marks data pages non-executable; address space layout randomisation (ASLR) randomises where code and data load; stack canaries detect stack overwrites; control-flow integrity restricts where code can jump. Memory-safe languages (8.2 in the 2027 outline) remove whole classes of these bugs."
+     ],
+     "points": [
+      "Buffer overflows and use-after-free are memory safety failures.",
+      "Hardware-enforced isolation also underpins hypervisors and trusted execution environments (enclaves)."
+     ]
+    },
+    {
+     "heading": "Trusted Platform Module (TPM)",
+     "topic": "Trusted Platform Module (TPM)",
+     "body": [
+      "A TPM is a secure cryptoprocessor on or in a device's motherboard (discrete chip, firmware TPM or integrated), standardised by the Trusted Computing Group (TPM 2.0 is current). It holds an endorsement key burned in at manufacture that identifies the TPM, generates and protects keys that cannot be exported in clear, and contains platform configuration registers (PCRs) that record hashes of each boot component (measured boot).",
+      "Key uses: sealing (encrypting a key so it can only be released when PCRs show a known-good boot state, which is how BitLocker protects the disk key), remote attestation (proving the platform's boot state to a remote verifier), secure key storage for device identity and certificates, and a hardware random number generator."
+     ],
+     "points": [
+      "A TPM is tied to one device; an HSM serves many applications and is shared infrastructure.",
+      "Windows 11 requires TPM 2.0."
+     ]
+    },
+    {
+     "heading": "Hardware security module (HSM)",
+     "topic": "Hardware security module (HSM)",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "An HSM is a dedicated, tamper-resistant appliance (network appliance, PCIe card, USB device or cloud service) that generates, stores and uses cryptographic keys so they never leave the hardware in clear. Applications send data to the HSM to be signed, encrypted or decrypted. Tamper response zeroises keys if the device is physically attacked.",
+      "HSMs protect high-value keys: certificate authority root and issuing keys, payment card PIN and key management, database master keys, code-signing keys, and key management services in cloud. Assurance is usually expressed as FIPS 140-3 level 3 (or 140-2 level 3 for older modules). Administration uses dual control and split knowledge, often with smart cards held by different custodians."
+     ]
+    },
+    {
+     "heading": "Encryption and decryption capabilities",
+     "topic": "Encryption and decryption",
+     "body": [
+      "Modern platforms build encryption into hardware so it is fast and harder to bypass: AES instruction sets in CPUs (such as AES-NI), self-encrypting drives (SEDs, often to the Opal standard) that encrypt all data on the drive with a media key, cryptographic accelerators on network cards and in load balancers, and secure enclaves in phones that protect biometric templates and keys.",
+      "Hardware encryption is only as good as its key handling: a self-encrypting drive whose key is unlocked at boot without authentication protects nothing against someone who steals the whole laptop powered on or in sleep."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "layers",
+    "title": "Protection rings (x86)",
+    "caption": "Lower ring number means more privilege. Order challenge: from most privileged outward.",
+    "ordered": true,
+    "layers": [
+     {
+      "label": "Ring 0: kernel",
+      "sub": "Most privileged",
+      "detail": "Operating system kernel and, in practice, many drivers. Compromise here is total."
+     },
+     {
+      "label": "Ring 1: (OS services)",
+      "sub": "Rarely used today",
+      "detail": "Defined in the architecture for OS components; modern OSs mostly use only rings 0 and 3."
+     },
+     {
+      "label": "Ring 2: (drivers, I/O)",
+      "sub": "Rarely used today",
+      "detail": "Intended for device drivers; again mostly unused by mainstream OSs."
+     },
+     {
+      "label": "Ring 3: user applications",
+      "sub": "Least privileged",
+      "detail": "Applications must call into the kernel (system calls) for privileged operations."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "What sealing and attestation do with a TPM.",
+     "TPM versus HSM.",
+     "Which memory mitigations stop which attacks (DEP versus ASLR).",
+     "Ring numbering."
+    ],
+    "traps": [
+     {
+      "trap": "Ring 3 is the most privileged.",
+      "truth": "Ring 0 is the most privileged (kernel); ring 3 is user mode."
+     },
+     {
+      "trap": "A TPM and an HSM are interchangeable.",
+      "truth": "A TPM is a per-device chip for platform trust and local keys; an HSM is shared, high-assurance key infrastructure for many applications."
+     },
+     {
+      "trap": "ASLR stops buffer overflows.",
+      "truth": "ASLR makes exploitation harder by randomising addresses; it does not prevent the overflow itself."
+     },
+     {
+      "trap": "Self-encrypting drives protect a stolen laptop that is in sleep mode.",
+      "truth": "If the drive is already unlocked, the data is readable. Protection depends on pre-boot authentication and power state."
+     }
+    ],
+    "mindset": "Use the hardware root of trust where it exists, keep keys in hardware, and remember every feature depends on how its keys are unlocked."
+   },
+   "memory": "TPM: Trust the Platform (one device). HSM: Hold Secret Master keys (many apps).",
+   "recall": [
+    {
+     "q": "What is a PCR in a TPM?",
+     "a": "A platform configuration register that stores hashes of boot components, used for measured boot, sealing and attestation."
+    },
+    {
+     "q": "What does sealing mean?",
+     "a": "Encrypting data or a key so the TPM releases it only when the platform is in a specified (known-good) state."
+    },
+    {
+     "q": "Name two uses of an HSM.",
+     "a": "Any two of: CA root and issuing keys, payment PIN processing, database master keys, code-signing keys, cloud key management."
+    },
+    {
+     "q": "What does DEP/NX do?",
+     "a": "Marks data memory as non-executable so injected code cannot run from it."
+    },
+    {
+     "q": "Which ring does the kernel run in?",
+     "a": "Ring 0."
+    },
+    {
+     "q": "What happens when an HSM detects tampering?",
+     "a": "It zeroises (erases) its keys."
+    }
+   ],
+   "board": {
+    "title": "Protecting the keys",
+    "brief": "Your retail group is building an internal PKI for device certificates and wants to encrypt all branch laptops.",
+    "stages": [
+     {
+      "prompt": "Where should the root CA private key be kept?",
+      "options": [
+       {
+        "text": "In a FIPS 140-3 level 3 HSM, offline, with dual control and split knowledge for activation",
+        "verdict": "best",
+        "feedback": "The highest-value key belongs in tamper-resistant hardware, offline, under two-person control."
+       },
+       {
+        "text": "In an encrypted file on the CA server with a strong password known to the PKI administrator",
+        "verdict": "wrong",
+        "feedback": "Software keys can be copied; one administrator can misuse it."
+       },
+       {
+        "text": "In the CA server's TPM",
+        "verdict": "defensible",
+        "feedback": "Better than a file, but a TPM is not designed for CA-grade key management, backup and dual control."
+       },
+       {
+        "text": "On a USB stick in the safe",
+        "verdict": "wrong",
+        "feedback": "Unprotected key material can be copied the moment it is used."
+       }
+      ]
+     },
+     {
+      "prompt": "How should laptop disk encryption keys be protected?",
+      "options": [
+       {
+        "text": "Stored on the disk next to the encrypted data",
+        "verdict": "wrong",
+        "feedback": "Anyone with the disk has the key."
+       },
+       {
+        "text": "Sealed by the TPM to a known-good boot state, with a pre-boot PIN for high-risk users",
+        "verdict": "best",
+        "feedback": "TPM sealing detects tampering with the boot chain; a PIN protects against theft of the whole device."
+       },
+       {
+        "text": "Protected by the Windows login password only",
+        "verdict": "defensible",
+        "feedback": "Without TPM or pre-boot protection, offline attacks on the disk are easier."
+       },
+       {
+        "text": "Held in a central HSM and fetched over the network at each boot",
+        "verdict": "wrong",
+        "feedback": "Laptops must boot offline; this design breaks availability."
+       }
+      ]
+     },
+     {
+      "situation": "A penetration tester shows they can read memory from a running laptop using a direct memory access device plugged into a port.",
+      "prompt": "Which capability most directly addresses this?",
+      "options": [
+       {
+        "text": "ASLR",
+        "verdict": "wrong",
+        "feedback": "Randomises addresses; DMA reads physical memory directly."
+       },
+       {
+        "text": "Kernel DMA protection using the IOMMU, plus disabling unused external ports in firmware",
+        "verdict": "best",
+        "feedback": "Restricts which devices can access memory directly."
+       },
+       {
+        "text": "A stronger Windows password",
+        "verdict": "wrong",
+        "feedback": "The attack bypasses the login entirely."
+       },
+       {
+        "text": "Configuring the BitLocker settings to use a longer, stronger recovery key for every laptop",
+        "verdict": "defensible",
+        "feedback": "Disk encryption protects data at rest, not memory of a running machine."
+       }
+      ]
+     }
+    ],
+    "debrief": "Highest-value keys go in HSMs under dual control; device keys are sealed in TPMs; and each memory attack needs the protection built for it."
+   }
+  },
+  {
+   "id": "3.5",
+   "title": "Vulnerabilities of security architectures and solutions",
+   "hook": "Every architecture has a characteristic way of failing. The exam names an environment and asks for its signature weakness and the mitigation that fits it.",
+   "sections": [
+    {
+     "heading": "Client-based and server-based systems",
+     "topics": [
+      "Client-based systems",
+      "Server-based systems"
+     ],
+     "body": [
+      "Client-based weaknesses live on endpoints: unpatched browsers and plug-ins, malicious downloads and macros, locally cached credentials and data, insecure local storage on mobile apps, and applets or code that trusts the client to enforce rules. Never trust the client: validate everything on the server, and harden, patch and monitor endpoints (EDR).",
+      "Server-based weaknesses include unpatched services, excessive open ports, default credentials, weak configuration, data flow control problems (a server that relays traffic between zones it should separate) and single points of failure. Harden to a baseline, minimise services, segment, patch, monitor and build redundancy."
+     ]
+    },
+    {
+     "heading": "Database systems",
+     "topic": "Database systems",
+     "body": [
+      "Two classic database threats are aggregation (combining low-sensitivity records to derive sensitive information) and inference (deducing sensitive information from what you are allowed to see, such as working out a salary from department totals before and after one person joined). Controls include restricting query types and volumes, cell suppression, adding noise (perturbation), database views that show only permitted columns and rows, context-dependent access control, and polyinstantiation, which stores different versions of a record at different classification levels so lower-cleared users cannot infer that a higher-level record exists.",
+      "Databases also suffer injection attacks, excessive privileges, unencrypted backups and direct access bypassing the application. Transactions follow ACID (atomicity, consistency, isolation, durability) to protect integrity; concurrency controls (locking) prevent lost updates."
+     ],
+     "points": [
+      "Polyinstantiation is the classic answer to inference in multilevel databases.",
+      "Use stored procedures or parameterised queries and least-privilege database accounts for applications."
+     ]
+    },
+    {
+     "heading": "Cryptographic systems",
+     "topic": "Cryptographic systems",
+     "body": [
+      "Cryptographic systems rarely fail because the algorithm is broken. They fail through weak or deprecated algorithms (DES, RC4, MD5, SHA-1 for signatures), short keys, poor random number generation, hard-coded or reused keys and IVs, insecure modes (ECB leaks patterns), bad key storage and rotation, failure to validate certificates, and implementation flaws that leak through side channels.",
+      "Mitigate with vetted libraries, approved algorithms and key lengths, proper key management in HSMs or managed key services, crypto agility (the ability to swap algorithms without redesign) and an inventory of where cryptography is used."
+     ]
+    },
+    {
+     "heading": "Industrial control systems",
+     "topic": "Industrial control systems (ICS)",
+     "body": [
+      "ICS control physical processes: supervisory control and data acquisition (SCADA) systems over wide areas such as pipelines and power grids, distributed control systems (DCS) within a plant, programmable logic controllers (PLCs) that drive machinery, and human-machine interfaces (HMIs) for operators. They were designed for reliability and safety in isolated networks, so many protocols (Modbus, DNP3 in older forms) have no authentication or encryption, and systems run for decades without patches.",
+      "Priorities differ from IT: availability and safety come first, and patching or scanning can stop a process. Mitigate with segmentation by zones and conduits (the Purdue reference model separates enterprise, DMZ, operations and control levels), unidirectional gateways where possible, strict remote access, asset inventory, passive monitoring, and standards such as ISA/IEC 62443 and NIST SP 800-82."
+     ],
+     "points": [
+      "Never run an active vulnerability scan on a live control network without the plant's agreement.",
+      "Stuxnet (2010) and attacks on Ukraine's power grid (2015, 2016) are the textbook examples."
+     ]
+    },
+    {
+     "heading": "Operational technology",
+     "topic": "Operational technology (OT)",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "The 2027 outline names operational technology (OT) alongside ICS. OT is the wider family of hardware and software that monitors or controls physical devices and processes: ICS, building management systems, physical access control, medical devices, transport and retail systems such as refrigeration control and conveyor systems in distribution centres.",
+      "IT-OT convergence (connecting OT to corporate networks and cloud analytics) brings IT threats like ransomware into OT. Governance should give OT an owner, an inventory, segmentation from IT, managed remote access for vendors, and incident plans that put safety first."
+     ]
+    },
+    {
+     "heading": "Cloud service models",
+     "topic": "Cloud: SaaS, IaaS, PaaS",
+     "body": [
+      "Characteristic cloud weaknesses: misconfiguration (public storage buckets, open security groups), weak identity and access management (over-privileged roles, long-lived access keys, no MFA on admin accounts), insecure APIs, lack of visibility and logging, data location and sovereignty issues, multi-tenancy risks (isolation failures), and vendor lock-in that limits exit.",
+      "The model decides who fixes what (shared responsibility, 3.1). In SaaS your levers are identity, configuration and data protection; in IaaS you also own OS hardening, network and workload security."
+     ]
+    },
+    {
+     "heading": "Serverless",
+     "topic": "Serverless",
+     "body": [
+      "Serverless computing runs code without the customer managing servers; the provider handles scaling and the operating system. The attack surface moves to code, configuration and permissions: over-privileged function roles, injection through event data (from queues, storage events and API calls, not just web forms), insecure dependencies, secrets in environment variables, and limited visibility because functions are short-lived."
+     ]
+    },
+    {
+     "heading": "Function as a service",
+     "topic": "Function as a service (FaaS)",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "FaaS (for example AWS Lambda, Azure Functions, Google Cloud Functions) is the compute form of serverless: small, event-triggered functions. Secure it with least-privilege roles per function, input validation for every event source, secrets in a managed vault, dependency scanning, timeouts and concurrency limits (to contain denial-of-wallet attacks that run up costs), and centralised logging and tracing."
+     ]
+    },
+    {
+     "heading": "Distributed systems, microservices, APIs and containers",
+     "topics": [
+      "Distributed systems",
+      "Microservices and APIs",
+      "Containerisation"
+     ],
+     "body": [
+      "Distributed systems spread processing across many nodes, so trust between nodes, consistent authentication, time synchronisation, and secure communication matter. Microservices multiply the number of services and network calls; each API is an entry point. Common API weaknesses (see the OWASP API Security Top 10) include broken object-level authorisation, broken authentication, excessive data exposure, lack of rate limiting and improper inventory of old API versions. Use API gateways, mutual TLS between services (often via a service mesh), strong token validation and per-object authorisation.",
+      "Containers share the host kernel, so a kernel exploit or a privileged container can break isolation. Risks also come from vulnerable or malicious base images, secrets baked into images, and weak orchestrator (Kubernetes) configuration. Mitigate with minimal trusted images, image scanning and signing, non-root containers, read-only file systems, network policies, and hardened orchestrators."
+     ]
+    },
+    {
+     "heading": "IoT, embedded, edge, HPC and virtualised systems",
+     "topics": [
+      "Internet of Things (IoT)",
+      "Embedded systems",
+      "High-performance computing",
+      "Edge computing",
+      "Virtualised systems"
+     ],
+     "body": [
+      "IoT and embedded devices often have default or hard-coded credentials, no update mechanism, weak processors that cannot run strong security, long lives and little monitoring. Segment them onto their own networks, change defaults, buy devices with a support and update commitment, and inventory them. Embedded systems (in printers, POS terminals, cars, medical devices) share these problems plus firmware that is rarely inspected.",
+      "Edge computing processes data near where it is produced (branches, factories, cell towers), so devices sit in physically exposed places with intermittent connectivity: protect them physically, encrypt data at rest, and manage them centrally. High-performance computing clusters prioritise speed, often share file systems and accounts among many researchers, and run long jobs that make patching hard. Virtualised systems add the hypervisor as a target: VM escape, VM sprawl (unmanaged VMs), insecure management interfaces and snapshots containing sensitive data. Patch hypervisors, isolate management networks and control snapshots."
+     ],
+     "points": [
+      "Type 1 (bare metal) hypervisors have a smaller attack surface than Type 2 (hosted).",
+      "Mirai (2016) built a huge botnet from IoT devices with default passwords."
+     ]
+    },
+    {
+     "heading": "Supply chain, autonomous systems and quantum computing",
+     "topics": [
+      "Supply chain risk in architectures",
+      "Autonomous systems",
+      "Quantum computing"
+     ],
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "Supply chain risk in architectures: modern systems are assembled from third-party components, open source libraries, cloud services and APIs, each a dependency you do not control. Design for it: SBOMs, dependency pinning and scanning, signed artefacts and verified builds, vendor isolation, and the ability to replace a component.",
+      "Autonomous systems (self-driving vehicles, drones, robotic warehouses, AI agents taking actions) make decisions without a human in each loop. Risks include sensor spoofing, adversarial inputs, compromised models, unsafe failure modes and unclear accountability. Design in safe states, human override, monitoring and rigorous testing.",
+      "Quantum computing threatens today's public-key cryptography: a large enough quantum computer running Shor's algorithm could break RSA, Diffie-Hellman and elliptic curve cryptography. Grover's algorithm only roughly halves the effective strength of symmetric keys, so AES-256 stays strong. The near-term risk is 'harvest now, decrypt later': adversaries storing encrypted traffic today to decrypt in future. The response is post-quantum cryptography (3.6) and crypto agility."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "layers",
+    "title": "Purdue reference model for ICS (simplified)",
+    "caption": "Higher levels are business systems; lower levels touch the physical process. Order challenge: from enterprise down to the process.",
+    "ordered": true,
+    "layers": [
+     {
+      "label": "Level 4-5: Enterprise",
+      "sub": "ERP, email, internet",
+      "detail": "Corporate IT. Most exposed to internet threats."
+     },
+     {
+      "label": "Industrial DMZ",
+      "sub": "Brokered exchange only",
+      "detail": "No direct traffic between enterprise and control levels; data passes through DMZ services."
+     },
+     {
+      "label": "Level 3: Site operations",
+      "sub": "Historians, MES",
+      "detail": "Plant-wide operations management and data historians."
+     },
+     {
+      "label": "Level 2: Supervisory control",
+      "sub": "HMI, SCADA servers",
+      "detail": "Operators monitor and control the process."
+     },
+     {
+      "label": "Level 1: Basic control",
+      "sub": "PLCs, RTUs",
+      "detail": "Controllers executing logic on the process."
+     },
+     {
+      "label": "Level 0: Physical process",
+      "sub": "Sensors, actuators",
+      "detail": "Valves, motors, pumps: where cyber becomes physical."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "Inference versus aggregation, and polyinstantiation as a control.",
+     "Why ICS/OT patching and scanning differ from IT.",
+     "Cloud misconfiguration and shared responsibility.",
+     "Container isolation limits; serverless permission risks.",
+     "Quantum threat to asymmetric versus symmetric cryptography."
+    ],
+    "traps": [
+     {
+      "trap": "Containers provide the same isolation as virtual machines.",
+      "truth": "Containers share the host kernel; VMs have separate kernels on a hypervisor. Container isolation is weaker by default."
+     },
+     {
+      "trap": "Quantum computers will break AES-256.",
+      "truth": "Grover's algorithm roughly halves effective strength; AES-256 stays strong. Asymmetric algorithms (RSA, ECC, DH) are the ones at risk from Shor's algorithm."
+     },
+     {
+      "trap": "ICS should be patched as quickly as IT servers.",
+      "truth": "Availability and safety come first; patches are tested and scheduled with operations, and compensating controls bridge the gap."
+     },
+     {
+      "trap": "Aggregation and inference are the same.",
+      "truth": "Aggregation combines data to create sensitive information; inference deduces hidden information from what is visible."
+     }
+    ],
+    "mindset": "Name the environment's signature weakness and choose the control designed for it: segmentation for OT and IoT, identity and configuration for cloud, input validation and least privilege for serverless and APIs."
+   },
+   "memory": "Shor Smashes public keys; Grover Grazes symmetric keys.",
+   "recall": [
+    {
+     "q": "What is polyinstantiation?",
+     "a": "Storing multiple versions of a record at different classification levels so lower-cleared users cannot infer the existence of higher-level data."
+    },
+    {
+     "q": "Inference versus aggregation?",
+     "a": "Inference deduces sensitive information from accessible data; aggregation combines low-sensitivity items into sensitive information."
+    },
+    {
+     "q": "What does the Purdue model separate?",
+     "a": "Enterprise IT from industrial control levels, through a DMZ, down to the physical process."
+    },
+    {
+     "q": "Why are containers less isolated than VMs?",
+     "a": "They share the host kernel."
+    },
+    {
+     "q": "What is 'harvest now, decrypt later'?",
+     "a": "Capturing encrypted data today to decrypt it once a capable quantum computer exists."
+    },
+    {
+     "q": "Name two top API weaknesses.",
+     "a": "Any two of: broken object-level authorisation, broken authentication, excessive data exposure, no rate limiting, improper inventory of API versions."
+    },
+    {
+     "q": "What is a denial-of-wallet attack?",
+     "a": "Triggering serverless functions or cloud resources at scale to run up the victim's bill."
+    }
+   ],
+   "board": {
+    "title": "The smart distribution centre",
+    "brief": "Your distribution centre is adding IoT temperature sensors on cold rooms, a robotic picking system with a vendor cloud dashboard, and serverless functions that alert managers.",
+    "stages": [
+     {
+      "prompt": "The sensors ship with a shared default password and no update mechanism. What is the best approach?",
+      "options": [
+       {
+        "text": "Place them on an isolated IoT network segment, change defaults, and prefer models with signed updates in future purchases",
+        "verdict": "best",
+        "feedback": "Contain what you cannot fix, remove the easy win for attackers, and fix the procurement root cause."
+       },
+       {
+        "text": "Connect them to the corporate network so IT can monitor them",
+        "verdict": "wrong",
+        "feedback": "Puts weak devices next to valuable systems."
+       },
+       {
+        "text": "Reject the project because the devices are insecure",
+        "verdict": "wrong",
+        "feedback": "Security enables the business with managed risk; outright rejection ignores the cold-chain value."
+       },
+       {
+        "text": "Install endpoint protection on each sensor, as you would on a laptop or a server",
+        "verdict": "defensible",
+        "feedback": "Rarely possible on constrained devices; segmentation is the realistic control."
+       }
+      ]
+     },
+     {
+      "prompt": "The robotics vendor needs remote access to the picking controllers. What design fits?",
+      "options": [
+       {
+        "text": "A permanent site-to-site VPN from the vendor into the control network",
+        "verdict": "wrong",
+        "feedback": "Always-on, broad access into OT from an external party."
+       },
+       {
+        "text": "Brokered, time-limited, MFA-protected access through a DMZ jump host, approved per session and recorded",
+        "verdict": "best",
+        "feedback": "Least privilege, just-in-time, monitored access that keeps OT behind a DMZ."
+       },
+       {
+        "text": "Share a local admin password with the vendor's support engineers",
+        "verdict": "wrong",
+        "feedback": "No accountability and no control over use."
+       },
+       {
+        "text": "Allow access only from the vendor's published IP addresses",
+        "verdict": "defensible",
+        "feedback": "Narrows the source but adds no identity, approval or recording."
+       }
+      ]
+     },
+     {
+      "situation": "A code review finds every alerting function uses one cloud role with full administrator rights.",
+      "prompt": "What is the main risk and fix?",
+      "options": [
+       {
+        "text": "Cost risk; reduce function memory",
+        "verdict": "wrong",
+        "feedback": "Misses the security issue entirely: the problem is exposure, not spend."
+       },
+       {
+        "text": "Any injection or bug in one function gives full account control; give each function its own least-privilege role",
+        "verdict": "best",
+        "feedback": "Serverless risk sits in permissions and inputs. Least privilege per function limits the blast radius."
+       },
+       {
+        "text": "Functions are short-lived so the risk is low",
+        "verdict": "wrong",
+        "feedback": "Short life does not limit what a compromised function can do with admin rights."
+       },
+       {
+        "text": "Move the functions to a container platform with a dedicated cluster and network policies",
+        "verdict": "defensible",
+        "feedback": "Changes the platform but not the over-privileged design."
+       }
+      ]
+     }
+    ],
+    "debrief": "Segment what you cannot harden, broker and time-limit third-party access into OT, and give every serverless function only the permissions it needs."
+   }
+  },
+  {
+   "id": "3.6",
+   "title": "Cryptographic solutions",
+   "hook": "Cryptography provides five services: confidentiality, integrity, authentication, non-repudiation and key exchange. Pick the service first; the algorithm and key management follow.",
+   "sections": [
+    {
+     "heading": "Cryptographic lifecycle: keys and algorithm selection",
+     "topic": "Cryptographic lifecycle: keys, algorithm selection",
+     "body": [
+      "Algorithms and keys have lifecycles. Algorithms are approved, then deprecated (allowed with known risk), then disallowed as attacks and computing power improve: DES and 3DES, MD5 and SHA-1 for signatures, and RSA-1024 have all gone that way. NIST SP 800-131A tracks transitions. Select algorithms from current standards, with key sizes that meet the data's protection lifetime, and keep crypto agility so you can switch.",
+      "Keys move through generation (with a strong random source), registration, distribution, storage, use, rotation, suspension or revocation, archiving (only where needed, such as to decrypt old data) and destruction. The cryptoperiod is how long a key is authorised for use."
+     ],
+     "points": [
+      "Kerckhoffs's principle: a system should be secure even if everything except the key is public.",
+      "Work factor: the time and effort needed to break the cryptography."
+     ]
+    },
+    {
+     "heading": "Symmetric, asymmetric and elliptic curve cryptography",
+     "topic": "Symmetric, asymmetric and elliptic curve cryptography",
+     "body": [
+      "Symmetric cryptography uses one shared secret key for encryption and decryption. It is fast and suited to bulk data. AES (block size 128 bits; keys of 128, 192 or 256 bits) is the standard; ChaCha20 is a modern stream cipher. Weaknesses: key distribution, scalability (n users need n(n-1)/2 keys for pairwise secrecy) and no non-repudiation. Modes matter: ECB leaks patterns and should not be used; CBC needs unpredictable IVs; CTR turns a block cipher into a stream; GCM adds authentication (AEAD).",
+      "Asymmetric cryptography uses a key pair: a public key shared freely and a private key kept secret. Each user needs one pair (2n keys in total). It solves key distribution and enables digital signatures, but is far slower. RSA relies on the difficulty of factoring large numbers; Diffie-Hellman provides key agreement; elliptic curve cryptography (ECC) relies on the elliptic curve discrete logarithm problem and gives equivalent security with much smaller keys (a 256-bit ECC key is roughly comparable to 3072-bit RSA).",
+      "Hybrid cryptography combines them, as TLS does: asymmetric methods authenticate and agree a session key, and symmetric encryption protects the bulk data. Hashing (SHA-256, SHA-3) produces a fixed-length digest for integrity; it is one-way and keyless."
+     ],
+     "points": [
+      "Encrypt for confidentiality with the recipient's public key; sign with your own private key.",
+      "Ephemeral Diffie-Hellman (DHE, ECDHE) gives perfect forward secrecy: past sessions stay safe if a long-term key is later stolen.",
+      "Salts defeat precomputed rainbow tables for password hashes; use slow password hashing (bcrypt, scrypt, Argon2, PBKDF2)."
+     ]
+    },
+    {
+     "heading": "Quantum cryptography and quantum key distribution",
+     "topics": [
+      "Quantum cryptography",
+      "Quantum key distribution"
+     ],
+     "tags": [
+      "2024"
+     ],
+     "body": [
+      "The 2024 outline includes quantum cryptography: using quantum physics, not mathematical hardness, to protect communication. Its main application is quantum key distribution (QKD), such as the BB84 protocol, in which key material is sent as quantum states (photons); any eavesdropper disturbs them, so interception is detectable. QKD needs special hardware and dedicated fibre or line-of-sight links, has distance limits and does not authenticate parties on its own.",
+      "The 2027 outline drops both topics in favour of post-quantum cryptography, which runs on ordinary computers. Do not confuse them: quantum cryptography uses quantum mechanics; post-quantum cryptography resists quantum computers."
+     ]
+    },
+    {
+     "heading": "Post-quantum cryptography",
+     "topic": "Post-quantum cryptography",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "Post-quantum cryptography (PQC) uses mathematical problems believed hard even for quantum computers, running on classical hardware. NIST published the first standards in August 2024: FIPS 203 ML-KEM (from CRYSTALS-Kyber) for key encapsulation, FIPS 204 ML-DSA (from CRYSTALS-Dilithium) and FIPS 205 SLH-DSA (from SPHINCS+, hash-based) for digital signatures. FN-DSA (from FALCON) is being standardised as FIPS 206, and HQC was selected in 2025 as a backup key-encapsulation algorithm based on different mathematics.",
+      "NIST's transition guidance (IR 8547) plans to deprecate quantum-vulnerable public-key algorithms such as RSA and ECC at today's common strengths after 2030 and disallow them after 2035. Migration steps: inventory where public-key cryptography is used, prioritise long-lived sensitive data (harvest now, decrypt later), build crypto agility, test hybrid modes (classical plus PQC together), and press vendors for PQC roadmaps."
+     ]
+    },
+    {
+     "heading": "Public key infrastructure",
+     "topic": "Public key infrastructure (PKI)",
+     "body": [
+      "PKI binds public keys to identities through certificates. A certificate authority (CA) issues and signs X.509 certificates; a registration authority (RA) verifies identity before issuance. Hierarchies use an offline root CA and online intermediate (issuing) CAs, so the root key is rarely exposed. Relying parties validate the chain to a trusted root, the validity period, the name and the revocation status.",
+      "Revocation is checked through certificate revocation lists (CRLs) or the Online Certificate Status Protocol (OCSP); OCSP stapling lets the server attach a fresh signed status to the handshake. Public TLS certificate lifetimes are shrinking under CA/Browser Forum rules, from 398 days to 200 days from March 2026, falling to 47 days by 2029, which makes automated issuance and renewal (such as ACME) essential."
+     ],
+     "points": [
+      "Certificate pinning hard-codes expected certificates or keys in an application, defeating rogue certificates but complicating rotation.",
+      "Certificate transparency logs make mis-issued certificates publicly detectable."
+     ]
+    },
+    {
+     "heading": "Key distribution",
+     "topic": "Key distribution",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "Key distribution is getting the right keys to the right parties securely. Options: out-of-band delivery (in person, courier, separate channel) for symmetric keys; key agreement (Diffie-Hellman, ECDHE, ML-KEM) so parties derive a shared key without sending it; key encryption keys that wrap data keys for transport; key distribution centres such as Kerberos; and PKI certificates to distribute public keys with trusted identity binding."
+     ]
+    },
+    {
+     "heading": "Key management, including rotation",
+     "topic": "Key management, including rotation",
+     "body": [
+      "Good key management separates data encryption keys from key encryption keys (envelope encryption), stores master keys in HSMs or managed key services, rotates keys on a schedule and after suspected compromise, backs up keys securely (lose the key, lose the data), escrows them only where policy requires, and destroys them at end of life. Split knowledge and dual control protect master keys.",
+      "Rotation limits the amount of data protected by one key and the window of exposure if a key is compromised. With envelope encryption, rotating the key encryption key means re-wrapping data keys, not re-encrypting all the data."
+     ]
+    },
+    {
+     "heading": "Key access management",
+     "topic": "Key access management",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "Key access management controls who and what can use, administer, export or delete keys, separately from who can access the data. Principles: separate key administrators from data administrators; give applications use-only permissions on specific keys; require MFA and approvals for key administration; log every key operation; and, in cloud, consider customer-managed or customer-held keys (bring or hold your own key) so the provider cannot use your keys without your authorisation."
+     ]
+    },
+    {
+     "heading": "Digital signatures and certificates",
+     "topic": "Digital signatures and certificates",
+     "body": [
+      "A digital signature is made by hashing the message and encrypting (signing) the hash with the sender's private key. The recipient verifies with the sender's public key, recomputes the hash and compares. It provides integrity, authentication of origin and non-repudiation, but not confidentiality. Standards include RSA signatures, ECDSA, EdDSA and the post-quantum ML-DSA and SLH-DSA.",
+      "A certificate binds a public key to an identity and is itself signed by a CA. Types include domain validated, organisation validated and extended validation certificates for TLS, code-signing certificates and client authentication certificates."
+     ]
+    }
+   ],
+   "diagrams": [
+    {
+     "type": "flow",
+     "title": "Signing and verifying a message",
+     "caption": "Order challenge: put the signing and verification steps in order.",
+     "ordered": true,
+     "steps": [
+      {
+       "label": "Hash the message",
+       "sub": "Sender computes a digest",
+       "detail": "Hashing produces a fixed-size fingerprint of the message."
+      },
+      {
+       "label": "Sign the hash with the sender's private key",
+       "sub": "Creates the signature",
+       "detail": "Only the private key holder can do this: the basis of non-repudiation."
+      },
+      {
+       "label": "Send message and signature",
+       "sub": "Not confidential unless also encrypted",
+       "detail": "Signing alone does not hide the message."
+      },
+      {
+       "label": "Verify with the sender's public key",
+       "sub": "Recovers or checks the signed hash",
+       "detail": "The public key comes from a validated certificate."
+      },
+      {
+       "label": "Recompute the hash and compare",
+       "sub": "Match = intact and authentic",
+       "detail": "Any change to the message changes the hash and the check fails."
+      }
+     ]
+    },
+    {
+     "type": "matrix",
+     "title": "Which key does what",
+     "caption": "Test me hides the cells.",
+     "corner": "Goal",
+     "cols": [
+      "Sender uses",
+      "Recipient uses"
+     ],
+     "rows": [
+      {
+       "label": "Confidentiality (asymmetric)",
+       "cells": [
+        "Recipient's public key",
+        "Recipient's private key"
+       ],
+       "detail": "Only the recipient can decrypt."
+      },
+      {
+       "label": "Digital signature",
+       "cells": [
+        "Sender's private key",
+        "Sender's public key"
+       ],
+       "detail": "Anyone can verify; only the sender could sign."
+      },
+      {
+       "label": "Symmetric encryption",
+       "cells": [
+        "Shared secret key",
+        "Same shared secret key"
+       ],
+       "detail": "Fast, but the key must be distributed securely."
+      },
+      {
+       "label": "Signed and encrypted",
+       "cells": [
+        "Own private key, then recipient's public key",
+        "Own private key, then sender's public key"
+       ],
+       "detail": "Provides confidentiality plus integrity, authentication and non-repudiation."
+      }
+     ]
+    }
+   ],
+   "examiner": {
+    "tests": [
+     "Which key is used for encryption versus signing.",
+     "Number of keys for n users: symmetric n(n-1)/2, asymmetric 2n.",
+     "Services each technique provides.",
+     "PKI components and revocation methods.",
+     "PQC versus quantum cryptography; the NIST PQC standards."
+    ],
+    "traps": [
+     {
+      "trap": "You sign with the recipient's public key.",
+      "truth": "You sign with your own private key. You encrypt for confidentiality with the recipient's public key."
+     },
+     {
+      "trap": "Digital signatures provide confidentiality.",
+      "truth": "They provide integrity, authentication and non-repudiation. Encryption is separate."
+     },
+     {
+      "trap": "Post-quantum cryptography needs quantum computers.",
+      "truth": "PQC runs on classical computers. Quantum cryptography (QKD) needs quantum hardware."
+     },
+     {
+      "trap": "ECC is weaker than RSA because its keys are shorter.",
+      "truth": "ECC achieves comparable security with much shorter keys."
+     },
+     {
+      "trap": "Hashing is encryption.",
+      "truth": "Hashing is one-way and keyless; it gives integrity, not confidentiality."
+     }
+    ],
+    "mindset": "Name the security service the scenario needs, then pick the key and algorithm that delivers it. Key management is usually the real answer."
+   },
+   "memory": "Sign with what's Secret to you (private); Seal for them with what's Public to them.",
+   "recall": [
+    {
+     "q": "How many keys for 10 users with symmetric cryptography (pairwise)?",
+     "a": "10 × 9 / 2 = 45."
+    },
+    {
+     "q": "How many keys for 10 users with asymmetric cryptography?",
+     "a": "20 (one pair each)."
+    },
+    {
+     "q": "Which key verifies a digital signature?",
+     "a": "The sender's public key."
+    },
+    {
+     "q": "Name the three NIST PQC FIPS published in August 2024.",
+     "a": "FIPS 203 ML-KEM, FIPS 204 ML-DSA, FIPS 205 SLH-DSA."
+    },
+    {
+     "q": "What is perfect forward secrecy?",
+     "a": "Using ephemeral key exchange so compromise of a long-term key does not expose past session keys."
+    },
+    {
+     "q": "CRL versus OCSP?",
+     "a": "A CRL is a published list of revoked certificates; OCSP is a real-time status query (stapling attaches a signed response to the handshake)."
+    },
+    {
+     "q": "Why is ECB mode unsafe?",
+     "a": "Identical plaintext blocks produce identical ciphertext blocks, leaking patterns."
+    },
+    {
+     "q": "What is envelope encryption?",
+     "a": "Encrypting data with a data key, then encrypting (wrapping) that key with a key encryption key held in an HSM or key service."
+    }
+   ],
+   "board": {
+    "title": "The supplier portal",
+    "brief": "Your retailer is building a supplier portal for purchase orders and invoices. Some contracts run for ten years.",
+    "stages": [
+     {
+      "prompt": "Suppliers must not be able to deny submitting an invoice. What provides this?",
+      "options": [
+       {
+        "text": "TLS on the portal",
+        "verdict": "wrong",
+        "feedback": "TLS protects the session in transit; it does not bind the invoice to the supplier afterwards."
+       },
+       {
+        "text": "Invoices signed with each supplier's private key under a certificate you trust",
+        "verdict": "best",
+        "feedback": "A digital signature provides non-repudiation, integrity and origin authentication."
+       },
+       {
+        "text": "An HMAC using a key shared with each supplier",
+        "verdict": "defensible",
+        "feedback": "Proves integrity and origin between two parties, but either could have created it."
+       },
+       {
+        "text": "Storing invoices in an encrypted database with access logging for every read and write",
+        "verdict": "wrong",
+        "feedback": "Protects storage confidentiality; does not prove who created the invoice."
+       }
+      ]
+     },
+     {
+      "prompt": "Contract documents must stay confidential for ten or more years. What should shape your algorithm choice?",
+      "options": [
+       {
+        "text": "Use RSA-2048 because it is widely supported",
+        "verdict": "defensible",
+        "feedback": "Fine today, but quantum-vulnerable algorithms are scheduled for deprecation after 2030; long-lived data needs a plan."
+       },
+       {
+        "text": "AES-256 for data, and a crypto-agile key exchange with a path to hybrid or post-quantum (ML-KEM)",
+        "verdict": "best",
+        "feedback": "Symmetric AES-256 stays strong; the key exchange is the quantum-vulnerable part, so plan PQC for long-lived data."
+       },
+       {
+        "text": "Quantum key distribution links to each supplier",
+        "verdict": "wrong",
+        "feedback": "Requires special hardware and links; impractical for a web portal."
+       },
+       {
+        "text": "Develop a proprietary algorithm so that attackers do not know how the encryption works",
+        "verdict": "wrong",
+        "feedback": "Violates Kerckhoffs's principle; secrecy of design is not security."
+       }
+      ]
+     },
+     {
+      "situation": "An intermediate CA key used for supplier certificates may have been exposed.",
+      "prompt": "What is the right response?",
+      "options": [
+       {
+        "text": "Revoke the intermediate, publish revocation via CRL and OCSP, and reissue supplier certificates from a new intermediate",
+        "verdict": "best",
+        "feedback": "Contains the compromise at the intermediate level; the offline root remains trusted."
+       },
+       {
+        "text": "Rebuild the whole PKI including the root",
+        "verdict": "defensible",
+        "feedback": "Only necessary if the root is affected; the offline root design exists to avoid this."
+       },
+       {
+        "text": "Wait for the intermediate certificate to expire",
+        "verdict": "wrong",
+        "feedback": "Leaves a compromised CA trusted for its remaining lifetime."
+       },
+       {
+        "text": "Rotate the portal's TLS certificate",
+        "verdict": "wrong",
+        "feedback": "Does not address certificates issued by the compromised CA."
+       }
+      ]
+     }
+    ],
+    "debrief": "Signatures give non-repudiation, AES-256 survives quantum but key exchange needs a PQC plan, and a compromised intermediate is revoked and replaced while the offline root stays safe."
+   }
+  },
+  {
+   "id": "3.7",
+   "title": "Cryptanalytic and related attacks",
+   "hook": "Attackers rarely break the maths. They attack the key, the implementation, the protocol or the person. Know each attack by what the attacker has and what they exploit.",
+   "sections": [
+    {
+     "heading": "Classic cryptanalysis",
+     "topics": [
+      "Brute force",
+      "Ciphertext-only",
+      "Known plaintext",
+      "Frequency analysis",
+      "Chosen ciphertext"
+     ],
+     "body": [
+      "Attacks are classified by what the attacker has. Brute force tries every possible key; its defence is key length (each extra bit doubles the work) and, for passwords, slow hashing and lockouts. Ciphertext-only: the attacker has only ciphertext, the hardest position. Known plaintext: the attacker has some plaintext and its ciphertext and tries to find the key. Chosen plaintext: the attacker can encrypt chosen plaintexts and study the results. Chosen ciphertext: the attacker can have chosen ciphertexts decrypted and studies the outputs (padding oracle attacks are a practical example).",
+      "Frequency analysis exploits the uneven frequency of letters or patterns in a language, and breaks simple substitution ciphers; modern ciphers resist it by design. Related attacks: the birthday attack finds hash collisions far faster than brute force (about 2^(n/2) work for an n-bit hash), which is why longer hashes are used; rainbow tables precompute password hashes, defeated by salting; replay attacks reuse captured messages, defeated by nonces and timestamps."
+     ]
+    },
+    {
+     "heading": "Implementation, side-channel, fault injection and timing",
+     "topics": [
+      "Implementation attacks",
+      "Side-channel",
+      "Fault injection",
+      "Timing"
+     ],
+     "body": [
+      "Implementation attacks target how cryptography is coded or used rather than the algorithm: hard-coded keys, weak random numbers, reused nonces, missing certificate validation, downgrade to weak protocols, and flaws such as Heartbleed (2014), which leaked server memory including private keys.",
+      "Side-channel attacks extract secrets from physical leakage while a device computes: power consumption (simple and differential power analysis), electromagnetic emissions, acoustic noise, cache behaviour (Spectre and Meltdown exploited speculative execution and caches). Timing attacks are a side channel that measures how long operations take, for example comparison code that returns early on the first wrong byte. Fault injection deliberately induces errors (voltage glitching, clock glitching, lasers, heat) to make a device skip checks or leak key material through faulty outputs.",
+      "Defences: constant-time code, blinding, noise and shielding, tamper-resistant hardware (smart cards, HSMs), fault detection and redundant computation, and vetted libraries."
+     ]
+    },
+    {
+     "heading": "Adversary-in-the-middle",
+     "topic": "Man-in-the-middle (adversary-in-the-middle in 2027)",
+     "body": [
+      "In a man-in-the-middle, renamed adversary-in-the-middle (AitM) in the 2027 outline, the attacker secretly relays and possibly alters communication between two parties who believe they talk directly. Techniques include ARP spoofing, rogue access points, DNS spoofing, malicious proxies, and phishing kits that proxy a real login page to steal session cookies and bypass MFA.",
+      "Defences: mutual authentication, certificate validation (and pinning where suitable), HSTS, encrypted DNS, phishing-resistant MFA bound to the origin (FIDO2 and passkeys), and network protections such as dynamic ARP inspection."
+     ]
+    },
+    {
+     "heading": "Pass the hash and Kerberos exploitation",
+     "topics": [
+      "Pass the hash",
+      "Kerberos exploitation"
+     ],
+     "body": [
+      "Pass the hash: Windows NTLM authentication accepts the password hash itself, so an attacker who dumps a hash from memory (for example with Mimikatz) can authenticate as that user without cracking it. Defences: avoid logging privileged accounts on to lower-trust machines (tiered administration), Credential Guard, LAPS for unique local admin passwords, restrict NTLM, and protected users groups.",
+      "Kerberos exploitation targets Active Directory: Kerberoasting requests service tickets for accounts with service principal names and cracks them offline to recover service account passwords (defend with long random passwords or managed service accounts, and AES encryption); AS-REP roasting targets accounts that do not require pre-authentication; pass the ticket reuses stolen tickets; a silver ticket forges a service ticket with a service account's hash; a golden ticket forges ticket-granting tickets with the KRBTGT account's hash, giving domain-wide access until KRBTGT's password is reset twice."
+     ],
+     "points": [
+      "Golden ticket recovery: reset the KRBTGT password twice, with replication between resets.",
+      "Monitor for unusual ticket requests (many TGS requests, RC4 encryption) and use tiered admin."
+     ]
+    },
+    {
+     "heading": "Ransomware",
+     "topic": "Ransomware",
+     "body": [
+      "Ransomware encrypts data and systems and demands payment for the key; modern groups also steal data first and threaten to publish it (double extortion), sometimes adding DDoS or contacting customers (triple extortion). Ransomware-as-a-service separates the developers from affiliates who break in, often through phishing, exposed remote access, unpatched edge devices and stolen credentials.",
+      "Defences span the lifecycle: patch and harden edge systems, MFA everywhere, least privilege and tiered admin, EDR, segmentation, immutable and offline backups tested regularly, an incident response plan with legal and communications, and a pre-agreed position on payment (with regard to sanctions law)."
+     ]
+    },
+    {
+     "heading": "Zero-day attacks and AI threats",
+     "topics": [
+      "Zero-day attacks",
+      "AI threats: adversarial AI, model poisoning, deepfakes"
+     ],
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "A zero-day is a vulnerability unknown to the vendor, or with no patch available, that attackers exploit. You cannot patch it, so defence relies on depth: attack surface reduction, least privilege, exploit mitigations, segmentation, behaviour-based detection (EDR), rapid response when advisories appear, and virtual patching through WAF or IPS rules.",
+      "AI threats in the 2027 outline: adversarial AI crafts inputs that fool models (evasion), such as altered images or traffic that a classifier misreads; model (or data) poisoning corrupts training data or fine-tuning so the model learns wrong behaviour or a hidden backdoor; deepfakes are synthetic audio, video or images used for fraud, impersonation and disinformation. Related risks include prompt injection against AI assistants, model inversion and extraction (recovering training data or the model itself), and attackers using AI to scale phishing and vulnerability discovery. Defences: govern training data provenance, test models adversarially, restrict and monitor model access, keep humans in high-impact decisions, and add out-of-band verification for requests that rely on voice or video."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "matrix",
+    "title": "Cryptanalysis by what the attacker has",
+    "caption": "Test me hides the cells. Tap an attack for an example.",
+    "corner": "Attack",
+    "cols": [
+     "Attacker has",
+     "Typical defence"
+    ],
+    "rows": [
+     {
+      "label": "Ciphertext-only",
+      "cells": [
+       "Ciphertext only",
+       "Strong modern cipher"
+      ],
+      "detail": "The hardest position for the attacker."
+     },
+     {
+      "label": "Known plaintext",
+      "cells": [
+       "Plaintext and matching ciphertext",
+       "Strong cipher; avoid predictable headers with weak ciphers"
+      ],
+      "detail": "Used against Enigma with predictable message formats."
+     },
+     {
+      "label": "Chosen plaintext",
+      "cells": [
+       "Ability to encrypt chosen input",
+       "Randomised encryption (IVs, nonces)"
+      ],
+      "detail": "Lets the attacker probe the cipher's behaviour."
+     },
+     {
+      "label": "Chosen ciphertext",
+      "cells": [
+       "Ability to get chosen ciphertext decrypted",
+       "Authenticated encryption; uniform errors"
+      ],
+      "detail": "Padding oracle attacks are the practical example."
+     },
+     {
+      "label": "Brute force",
+      "cells": [
+       "Time and computing power",
+       "Long keys; slow hashing; lockouts"
+      ],
+      "detail": "Each extra key bit doubles the work."
+     },
+     {
+      "label": "Birthday",
+      "cells": [
+       "Many hash outputs",
+       "Longer hash outputs"
+      ],
+      "detail": "Collisions take about 2^(n/2) work for an n-bit hash."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "Name the attack from what the attacker has.",
+     "Side-channel versus fault injection versus timing.",
+     "Pass the hash and golden ticket mechanics and recovery.",
+     "Defences against AitM, especially phishing-resistant MFA.",
+     "Adversarial AI versus model poisoning versus deepfakes."
+    ],
+    "traps": [
+     {
+      "trap": "Pass the hash requires cracking the password.",
+      "truth": "The hash itself is used to authenticate; no cracking is needed."
+     },
+     {
+      "trap": "Resetting the KRBTGT password once removes golden tickets.",
+      "truth": "Reset it twice (with replication) because the previous password is also accepted."
+     },
+     {
+      "trap": "SMS one-time codes stop adversary-in-the-middle phishing.",
+      "truth": "AitM kits relay the code in real time. Origin-bound FIDO2 or passkeys resist it."
+     },
+     {
+      "trap": "Model poisoning happens at inference time.",
+      "truth": "Poisoning corrupts training or fine-tuning data. Adversarial evasion attacks happen at inference."
+     },
+     {
+      "trap": "Salting passwords makes brute force impossible.",
+      "truth": "Salts defeat precomputed rainbow tables; slow hashing and strong passwords resist brute force."
+     }
+    ],
+    "mindset": "Identify what the attacker exploits: the key, the implementation, the protocol, the credential, or the human. The best control removes that specific advantage."
+   },
+   "memory": "Golden ticket = KRBTGT hash; reset Twice. Poisoning = Training; Evasion = Execution (inference).",
+   "recall": [
+    {
+     "q": "What does a chosen-ciphertext attacker have?",
+     "a": "The ability to have chosen ciphertexts decrypted and observe the results."
+    },
+    {
+     "q": "What does a timing attack measure?",
+     "a": "How long cryptographic or comparison operations take, to infer secret values."
+    },
+    {
+     "q": "What is fault injection?",
+     "a": "Deliberately inducing errors (voltage, clock, laser, heat) so a device skips checks or leaks secrets."
+    },
+    {
+     "q": "What is Kerberoasting?",
+     "a": "Requesting service tickets for accounts with SPNs and cracking them offline to recover service account passwords."
+    },
+    {
+     "q": "How do you recover from a golden ticket attack?",
+     "a": "Reset the KRBTGT account password twice, allowing replication between resets, and investigate the domain compromise."
+    },
+    {
+     "q": "Define model poisoning.",
+     "a": "Corrupting a model's training or fine-tuning data so it learns wrong behaviour or a hidden backdoor."
+    },
+    {
+     "q": "What is double extortion?",
+     "a": "Ransomware that both encrypts data and threatens to publish stolen data."
+    },
+    {
+     "q": "Work needed for a birthday attack on an n-bit hash?",
+     "a": "About 2^(n/2)."
+    }
+   ],
+   "board": {
+    "title": "The domain compromise",
+    "brief": "Incident responders at your company find Mimikatz on a helpdesk PC, evidence of Kerberoasting, and signs that the KRBTGT hash was extracted from a domain controller.",
+    "stages": [
+     {
+      "prompt": "Why did dumping hashes from the helpdesk PC matter so much?",
+      "options": [
+       {
+        "text": "Domain admins had logged on to it, so their NTLM hashes could be reused (pass the hash)",
+        "verdict": "best",
+        "feedback": "Privileged credentials on a lower-trust machine let attackers escalate without cracking anything."
+       },
+       {
+        "text": "Helpdesk PCs hold the domain's encryption keys",
+        "verdict": "wrong",
+        "feedback": "They do not; the risk is cached privileged credentials."
+       },
+       {
+        "text": "Mimikatz can decrypt all network traffic",
+        "verdict": "wrong",
+        "feedback": "Mimikatz extracts credentials from memory; it does not decrypt traffic."
+       },
+       {
+        "text": "The helpdesk PC had no antivirus installed, so the attacker could run any tool they liked on it",
+        "verdict": "defensible",
+        "feedback": "May be true, but the impact came from privileged credentials being present."
+       }
+      ]
+     },
+     {
+      "prompt": "The KRBTGT hash was taken. What does that enable, and how do you remove it?",
+      "options": [
+       {
+        "text": "Silver tickets; reset the affected service account",
+        "verdict": "defensible",
+        "feedback": "Service account hashes enable silver tickets, but KRBTGT means golden tickets for the whole domain."
+       },
+       {
+        "text": "Golden tickets; reset KRBTGT twice with replication between resets, after removing the attacker's access",
+        "verdict": "best",
+        "feedback": "Both the current and previous KRBTGT passwords are accepted, so two resets are needed."
+       },
+       {
+        "text": "Nothing serious, because Kerberos tickets expire after ten hours",
+        "verdict": "wrong",
+        "feedback": "Forged golden tickets can be minted with any lifetime by the attacker."
+       },
+       {
+        "text": "Pass the hash; force all users to change passwords",
+        "verdict": "wrong",
+        "feedback": "User resets do not invalidate forged TGTs signed with KRBTGT."
+       }
+      ]
+     },
+     {
+      "prompt": "Which long-term change most reduces the chance of a repeat?",
+      "options": [
+       {
+        "text": "Tiered administration so privileged accounts never log on to lower tiers, plus Credential Guard and managed service accounts",
+        "verdict": "best",
+        "feedback": "Removes the credential exposure that enabled pass the hash and Kerberoasting."
+       },
+       {
+        "text": "Deploy a second antivirus product on every endpoint, including the domain controllers",
+        "verdict": "wrong",
+        "feedback": "Detection helps but does not fix credential exposure by design."
+       },
+       {
+        "text": "Longer passwords for all users",
+        "verdict": "defensible",
+        "feedback": "Helps against Kerberoasting service accounts if applied to them, but misses pass the hash."
+       },
+       {
+        "text": "Block Mimikatz by file hash",
+        "verdict": "wrong",
+        "feedback": "Trivially evaded by recompiled variants."
+       }
+      ]
+     }
+    ],
+    "debrief": "Credential theft attacks exploit where privileged credentials live. Know golden ticket recovery exactly, and fix the design with tiered admin rather than chasing tools."
+   }
+  },
+  {
+   "id": "3.8",
+   "title": "Site and facility design principles",
+   "hook": "Physical security is designed in before the first brick is laid. Life safety comes first, then layers that deter, delay and detect, so people can respond before the asset is reached.",
+   "sections": [
+    {
+     "heading": "Start with the site, and with life safety",
+     "body": [
+      "Site selection is the first security control. Consider crime rates, proximity to emergency services, flood plains and seismic zones, flight paths, neighbouring hazards (chemical plants, fuel depots), access roads, visibility, and the availability of power, water and diverse telecoms routes. A cheap site that floods or sits on one fibre route is expensive later.",
+      "Human life always comes first. Physical controls must never trap people: emergency exits, fire escape routes and door hardware follow fire and building codes. Where security and safety conflict, safety wins. This is why many doors are fail-safe (unlock on power loss) on escape routes, while doors protecting assets with no escape role may be fail-secure (stay locked)."
+     ],
+     "points": [
+      "Fail-safe (fail-open): unlocks on failure, protects people.",
+      "Fail-secure (fail-closed): stays locked on failure, protects assets.",
+      "Exam rule: if life safety is in the question, it decides the answer."
+     ]
+    },
+    {
+     "heading": "Crime prevention through environmental design (CPTED)",
+     "body": [
+      "CPTED uses the design of the environment to discourage crime, often at low cost because it is built in rather than bolted on. Its classic strategies are natural surveillance (open sightlines, lighting and windows so offenders feel seen), natural access control (paths, landscaping and barriers that guide people to controlled entrances), territorial reinforcement (signs, fencing and design that show the space is owned and cared for), and maintenance (a well-kept site signals that someone is watching; broken lights and rubbish signal the opposite).",
+      "CPTED complements, not replaces, mechanical and electronic controls. Its value is deterrence and guidance: making the secure path the obvious path."
+     ]
+    },
+    {
+     "heading": "Layered physical defence",
+     "body": [
+      "Physical security applies defence in depth from the outside in: the perimeter (fences, gates, bollards, lighting, signs), the grounds and car park, the building shell (walls, doors, windows, roof and ducts), internal zones (reception, general offices, restricted areas), the secure room (server room, vault), and finally the rack or cabinet holding the asset. Each layer should deter, delay or detect, and the controls should be monitored so that a response arrives before the attacker reaches the asset.",
+      "A useful design test: the delay provided by the barriers must exceed the time for detection plus response. A strong door with no alarm only buys time nobody uses; an alarm with no delay only records the theft."
+     ],
+     "points": [
+      "Functional order: deter, delay (deny), detect, assess, respond.",
+      "Fences: about 1 m deters casual trespass, about 2 m is hard to climb, about 2.4 m with barbed or razor wire deters determined intruders.",
+      "Bollards stop vehicles; lighting supports guards and cameras."
+     ]
+    },
+    {
+     "heading": "Entry control and zones",
+     "body": [
+      "Control entry at a small number of points. Access control vestibules (mantraps) admit one person at a time and stop tailgating and piggybacking; turnstiles do the same at lower assurance. Badges should be visible and differ by zone and visitor status; visitors sign in, are escorted and sign out. Guards provide judgement and response that technology cannot, and dogs add deterrence and detection but raise liability concerns.",
+      "Zone the building by sensitivity so that the most valuable areas sit at the centre, away from outside walls, public areas, loading bays and water pipes, with no windows and true floor-to-ceiling walls (slab to slab) so nobody can climb over a partition through the ceiling void."
+     ]
+    },
+    {
+     "heading": "Surveillance and intrusion detection",
+     "body": [
+      "CCTV deters, detects and records. Its value depends on placement, lighting, resolution, retention, and whether anyone watches or reviews it. Intrusion detection uses door contacts, glass-break sensors, passive infrared, microwave and dual-technology motion sensors, and vibration sensors on walls or fences. Alarms should report to a monitored centre over a path that cannot be cut easily, and sensor tamper and line failure should raise alarms themselves.",
+      "Physical logs (badge readers, visitor books, CCTV) are evidence: protect their integrity and keep them for a defined period, aligned with privacy law because CCTV and badge data are personal data."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "layers",
+    "title": "Defence in depth, outside in",
+    "caption": "Tap each layer. In the order challenge, go from the outermost layer to the asset.",
+    "ordered": true,
+    "pyramid": false,
+    "layers": [
+     {
+      "label": "Site and perimeter",
+      "sub": "Fences, gates, bollards, lighting",
+      "detail": "Deters and channels people and vehicles to controlled entrances.",
+      "example": "Bollards at the shopfront stop a ram-raid vehicle."
+     },
+     {
+      "label": "Grounds and parking",
+      "sub": "CPTED, cameras, patrols",
+      "detail": "Natural surveillance and clear sightlines make intruders feel seen."
+     },
+     {
+      "label": "Building shell",
+      "sub": "Walls, doors, windows, roof",
+      "detail": "Delays entry. Ducts, roof hatches and loading bays are often the weak points."
+     },
+     {
+      "label": "Internal zones",
+      "sub": "Reception, offices, restricted areas",
+      "detail": "Badges by zone, escorted visitors, vestibules at sensitive entrances."
+     },
+     {
+      "label": "Secure room",
+      "sub": "Server room, vault, evidence store",
+      "detail": "Central, windowless, slab-to-slab walls, logged access, alarmed doors."
+     },
+     {
+      "label": "Rack or cabinet",
+      "sub": "Locked racks, cages, safes",
+      "detail": "The last delay layer, closest to the asset.",
+      "example": "Locked server racks with individual keys or electronic locks."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "Life safety over asset protection, every time.",
+     "Fail-safe versus fail-secure doors and when each fits.",
+     "The four CPTED strategies and what each looks like.",
+     "Layering: delay must outlast detection plus response.",
+     "Where to place the data centre within a building."
+    ],
+    "traps": [
+     {
+      "trap": "Fail-secure is always better because it keeps the attacker out.",
+      "truth": "On an escape route a fail-secure door can kill people. Life safety wins, so escape doors fail safe."
+     },
+     {
+      "trap": "CPTED means installing more cameras.",
+      "truth": "CPTED is environmental design: sightlines, lighting, landscaping, territory and upkeep. Cameras are an add-on control."
+     },
+     {
+      "trap": "A stronger lock is the best upgrade for a server room.",
+      "truth": "Without detection and response, a lock only delays. Balance delay with alarms and monitoring."
+     },
+     {
+      "trap": "The server room should be in the basement for protection.",
+      "truth": "Basements flood. Prefer a central room on a middle floor, away from outside walls, water pipes and public areas."
+     },
+     {
+      "trap": "Guards are obsolete where there is good CCTV.",
+      "truth": "Guards bring judgement and response. CCTV records and deters, but someone has to act."
+     }
+    ],
+    "mindset": "Think like the facility's risk owner: protect people first, then make the asset hard to reach and the attempt impossible to miss, at a cost proportionate to the value."
+   },
+   "memory": "CPTED is SAT-M: Surveillance, Access control, Territory, Maintenance. Layers buy time: Delay > Detect + Respond.",
+   "recall": [
+    {
+     "q": "What is the overriding priority in physical security design?",
+     "a": "Human life safety."
+    },
+    {
+     "q": "Fail-safe versus fail-secure?",
+     "a": "Fail-safe unlocks on failure to protect people; fail-secure stays locked to protect assets."
+    },
+    {
+     "q": "Name the four CPTED strategies.",
+     "a": "Natural surveillance, natural access control, territorial reinforcement, and maintenance."
+    },
+    {
+     "q": "What does an access control vestibule (mantrap) prevent?",
+     "a": "Tailgating and piggybacking, by admitting one authenticated person at a time."
+    },
+    {
+     "q": "Rule for barrier delay?",
+     "a": "Delay must exceed the time to detect plus the time to respond."
+    },
+    {
+     "q": "Fence height that deters a determined intruder?",
+     "a": "About 2.4 m (8 ft), topped with barbed or razor wire."
+    },
+    {
+     "q": "Why slab-to-slab walls around secure rooms?",
+     "a": "So nobody can climb over the partition through a false ceiling or raised floor void."
+    },
+    {
+     "q": "Best location for a data centre in a multi-storey building?",
+     "a": "A central, windowless room on a middle floor, away from outside walls, water, public areas and loading bays."
+    }
+   ],
+   "board": {
+    "title": "The new distribution centre",
+    "brief": "Your company is building a regional distribution centre with an on-site server room, a cash office and 300 staff working in shifts. You sit on the design committee with the architect, facilities and finance.",
+    "stages": [
+     {
+      "prompt": "Facilities proposes fail-secure magnetic locks on every door, including the warehouse fire exits, to stop stock theft. Your position?",
+      "options": [
+       {
+        "text": "Accept it; stock losses are the board's main concern",
+        "verdict": "wrong",
+        "feedback": "Trapping staff in a fire is unlawful and can kill. Life safety overrides loss prevention."
+       },
+       {
+        "text": "Fire exits fail safe with alarmed push bars; fail-secure only on asset rooms",
+        "verdict": "best",
+        "feedback": "Safety on escape routes, security on asset rooms, and detection to deter misuse of exits."
+       },
+       {
+        "text": "Make every door in the building fail safe, including the cash office and the server room",
+        "verdict": "defensible",
+        "feedback": "Safe for people, but gives up protection on rooms with no escape role, such as the cash office."
+       },
+       {
+        "text": "Keep fail-secure locks everywhere but give each shift supervisor a master key to release the fire exits in an emergency",
+        "verdict": "wrong",
+        "feedback": "Depends on a key holder being present in a fire; still traps people and adds key-control risk."
+       }
+      ]
+     },
+     {
+      "prompt": "Finance wants to cut the perimeter budget. Which approach gives the most risk reduction per dollar at the design stage?",
+      "options": [
+       {
+        "text": "Apply CPTED in the design: sightlines, lighting, one vehicle entrance",
+        "verdict": "best",
+        "feedback": "Built-in environmental design is cheap at design time and deters and channels people for decades."
+       },
+       {
+        "text": "Drop the perimeter fence entirely and rely on a larger number of high-resolution cameras with longer retention",
+        "verdict": "wrong",
+        "feedback": "Cameras record but do not delay. With no barrier, response always arrives too late."
+       },
+       {
+        "text": "Hire extra guards for every shift instead of building physical barriers around the site",
+        "verdict": "defensible",
+        "feedback": "Guards respond and judge, but recurring cost is high and they work best with barriers and lighting."
+       },
+       {
+        "text": "Postpone perimeter decisions until after the building opens",
+        "verdict": "wrong",
+        "feedback": "Retrofitting is far costlier, and the site opens with no planned perimeter controls."
+       }
+      ]
+     },
+     {
+      "prompt": "The architect places the server room on the ground floor beside the loading bay, with an external window for cooling. What do you require?",
+      "options": [
+       {
+        "text": "Keep the room where it is, add bars to the window and a camera covering the loading bay",
+        "verdict": "defensible",
+        "feedback": "Reduces one risk, but the room still sits on an outside wall next to traffic and flood risk."
+       },
+       {
+        "text": "Move it to a central, windowless upper-floor room away from pipes",
+        "verdict": "best",
+        "feedback": "Removes the exposure by design rather than patching it with extra controls."
+       },
+       {
+        "text": "Keep the location but fit a high-security lock to the door",
+        "verdict": "wrong",
+        "feedback": "A lock does not address the window, vehicle exposure, or flooding at ground level."
+       },
+       {
+        "text": "Put it in the basement, behind reinforced concrete, for the strongest physical protection",
+        "verdict": "wrong",
+        "feedback": "Basements flood and collect water from fire suppression above; a poor data centre location."
+       }
+      ]
+     }
+    ],
+    "debrief": "Physical design starts with life safety and the site. Layer controls so delay outlasts detection plus response, and design risks out at the drawing stage, where it is cheapest."
+   }
+  },
+  {
+   "id": "3.9",
+   "title": "Site and facility controls",
+   "hook": "Inside the building, the threats are as much fire, water, heat and dirty power as they are people. Know which control fits which room and which hazard.",
+   "sections": [
+    {
+     "heading": "Wiring closets and intermediate distribution frames",
+     "topic": "Wiring closets and intermediate distribution frames",
+     "body": [
+      "Wiring closets and IDFs house the switches, patch panels and cabling that connect a floor or a branch to the core (the main distribution frame). Physical access to them gives an attacker the network: they can plug in a rogue device, tap a link, or simply unplug a floor. They are often neglected because they are small and shared.",
+      "Controls: keep them locked and logged, never shared with cleaning stores or used as storage, with alarmed doors in higher-risk sites, labelled and tidy cabling, locked racks, ventilation or cooling, UPS power for the switches, and disabled or 802.1X-protected unused switch ports."
+     ]
+    },
+    {
+     "heading": "Server rooms and data centres",
+     "topic": "Server rooms and data centres",
+     "body": [
+      "Server rooms and data centres combine every control: restricted access with multi-factor entry and logs, CCTV, raised floors or overhead cable trays, hot and cold aisle containment, environmental monitoring (temperature, humidity, water leak detection), fire detection and suppression suited to electronics, and redundant power and cooling.",
+      "The Uptime Institute's Tier I to IV classify data centre resilience, from basic capacity with single paths (Tier I) to fault tolerant with multiple active paths (Tier IV). Choose a tier, or a colocation provider at a tier, that matches the business's availability requirements. For cloud and colocation, verify physical controls through audit reports such as SOC 2 and ISO/IEC 27001 certificates rather than visiting."
+     ]
+    },
+    {
+     "heading": "Media storage facilities",
+     "topic": "Media storage facilities",
+     "body": [
+      "Backup tapes, disks and archived records need storage that protects confidentiality, integrity and availability: restricted access, a librarian or check-in/check-out log, environmental control (temperature, humidity, dust), fire protection, and distance from strong magnetic fields. Offsite media storage should be far enough away not to share the same disaster but close enough to recover within the RTO, with secure transport and encrypted media."
+     ]
+    },
+    {
+     "heading": "Evidence storage",
+     "topic": "Evidence storage",
+     "body": [
+      "Evidence must remain admissible, which means its integrity and chain of custody must be provable. Evidence stores need strictly limited access, a log of every entry and every item movement, tamper-evident bags and seals, secure lockers or safes, and environmental protection for digital media. Each transfer is recorded with who, what, when, where and why. A gap in the chain can make evidence worthless in court or in a disciplinary hearing."
+     ]
+    },
+    {
+     "heading": "Restricted and work area security",
+     "topic": "Restricted and work area security",
+     "body": [
+      "Work areas should match the sensitivity of the work. Controls include badge zoning, clean desk and clear screen rules, screen privacy filters, locked storage, visitor escort, shredding bins, and no-phone or no-camera areas where needed. Highly sensitive areas, such as government sensitive compartmented information facilities (SCIFs), add strict construction standards, shielding against emanations (TEMPEST), and two-person rules.",
+      "Open-plan offices, hot desks and shared printers create shoulder-surfing and overheard-conversation risks; secure print release and meeting rooms for sensitive calls help."
+     ]
+    },
+    {
+     "heading": "Utilities and HVAC",
+     "topic": "Utilities and HVAC",
+     "body": [
+      "Heating, ventilation and air conditioning keep equipment within its operating range. ASHRAE's recommended envelope for data centres is about 18 to 27 °C at the inlet, with humidity controlled by dew point and a maximum around 60% relative humidity. Older CISSP material quotes 40 to 60% relative humidity: too dry causes static discharge, too humid causes condensation and corrosion.",
+      "Data centres use positive pressurisation so that air flows out when doors open, keeping dust and smoke out. HVAC should be on a separate, controllable circuit so it can be shut down in a fire to avoid feeding the fire or spreading smoke. Water, gas and other utilities need shut-off valves that staff can find, and water pipes should never run over equipment."
+     ]
+    },
+    {
+     "heading": "Environmental issues: natural and man-made",
+     "topic": "Environmental issues: natural and man-made",
+     "body": [
+      "Natural threats include floods, storms, lightning, earthquakes, wildfires, extreme heat and pandemics. Man-made threats include arson, explosions, chemical spills, civil unrest, strikes, vandalism, terrorism, and failures of the power grid or telecoms. Some are accidental (a burst pipe, a cleaner unplugging a server), some deliberate.",
+      "The site risk assessment should rate each by likelihood and impact for that location, then drive controls (raised equipment above flood level, lightning protection, seismic bracing) and continuity planning (alternate sites, remote working)."
+     ]
+    },
+    {
+     "heading": "Fire prevention, detection and suppression",
+     "topic": "Fire prevention, detection and suppression",
+     "body": [
+      "Fire needs heat, fuel, oxygen and an uninterrupted chemical chain reaction (the fire tetrahedron); suppression removes one of them. Prevention comes first: housekeeping, no combustible storage in equipment rooms, compliant cabling, hot-work permits, training and drills.",
+      "Detection: smoke detectors (ionisation reacts faster to fast flaming fires; photoelectric to slow smouldering fires), heat detectors (fixed temperature or rate of rise; fewer false alarms but slower), flame detectors (infrared or ultraviolet, very fast) and very early smoke detection apparatus (VESDA, aspirating), common in data centres.",
+      "Suppression: water sprinklers protect the building and people. Wet pipe systems hold water in the pipes (fast, but leak and freeze risk); dry pipe systems hold air and fill when triggered (for cold areas, with a delay); pre-action systems need detection to fill the pipes and heat to open a head, so one false trigger does not wet the equipment, which makes them the usual choice for data centres; deluge systems open all heads at once for high-hazard areas. Clean agent gases such as FM-200 (HFC-227ea), FK-5-1-12 and inert gases (Inergen, argon) suppress without residue. Carbon dioxide is effective but can kill people, so it suits unoccupied spaces only. Halon is no longer produced under the Montreal Protocol.",
+      "The exam uses US fire classes: A ordinary combustibles (water, foam), B flammable liquids (CO2, foam, dry chemical), C electrical (CO2, clean agent; never water while energised), D combustible metals (dry powder), K cooking oils (wet chemical). European and UK classes differ (C is gases, F is cooking oils, and electrical fires are not a class), so read the question's labels."
+     ]
+    },
+    {
+     "heading": "Power: redundant and backup",
+     "topic": "Power: redundant and backup",
+     "body": [
+      "Know the power problems: fault (momentary loss) and blackout (prolonged loss); sag or dip (momentary low voltage) and brownout (prolonged low voltage); spike (momentary high voltage) and surge (prolonged high voltage); inrush (the initial surge when equipment starts); and noise from electromagnetic or radio frequency interference. Surge protectors and power conditioners handle spikes, surges and noise.",
+      "A UPS bridges short outages and conditions power. Online (double conversion) UPS units power the load from the inverter all the time, giving the best protection; line-interactive and standby units switch on failure. Generators cover long outages, started through an automatic transfer switch, with the UPS carrying the load until the generator stabilises. They need fuel contracts, regular testing under load, and maintenance. Redundant design adds dual utility feeds (ideally from separate substations), A and B power paths to dual-corded servers, and N+1 or 2N capacity for UPS and cooling."
+     ],
+     "points": [
+      "Momentary: fault, sag, spike. Prolonged: blackout, brownout, surge.",
+      "UPS for minutes, generator for hours, alternate site for days.",
+      "Test generators under real load, not just a start-up."
+     ]
+    }
+   ],
+   "diagrams": [
+    {
+     "type": "matrix",
+     "title": "Fire classes and agents (US classes, as on the exam)",
+     "caption": "Test me hides the cells. Tap a class for the common mistake.",
+     "corner": "Class",
+     "cols": [
+      "Fuel",
+      "Suitable agents"
+     ],
+     "rows": [
+      {
+       "label": "A",
+       "cells": [
+        "Ordinary combustibles: paper, wood, cloth",
+        "Water, foam"
+       ],
+       "detail": "Water cools; the common office fire."
+      },
+      {
+       "label": "B",
+       "cells": [
+        "Flammable liquids and gases",
+        "CO2, foam, dry chemical"
+       ],
+       "detail": "Water can spread a burning liquid."
+      },
+      {
+       "label": "C",
+       "cells": [
+        "Energised electrical equipment",
+        "CO2, clean agent gas"
+       ],
+       "detail": "Never use water while the equipment is live. Once power is off, it becomes A or B."
+      },
+      {
+       "label": "D",
+       "cells": [
+        "Combustible metals: magnesium, sodium",
+        "Dry powder"
+       ],
+       "detail": "Water can react violently with burning metals."
+      },
+      {
+       "label": "K",
+       "cells": [
+        "Cooking oils and fats",
+        "Wet chemical"
+       ],
+       "detail": "Called class F in Europe and the UK."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Sprinkler systems",
+     "caption": "Tap each system for where it fits.",
+     "columns": [
+      {
+       "label": "Wet pipe",
+       "points": [
+        "Water always in pipes",
+        "Fastest response",
+        "Leak and freeze risk"
+       ],
+       "detail": "Common in offices. A damaged head floods immediately."
+      },
+      {
+       "label": "Dry pipe",
+       "points": [
+        "Pipes hold pressurised air",
+        "Water flows after a delay",
+        "For unheated areas"
+       ],
+       "detail": "Used where pipes might freeze, such as loading docks and car parks."
+      },
+      {
+       "label": "Pre-action",
+       "points": [
+        "Detection fills the pipes",
+        "Heat opens each head",
+        "Two events needed"
+       ],
+       "detail": "The usual data centre choice: a single false alarm or a knocked head does not soak equipment."
+      },
+      {
+       "label": "Deluge",
+       "points": [
+        "All heads open",
+        "Huge water volume",
+        "High-hazard areas"
+       ],
+       "detail": "For aircraft hangars and chemical stores, not server rooms."
+      }
+     ]
+    },
+    {
+     "type": "matrix",
+     "title": "Power problems",
+     "caption": "Test me hides the cells. Pair each momentary event with its prolonged twin.",
+     "corner": "Condition",
+     "cols": [
+      "Momentary",
+      "Prolonged"
+     ],
+     "rows": [
+      {
+       "label": "Loss of power",
+       "cells": [
+        "Fault",
+        "Blackout"
+       ],
+       "detail": "UPS covers a fault; a generator covers a blackout."
+      },
+      {
+       "label": "Low voltage",
+       "cells": [
+        "Sag (dip)",
+        "Brownout"
+       ],
+       "detail": "Brownouts can damage motors and power supplies over time."
+      },
+      {
+       "label": "High voltage",
+       "cells": [
+        "Spike",
+        "Surge"
+       ],
+       "detail": "Surge protectors and conditioners clip the excess."
+      },
+      {
+       "label": "Other",
+       "cells": [
+        "Inrush current",
+        "Noise (EMI, RFI)"
+       ],
+       "detail": "Inrush happens at start-up; noise comes from interference, fixed by conditioning and shielding."
+      }
+     ]
+    }
+   ],
+   "examiner": {
+    "tests": [
+     "Choose the sprinkler or gas system for a data centre.",
+     "Match fire class to suppression agent.",
+     "Name the power anomaly from its description.",
+     "Humidity: too low means static, too high means corrosion.",
+     "Chain of custody controls in evidence storage."
+    ],
+    "traps": [
+     {
+      "trap": "Wet pipe is best for a data centre because it is fastest.",
+      "truth": "Pre-action is preferred: it needs detection and heat before water flows, so accidents do not soak equipment."
+     },
+     {
+      "trap": "CO2 is the ideal agent for an occupied server room.",
+      "truth": "CO2 at suppression levels can kill people. Use clean agents where people may be present."
+     },
+     {
+      "trap": "A brownout is a short dip in voltage.",
+      "truth": "A sag is momentary; a brownout is prolonged low voltage."
+     },
+     {
+      "trap": "A UPS alone handles a long outage.",
+      "truth": "A UPS bridges minutes. Long outages need a generator with fuel, tested under load."
+     },
+     {
+      "trap": "HVAC should keep running in a fire to clear smoke.",
+      "truth": "HVAC should shut down so it does not feed oxygen to the fire or spread smoke through the building."
+     }
+    ],
+    "mindset": "Match the control to the hazard and to the room. Protect people first, then protect equipment without creating a second disaster (water on live electronics, gas on people)."
+   },
+   "memory": "Fire classes ABCDK: Ash, Barrel, Current, Dynamite metal, Kitchen. Power twins: Fault/Blackout, Sag/Brownout, Spike/Surge.",
+   "recall": [
+    {
+     "q": "Which sprinkler system needs two events before water flows?",
+     "a": "Pre-action: detection fills the pipes, then heat opens individual heads."
+    },
+    {
+     "q": "Why is CO2 restricted to unoccupied areas?",
+     "a": "At suppression concentrations it can suffocate people."
+    },
+    {
+     "q": "What is a sag versus a brownout?",
+     "a": "A sag is momentary low voltage; a brownout is prolonged low voltage."
+    },
+    {
+     "q": "What is a spike versus a surge?",
+     "a": "A spike is momentary high voltage; a surge is prolonged high voltage."
+    },
+    {
+     "q": "US fire class for energised electrical equipment, and the agent?",
+     "a": "Class C; CO2 or a clean agent gas, never water while live."
+    },
+    {
+     "q": "Why positive pressurisation in a data centre?",
+     "a": "Air flows out when doors open, keeping dust and smoke out."
+    },
+    {
+     "q": "Risk of humidity that is too low?",
+     "a": "Static discharge damaging electronics."
+    },
+    {
+     "q": "What must every evidence transfer record?",
+     "a": "Who handled it, what, when, where and why: the chain of custody."
+    },
+    {
+     "q": "Which UPS type powers the load from the inverter all the time?",
+     "a": "Online (double conversion)."
+    }
+   ],
+   "board": {
+    "title": "The branch server room",
+    "brief": "You run infrastructure for a national retailer. Branches suffer daily scheduled power cuts of four to six hours. A regional branch server room holds the local POS server and network core. Last month a generator failed to start and tills went offline for three hours.",
+    "stages": [
+     {
+      "prompt": "What is the first thing to establish before buying anything?",
+      "options": [
+       {
+        "text": "Which generator brand has the best reputation and local support from suppliers in the region",
+        "verdict": "wrong",
+        "feedback": "Jumps to a product before understanding the failure or the requirement."
+       },
+       {
+        "text": "Why it failed, and how long tills can be down",
+        "verdict": "best",
+        "feedback": "Root cause plus the business tolerance (MTD and RTO) frames the right fix and its budget."
+       },
+       {
+        "text": "Whether the branch could move to a cloud-hosted POS platform instead of a local server",
+        "verdict": "defensible",
+        "feedback": "A valid long-term option, but it still needs local power and connectivity, and it skips the root cause."
+       },
+       {
+        "text": "How many hours the current UPS batteries can carry the server room on their own",
+        "verdict": "defensible",
+        "feedback": "Useful data, but a UPS will never cover four to six hours; it is one input, not the starting point."
+       }
+      ]
+     },
+     {
+      "prompt": "The investigation finds an empty fuel tank and a starter battery that was never tested. Which control fixes this class of failure?",
+      "options": [
+       {
+        "text": "Replace the UPS with a much larger unit that has extended battery cabinets",
+        "verdict": "wrong",
+        "feedback": "Treats the symptom; a UPS cannot carry a site through a six-hour cut."
+       },
+       {
+        "text": "Install a second generator alongside the first one so that either can carry the load",
+        "verdict": "defensible",
+        "feedback": "Adds redundancy, but without maintenance and fuel management the second one fails the same way."
+       },
+       {
+        "text": "On-load testing, a fuel contract and generator alerts",
+        "verdict": "best",
+        "feedback": "Fixes the process failure that caused the outage and gives early warning next time."
+       },
+       {
+        "text": "Ask branch staff to go and check the generator whenever the lights go out during trading",
+        "verdict": "wrong",
+        "feedback": "Detection at the moment of failure is too late and depends on untrained staff."
+       }
+      ]
+     },
+     {
+      "prompt": "The same room has a wet pipe sprinkler head above the rack and a water pipe in the ceiling. The landlord refuses major works. What do you recommend?",
+      "options": [
+       {
+        "text": "Accept the risk without documenting it, since the landlord will not cooperate on any works",
+        "verdict": "wrong",
+        "feedback": "Unrecorded acceptance is not risk management; the owner must accept it formally if at all."
+       },
+       {
+        "text": "Remove the sprinkler head yourselves",
+        "verdict": "wrong",
+        "feedback": "Breaches fire code and the lease, and endangers life. Never disable life-safety systems."
+       },
+       {
+        "text": "Add leak detection, move the rack and record the residual risk",
+        "verdict": "best",
+        "feedback": "Practical mitigation within the constraints, with a documented decision by the right person."
+       },
+       {
+        "text": "Plan to relocate the server room at lease renewal and protect the rack in the meantime",
+        "verdict": "defensible",
+        "feedback": "Sound strategy, but it needs interim controls and a recorded risk decision now."
+       }
+      ]
+     }
+    ],
+    "debrief": "Find the root cause and the business tolerance before buying kit. Power and fire failures are usually process failures; fix maintenance and monitoring, and record any residual risk with its owner."
+   }
+  },
+  {
+   "id": "3.10",
+   "title": "Information system lifecycle",
+   "hook": "Security belongs in every stage of a system's life, from the first stakeholder conversation to the day the last disk is destroyed. The earlier it enters, the cheaper it is.",
+   "sections": [
+    {
+     "heading": "Why a lifecycle view",
+     "body": [
+      "The information system lifecycle follows a system from concept to disposal. The 2024 and 2027 outlines follow the systems engineering processes in ISO/IEC/IEEE 15288 and NIST SP 800-160 Volume 1 (Revision 1, 2022), which treats security as an engineering discipline built into each stage rather than a test at the end. Fixing a security flaw in requirements costs a fraction of fixing it in production.",
+      "Do not confuse this with the software development lifecycle in Domain 8 or the RMF in Domain 1. They overlap: the RMF's categorise and select steps map to requirements, implement to development, assess to verification, authorise to transition, and monitor to operations."
+     ]
+    },
+    {
+     "heading": "Stakeholder needs and requirements",
+     "topic": "Stakeholder needs and requirements",
+     "body": [
+      "Identify every stakeholder: business owners, users, operations, security, legal, privacy, auditors, regulators and customers. Capture their needs, including protection needs (what must be kept confidential, accurate and available, and what happens if it is not), constraints (law, contracts, budget, existing architecture) and the organisation's risk appetite. Security and privacy needs are stakeholder needs, not afterthoughts."
+     ]
+    },
+    {
+     "heading": "Requirements analysis",
+     "topic": "Requirements analysis",
+     "body": [
+      "Turn needs into specific, measurable, testable requirements. Functional security requirements say what the system must do (enforce MFA, log administrator actions, encrypt card data). Non-functional requirements set qualities (availability of 99.9%, recovery within four hours, response time under load). Assurance requirements say how confidence will be gained (independent testing, code review, certification).",
+      "Each requirement should trace back to a stakeholder need and forward to a design element and a test. A requirements traceability matrix makes this visible and lets an auditor see that every risk is covered."
+     ]
+    },
+    {
+     "heading": "(Secure) architectural design",
+     "topic": "(Secure) architectural design",
+     "body": [
+      "The architecture allocates requirements to components and interfaces. Apply the secure design principles from 3.1: least privilege, defence in depth, secure defaults, fail securely, separation of duties, zero trust, privacy by design, keep it simple. Threat modelling (for example STRIDE) at this stage finds design flaws when they are cheapest to fix. Decide trust boundaries, data flows, identity and key management, logging and resilience here."
+     ]
+    },
+    {
+     "heading": "Development and implementation",
+     "topic": "Development and implementation",
+     "body": [
+      "Build or acquire the components to the design: secure coding standards, approved libraries and a software bill of materials, hardened configuration baselines, secrets management, code review and static analysis, and secure build pipelines. For acquired products, security requirements go into the contract and the supplier's assurance evidence is checked."
+     ]
+    },
+    {
+     "heading": "Integration",
+     "topic": "Integration",
+     "body": [
+      "Integration assembles components and connects the system to others. New risks appear at the seams: interfaces, APIs, trust relationships, shared accounts, data format mismatches and inherited weaknesses from connected systems. Integrate in a controlled environment, check that each interface enforces authentication, authorisation and input validation, and update the threat model for the whole system, not just its parts."
+     ]
+    },
+    {
+     "heading": "Verification and validation",
+     "topic": "Verification and validation",
+     "body": [
+      "Verification asks whether the system was built right: does it meet its specified requirements and design? Methods include inspection, testing, code review, vulnerability scanning and configuration checks against baselines. Validation asks whether the right system was built: does it meet the stakeholders' real needs in its intended environment? Methods include user acceptance testing, operational testing, penetration testing against realistic threats, and security assessment for authorisation.",
+      "A system can pass verification and fail validation, for example when it meets a badly written requirement."
+     ]
+    },
+    {
+     "heading": "Continuous security review",
+     "topic": "Continuous security review",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "The 2027 outline adds continuous security review: security is reassessed throughout the life of the system, not only at design and at authorisation. Triggers include significant changes, new threats or vulnerabilities, incidents, supplier changes and changes in law. In practice it means threat models kept current, automated testing in pipelines, continuous monitoring of controls (as in RMF's monitor step and ongoing authorisation), periodic architecture reviews and metrics reported to the risk owner."
+     ]
+    },
+    {
+     "heading": "Transition and deployment",
+     "topic": "Transition and deployment",
+     "body": [
+      "Transition moves the system into its operational environment. Security tasks: change approval, a deployment plan with rollback, migration of data with integrity checks, configuration to the approved baseline, removal of test accounts and test data, handover of documentation and runbooks, staff training, and formal acceptance or authorisation to operate by the accountable official, who accepts the residual risk."
+     ]
+    },
+    {
+     "heading": "Operations, maintenance and sustainment",
+     "topic": "Operations, maintenance and sustainment",
+     "body": [
+      "Most of a system's life is spent here. Security tasks include patching and vulnerability management, configuration and change management, monitoring and logging, access reviews, backup and recovery testing, capacity management, incident response, and keeping suppliers and support contracts current. Sustainment also means planning for end of support: an unsupported operating system or database is a growing risk that needs a funded replacement plan."
+     ]
+    },
+    {
+     "heading": "Retirement and (secure) disposal",
+     "topic": "Retirement and (secure) disposal",
+     "body": [
+      "Retirement is planned, not abandoned. Decide what data must be retained (and where, for how long, in what readable format), migrate or archive it, revoke accounts, certificates, keys and firewall rules, update the asset inventory and documentation, and sanitise or destroy media to a standard such as NIST SP 800-88 (clear, purge or destroy) with a certificate of sanitisation. Forgotten retired systems that remain switched on and unpatched are a common breach route."
+     ]
+    }
+   ],
+   "diagrams": [
+    {
+     "type": "flow",
+     "title": "The information system lifecycle",
+     "caption": "Tap each stage for its security task. Order challenge: rebuild the lifecycle from first to last.",
+     "ordered": true,
+     "steps": [
+      {
+       "label": "Stakeholder needs",
+       "sub": "Who needs what protected",
+       "detail": "Capture business, legal, privacy and protection needs, and the risk appetite."
+      },
+      {
+       "label": "Requirements analysis",
+       "sub": "Testable requirements",
+       "detail": "Functional, non-functional and assurance requirements, traced to needs."
+      },
+      {
+       "label": "Architectural design",
+       "sub": "Secure design, threat model",
+       "detail": "Allocate requirements to components; apply secure design principles."
+      },
+      {
+       "label": "Development and implementation",
+       "sub": "Build or acquire",
+       "detail": "Secure coding, hardened baselines, supplier assurance, SBOM."
+      },
+      {
+       "label": "Integration",
+       "sub": "Join the parts",
+       "detail": "Secure the interfaces and re-threat-model the whole system."
+      },
+      {
+       "label": "Verification and validation",
+       "sub": "Built right, right thing built",
+       "detail": "Test against requirements, then against real stakeholder needs."
+      },
+      {
+       "label": "Transition and deployment",
+       "sub": "Go live, authorise",
+       "detail": "Change approval, rollback plan, clean-up, authorisation to operate."
+      },
+      {
+       "label": "Operations and sustainment",
+       "sub": "Run, patch, monitor",
+       "detail": "Vulnerability, change and access management; plan for end of support."
+      },
+      {
+       "label": "Retirement and disposal",
+       "sub": "Archive, revoke, sanitise",
+       "detail": "Retain what law requires, revoke access, sanitise media to NIST SP 800-88."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Verification versus validation",
+     "caption": "Tap each column for the question it answers.",
+     "columns": [
+      {
+       "label": "Verification",
+       "points": [
+        "Built it right?",
+        "Against requirements and design",
+        "Testing, inspection, code review, scans"
+       ],
+       "detail": "Proves conformance to the specification. Can pass even when the specification is wrong."
+      },
+      {
+       "label": "Validation",
+       "points": [
+        "Built the right thing?",
+        "Against stakeholder needs in real use",
+        "Acceptance, operational and penetration testing"
+       ],
+       "detail": "Proves fitness for purpose in the intended environment."
+      }
+     ]
+    }
+   ],
+   "examiner": {
+    "tests": [
+     "Where security is cheapest to add (as early as possible).",
+     "Verification versus validation.",
+     "Traceability from need to requirement to design to test.",
+     "Who accepts residual risk at transition.",
+     "Secure retirement: data retention, revocation and sanitisation."
+    ],
+    "traps": [
+     {
+      "trap": "Security testing at the end is enough if it is thorough.",
+      "truth": "Late testing finds flaws when they are most expensive to fix. Security starts with stakeholder needs."
+     },
+     {
+      "trap": "Verification proves the system meets the business need.",
+      "truth": "Verification proves it meets the specification. Validation proves it meets the real need."
+     },
+     {
+      "trap": "The project manager accepts residual risk at go-live.",
+      "truth": "The accountable business owner or authorising official accepts residual risk."
+     },
+     {
+      "trap": "Retirement ends when the system is switched off.",
+      "truth": "It ends when data is retained or destroyed as required, access and keys are revoked, and media is sanitised and certified."
+     },
+     {
+      "trap": "Integration risk is covered if every component was tested.",
+      "truth": "New weaknesses appear at interfaces and trust relationships. The whole system needs testing."
+     }
+    ],
+    "mindset": "Ask at which stage you are, and what security should already have happened. The best answer usually pushes security earlier and makes the accountable owner decide."
+   },
+   "memory": "Verification = Versus the spec. Validation = Value to the stakeholder. The lifecycle runs Need, Require, Design, Build, Join, Test, Deploy, Run, Retire.",
+   "recall": [
+    {
+     "q": "What question does verification answer?",
+     "a": "Did we build the system right, that is, does it meet its specified requirements?"
+    },
+    {
+     "q": "What question does validation answer?",
+     "a": "Did we build the right system, that is, does it meet stakeholder needs in its real environment?"
+    },
+    {
+     "q": "What tool shows each requirement traced to a need, design and test?",
+     "a": "A requirements traceability matrix."
+    },
+    {
+     "q": "Name the three kinds of security requirement.",
+     "a": "Functional, non-functional (quality) and assurance requirements."
+    },
+    {
+     "q": "Who accepts residual risk before go-live?",
+     "a": "The accountable business owner or authorising official."
+    },
+    {
+     "q": "What NIST publication covers media sanitisation at disposal?",
+     "a": "NIST SP 800-88 (clear, purge, destroy)."
+    },
+    {
+     "q": "What does continuous security review add (2027)?",
+     "a": "Reassessing security throughout the system's life on change, new threats, incidents and on a schedule, not just at design and authorisation."
+    },
+    {
+     "q": "Why does integration need its own security attention?",
+     "a": "Interfaces, trust relationships and data flows between components introduce new weaknesses."
+    }
+   ],
+   "board": {
+    "title": "The POS replacement",
+    "brief": "Your company is replacing its ageing branch point-of-sale system with a new supplier's platform that integrates with the ERP, card payments and a loyalty app. The programme board has a fixed go-live date before the festive trading season.",
+    "stages": [
+     {
+      "prompt": "The programme manager says security can review the system during user acceptance testing. Your response?",
+      "options": [
+       {
+        "text": "Agree, so the fixed go-live date before the festive trading season is protected",
+        "verdict": "wrong",
+        "feedback": "Flaws found at UAT are costly to fix and threaten the go-live date anyway."
+       },
+       {
+        "text": "Security writes requirements and contract clauses now",
+        "verdict": "best",
+        "feedback": "Security enters with stakeholder needs and the contract, where it is cheapest and enforceable."
+       },
+       {
+        "text": "Run a penetration test now against the supplier's demonstration system",
+        "verdict": "defensible",
+        "feedback": "Gives early evidence, but without requirements there is nothing to test against or enforce."
+       },
+       {
+        "text": "Escalate to the programme board and recommend delaying the whole project",
+        "verdict": "wrong",
+        "feedback": "Premature; the fix is to bring security in early, not to stop the project."
+       }
+      ]
+     },
+     {
+      "prompt": "Every component passed the supplier's tests, but the integration with the loyalty app passes customer data over an unauthenticated API. What does this show?",
+      "options": [
+       {
+        "text": "The supplier's testing was negligent and the contract should be terminated",
+        "verdict": "wrong",
+        "feedback": "An overreaction; component testing cannot see integration flaws by design."
+       },
+       {
+        "text": "Integration needs its own threat model and tests; fix the API first",
+        "verdict": "best",
+        "feedback": "New risks appear at interfaces, so the whole system must be tested as integrated."
+       },
+       {
+        "text": "Encrypt the link between the POS and the loyalty app with TLS and move on to the next item",
+        "verdict": "defensible",
+        "feedback": "Protects data in transit but leaves the API open to anyone who can reach it."
+       },
+       {
+        "text": "Log the issue in the backlog and fix it in the first release after go-live",
+        "verdict": "wrong",
+        "feedback": "Knowingly exposing customer data breaches privacy law and needs a risk owner decision at least."
+       }
+      ]
+     },
+     {
+      "prompt": "Go-live succeeded. What must happen to the old POS servers in the branches?",
+      "options": [
+       {
+        "text": "Leave them running for a month in case a rollback is needed, then switch them off",
+        "verdict": "defensible",
+        "feedback": "A rollback window is reasonable, but needs an end date, patching, and a disposal plan."
+       },
+       {
+        "text": "Power them off and store them securely in the branch stockroom",
+        "verdict": "wrong",
+        "feedback": "Leaves card and customer data on unsanitised disks in uncontrolled storage."
+       },
+       {
+        "text": "Archive per retention rules, revoke access, then sanitise and certify the disks",
+        "verdict": "best",
+        "feedback": "Planned retirement closes every route back in and proves the data is gone."
+       },
+       {
+        "text": "Donate them to a local school as part of the community programme",
+        "verdict": "wrong",
+        "feedback": "Disposal without sanitisation hands customer and card data to third parties."
+       }
+      ]
+     }
+    ],
+    "debrief": "Security enters at stakeholder needs and the contract, gets its own attention at integration, and ends only when retired systems are revoked, archived and sanitised."
+   }
+  }
+ ]
+}

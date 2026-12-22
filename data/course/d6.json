@@ -1,0 +1,1290 @@
+{
+ "domain": 6,
+ "overview": {
+  "summary": [
+   "Domain 6 is about proving that security works: planning assessments, tests and audits, choosing the right testing technique, collecting evidence from security processes, analysing results, and reporting them so that the right people act. It is 12% of the 2024 outline and 11.2% in 2027.",
+   "The exam treats you as the person who commissions and uses testing, not the tester. Expect questions on scope, independence, authorisation, which test answers which question, what management needs from a report, and what happens when findings cannot be fixed.",
+   "The 2027 outline drops red, blue and purple team exercises as a named topic from 6.2 (they remain useful practice) and relabels 6.4 as analysing test and audit results and reporting."
+  ],
+  "mindset": "Testing exists to give decision-makers trustworthy evidence. Get written authorisation, set scope from risk, choose independence to match the audience, and report findings in terms of business risk with an owner and a date.",
+  "map": {
+   "type": "cycle",
+   "title": "The assurance cycle",
+   "caption": "Tap each stage. Domain 6 runs round this loop.",
+   "centre": "Risk",
+   "centreDetail": "Risk decides what to test, how often, and how independently.",
+   "steps": [
+    {
+     "label": "Strategy (6.1)",
+     "detail": "Who tests what, internal, external or third party, and where: on-premises, cloud or hybrid."
+    },
+    {
+     "label": "Test controls (6.2)",
+     "detail": "Vulnerability scans, penetration tests, log reviews, code review, interface testing and more."
+    },
+    {
+     "label": "Collect process data (6.3)",
+     "detail": "Evidence from account management, reviews, KPIs and KRIs, backups, training and DR."
+    },
+    {
+     "label": "Analyse and report (6.4)",
+     "detail": "Remediation, exceptions and responsible disclosure."
+    },
+    {
+     "label": "Audit (6.5)",
+     "detail": "Independent opinions on whether controls meet criteria."
+    }
+   ]
+  }
+ },
+ "modules": [
+  {
+   "id": "6.1",
+   "title": "Assessment, test and audit strategies",
+   "hook": "Before choosing a test, decide what question it must answer, for whom, and how independent the answer must be.",
+   "sections": [
+    {
+     "heading": "Assessments, tests and audits",
+     "body": [
+      "A test checks whether a specific control works (a scan, a restore test). An assessment is a broader review of a system or programme against requirements, often combining tests, interviews and document review, and usually produces recommendations. An audit is a formal, independent and evidence-based examination against defined criteria (a standard, a law, a contract or policy), producing an opinion; auditors do not fix what they find.",
+      "A strategy defines what will be tested, why, how often, by whom and to what standard, driven by risk, regulation and contracts. It aligns with the organisation's calendar (for example a PCI DSS assessment cycle, annual financial audit, and quarterly vulnerability scanning) and with change: significant changes trigger testing. Every test needs scope, rules of engagement and written authorisation from someone with the authority to grant it."
+     ]
+    },
+    {
+     "heading": "Internal",
+     "topic": "Internal",
+     "body": [
+      "Internal assessments are performed by the organisation's own staff: the security team, internal audit, or system owners self-assessing. They are cheaper, more frequent, and benefit from knowledge of the environment. Their weakness is independence: people may be reluctant to report on colleagues or on their own work, and may share the same blind spots. Internal audit reporting to the audit committee rather than to IT management preserves some independence."
+     ]
+    },
+    {
+     "heading": "External",
+     "topic": "External",
+     "body": [
+      "External assessments are performed by an outside party engaged by the organisation, such as a penetration testing firm or external auditor. They add independence, specialist skills and a fresh view, and are often required by regulators, customers or boards. They cost more and need careful scoping, contracts, non-disclosure agreements, and oversight of the testers' access and handling of your data."
+     ]
+    },
+    {
+     "heading": "Third-party",
+     "topic": "Third-party",
+     "body": [
+      "Third-party assessments look at others on whom you rely, or are performed on your organisation by or for another party. Examples: your assessment of a supplier through questionnaires, on-site audits or their SOC 2 Type II report and ISO/IEC 27001 certificate; a customer's auditor reviewing you; a PCI Qualified Security Assessor assessing you for the card brands. The common theme is that the assessment serves someone outside the organisation being assessed. Right-to-audit clauses in contracts make supplier assessment possible."
+     ]
+    },
+    {
+     "heading": "Location: on-premises, cloud, hybrid",
+     "topic": "Location: on-premises, cloud, hybrid",
+     "body": [
+      "On-premises you can test everything you own, subject to authorisation. In the cloud, the shared responsibility model defines what you may test: customers can usually test their own workloads and configurations under the provider's published policy, but not the provider's underlying infrastructure, for which you rely on the provider's attestations (SOC reports, ISO certificates, CSA STAR). Hybrid environments need both, plus testing of the links, identity federation and data flows between them. Check data residency and the testers' access paths when testing across locations."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "compare",
+    "title": "Who performs the assessment",
+    "caption": "Tap each for when it fits.",
+    "columns": [
+     {
+      "label": "Internal",
+      "points": [
+       "Own staff",
+       "Frequent and cheaper",
+       "Least independent"
+      ],
+      "detail": "Good for continuous checks and preparation for external work."
+     },
+     {
+      "label": "External",
+      "points": [
+       "Hired outside firm",
+       "Independent, specialist",
+       "Costlier, needs oversight"
+      ],
+      "detail": "Boards, regulators and customers trust it more."
+     },
+     {
+      "label": "Third-party",
+      "points": [
+       "Serves an outside party",
+       "Suppliers, customers, regulators",
+       "Relies on contracts and reports"
+      ],
+      "detail": "Supplier assurance through SOC 2 reports, certificates and right to audit."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "Test versus assessment versus audit.",
+     "Choosing internal, external or third-party for a given audience.",
+     "Written authorisation and rules of engagement before testing.",
+     "What you may test in the cloud.",
+     "Using supplier attestations."
+    ],
+    "traps": [
+     {
+      "trap": "The security manager can approve a penetration test of any system.",
+      "truth": "Authorisation must come from someone with authority over the system, in writing, with agreed scope."
+     },
+     {
+      "trap": "You may penetration test the cloud provider's hypervisors because your data is on them.",
+      "truth": "You test your own resources under the provider's policy; rely on attestations for theirs."
+     },
+     {
+      "trap": "Auditors should fix the problems they find.",
+      "truth": "Auditors report; management remediates. Fixing would impair independence."
+     },
+     {
+      "trap": "Internal assessment is pointless because it is not independent.",
+      "truth": "It is valuable for frequency and context; choose independence to match the audience."
+     }
+    ],
+    "mindset": "Start from the question and the audience. Independence, frequency and depth should be proportional to the risk and to who will rely on the result."
+   },
+   "memory": "Test = does it work. Assessment = how good is it. Audit = does it meet the criteria (independent opinion).",
+   "recall": [
+    {
+     "q": "What distinguishes an audit from an assessment?",
+     "a": "An audit is a formal, independent, evidence-based examination against defined criteria, producing an opinion."
+    },
+    {
+     "q": "Main weakness of internal assessments?",
+     "a": "Limited independence."
+    },
+    {
+     "q": "Example of a third-party assessment?",
+     "a": "Reviewing a supplier's SOC 2 Type II report (or a PCI QSA assessing you)."
+    },
+    {
+     "q": "What must exist before any test?",
+     "a": "Written authorisation, scope and rules of engagement."
+    },
+    {
+     "q": "What can you usually not test in public cloud?",
+     "a": "The provider's underlying infrastructure; rely on their attestations."
+    }
+   ],
+   "board": {
+    "title": "The board wants assurance",
+    "brief": "After a competitor's breach, your board asks for independent assurance that your payment environment and new cloud e-commerce platform are secure. The security team already runs monthly internal vulnerability scans.",
+    "stages": [
+     {
+      "prompt": "Why are the internal scans not enough for the board's request?",
+      "options": [
+       {
+        "text": "Scans lack independence and only find known vulnerabilities",
+        "verdict": "best",
+        "feedback": "The board asked for independent assurance; scans are internal and limited in depth."
+       },
+       {
+        "text": "Scans are illegal without external approval from the regulator",
+        "verdict": "wrong",
+        "feedback": "Authorised internal scanning is lawful and normal."
+       },
+       {
+        "text": "Monthly is too infrequent; scans should run daily",
+        "verdict": "defensible",
+        "feedback": "Frequency could improve, but it does not provide independence or depth."
+       },
+       {
+        "text": "The scanning tool is out of date and should be replaced with a better-known product",
+        "verdict": "wrong",
+        "feedback": "The tool is not the issue; independence and depth are."
+       }
+      ]
+     },
+     {
+      "prompt": "How do you scope independent testing of the cloud platform?",
+      "options": [
+       {
+        "text": "Test everything including the provider's infrastructure, since our data is there",
+        "verdict": "wrong",
+        "feedback": "Breaches the provider's terms; their layer is covered by their attestations."
+       },
+       {
+        "text": "Test our configuration and apps under the provider's policy, plus its SOC 2",
+        "verdict": "best",
+        "feedback": "Matches the shared responsibility model with evidence for both halves."
+       },
+       {
+        "text": "Skip cloud testing because the provider is certified",
+        "verdict": "wrong",
+        "feedback": "The provider's certificate does not cover your configuration, which you own."
+       },
+       {
+        "text": "Only review the provider's SOC 2 Type II report and its ISO/IEC 27001 certificate",
+        "verdict": "defensible",
+        "feedback": "Covers the provider's half but not your own configuration and application."
+       }
+      ]
+     },
+     {
+      "prompt": "Who should sign the authorisation for the penetration test?",
+      "options": [
+       {
+        "text": "The testing firm's lead tester, who knows the techniques best",
+        "verdict": "wrong",
+        "feedback": "Testers cannot authorise access to your systems."
+       },
+       {
+        "text": "The security analyst who is running the testing project day to day",
+        "verdict": "defensible",
+        "feedback": "May prepare it, but lacks authority over the systems and the risk."
+       },
+       {
+        "text": "The accountable system owner, in writing, with scope",
+        "verdict": "best",
+        "feedback": "Authority and accountability sit with the owner; it protects testers and the business."
+       },
+       {
+        "text": "Nobody, a verbal go-ahead in the meeting is enough",
+        "verdict": "wrong",
+        "feedback": "Without written authorisation, testing can be unlawful and disputes cannot be settled."
+       }
+      ]
+     }
+    ],
+    "debrief": "Match independence to the audience, scope cloud testing to your side of shared responsibility with attestations for the provider's, and get written authorisation from the accountable owner."
+   }
+  },
+  {
+   "id": "6.2",
+   "title": "Security control testing",
+   "hook": "Each test technique answers a different question. Scans find known weaknesses, penetration tests prove impact, log reviews find what already happened, and code review finds flaws before they ship.",
+   "sections": [
+    {
+     "heading": "Vulnerability assessment",
+     "topic": "Vulnerability assessment",
+     "body": [
+      "Vulnerability assessment identifies, quantifies and prioritises known weaknesses using scanners and manual checks. Authenticated (credentialed) scans log in and see missing patches and configuration issues accurately; unauthenticated scans show what an outsider sees. Results use CVE identifiers and CVSS scores, but priority should also weigh exploitability (for example CISA's Known Exploited Vulnerabilities catalogue and EPSS) and asset criticality. Expect false positives (reported but not real) and worry more about false negatives (real but missed). Scanning is non-exploitative, frequent and broad."
+     ]
+    },
+    {
+     "heading": "Penetration testing",
+     "topic": "Penetration testing",
+     "body": [
+      "Penetration testing goes further: authorised testers exploit vulnerabilities to show real impact and attack paths. Phases: planning and authorisation, reconnaissance, scanning and enumeration, exploitation (gaining access), post-exploitation (escalation, lateral movement, persistence as agreed), and reporting, with clean-up of any tools and accounts. Knowledge levels: black box or zero knowledge (tester knows nothing, simulating an outsider), grey box (partial knowledge, such as user credentials) and white box or full knowledge (architecture and code). Blind tests tell the tester little; double-blind tests also keep the defenders unaware, testing detection and response. Rules of engagement set scope, timing, techniques allowed, contacts and how to handle sensitive data found."
+     ]
+    },
+    {
+     "heading": "Red, blue and purple team exercises",
+     "topic": "Red, blue and purple team exercises",
+     "tags": [
+      "2024"
+     ],
+     "body": [
+      "A red team emulates a real adversary over a longer engagement with a goal (for example reach the payment database undetected), using any agreed technique including social engineering and physical entry. The blue team defends: monitoring, detecting and responding. A purple team brings both together collaboratively so that each red technique is immediately used to improve blue detection. A white team referees, sets rules and judges. This topic is named in the 2024 outline and dropped as a named topic from 2027, though the practice remains common."
+     ]
+    },
+    {
+     "heading": "Log reviews",
+     "topic": "Log reviews",
+     "body": [
+      "Log reviews examine records to detect incidents, policy violations and control failures, and to confirm that logging itself works. They need complete, time-synchronised and protected logs, centralised in a SIEM, with clipping levels (thresholds that filter routine noise so only significant events, such as five failed logons, raise alerts). Reviews can be automated (correlation rules, analytics) and manual (periodic sampling, privileged activity review). A log nobody reviews is only evidence after the fact."
+     ]
+    },
+    {
+     "heading": "Synthetic transactions and benchmarks",
+     "topic": "Synthetic transactions and benchmarks",
+     "body": [
+      "Synthetic transactions are scripted, artificial transactions run against a system to check that it works and performs as expected, for example a script that logs in and buys a test item every five minutes. They test proactively, even when no real users are active. Real user monitoring (RUM), by contrast, passively observes actual users. Benchmarks compare configuration or performance with a standard, such as CIS Benchmarks for secure configuration or a performance baseline; deviation shows drift."
+     ]
+    },
+    {
+     "heading": "Code review and testing",
+     "topic": "Code review and testing",
+     "body": [
+      "Code review examines source code for flaws: peer review, formal inspection (the Fagan inspection: planning, overview, preparation, inspection, rework, follow-up), and automated static application security testing (SAST), which analyses code without running it. Dynamic application security testing (DAST) tests the running application from outside. Interactive testing (IAST) instruments the running application. Software composition analysis (SCA) finds vulnerable third-party components. Fuzzing sends malformed or random input to find crashes and unhandled errors: mutation fuzzing alters valid input; generation fuzzing builds input from a model of the format."
+     ]
+    },
+    {
+     "heading": "Misuse case testing",
+     "topic": "Misuse case testing",
+     "body": [
+      "Use cases describe how legitimate users should use a system; misuse (abuse) cases describe how an attacker or careless user might misuse it, for example entering a negative quantity to get a refund, or replaying a discount code. Testing misuse cases checks that the system resists them. They come from threat modelling and are especially good at finding business logic flaws that scanners miss."
+     ]
+    },
+    {
+     "heading": "Coverage analysis",
+     "topic": "Coverage analysis",
+     "body": [
+      "Coverage analysis measures how much of the system the tests exercised: test coverage = number of use cases tested / total number of use cases. Code coverage measures can be statement, branch (each decision outcome), condition, function and loop coverage. High coverage does not prove security, but low coverage shows untested areas where flaws can hide."
+     ]
+    },
+    {
+     "heading": "Interface testing",
+     "topic": "Interface testing: user, network, API",
+     "body": [
+      "Interfaces are where systems and people meet and where many flaws live. User interface testing checks input validation, error messages, access to functions and data by role. Network interface testing checks exposed services, protocols and segmentation. API testing checks authentication, authorisation for every object (broken object-level authorisation is the most common API flaw in the OWASP API Security Top 10), rate limiting, input validation and data exposure. Test boundary conditions, invalid input and error handling at each."
+     ]
+    },
+    {
+     "heading": "Breach and attack simulation",
+     "topic": "Breach and attack simulation",
+     "body": [
+      "Breach and attack simulation (BAS) platforms run automated, safe simulations of attacker techniques (often mapped to MITRE ATT&CK) continuously against production controls: does the email gateway block this payload, does EDR detect this credential dumping, does the firewall stop this exfiltration? BAS gives frequent, repeatable evidence of control effectiveness and drift between penetration tests, but tests only the scenarios in its library."
+     ]
+    },
+    {
+     "heading": "Compliance checks",
+     "topic": "Compliance checks",
+     "body": [
+      "Compliance checks verify that systems and processes meet a defined requirement: a configuration baseline, a policy, a contract or regulation (PCI DSS, data protection law). They are often automated (configuration compliance scanning, cloud security posture management) and produce pass or fail results per requirement. Compliance is a floor, not proof of security: a system can be compliant and still vulnerable."
+     ]
+    }
+   ],
+   "diagrams": [
+    {
+     "type": "matrix",
+     "title": "Which test answers which question",
+     "caption": "Test me hides the cells.",
+     "corner": "Technique",
+     "cols": [
+      "Answers",
+      "Limitation"
+     ],
+     "rows": [
+      {
+       "label": "Vulnerability scan",
+       "cells": [
+        "What known weaknesses exist?",
+        "No proof of impact; false positives"
+       ],
+       "detail": "Broad, frequent, non-exploitative."
+      },
+      {
+       "label": "Penetration test",
+       "cells": [
+        "Can they be exploited, and how far?",
+        "Point in time; scope-limited"
+       ],
+       "detail": "Proves impact and attack paths."
+      },
+      {
+       "label": "Red team",
+       "cells": [
+        "Would we detect a real adversary?",
+        "Costly; narrow goal"
+       ],
+       "detail": "Tests people, process and technology together."
+      },
+      {
+       "label": "Log review",
+       "cells": [
+        "What already happened?",
+        "Only as good as the logs"
+       ],
+       "detail": "Detects incidents and control failures."
+      },
+      {
+       "label": "Synthetic transaction",
+       "cells": [
+        "Does the service work right now?",
+        "Only scripted paths"
+       ],
+       "detail": "Proactive availability and function checks."
+      },
+      {
+       "label": "Code review and SAST",
+       "cells": [
+        "Is the code flawed?",
+        "Misses runtime issues"
+       ],
+       "detail": "Finds flaws before release."
+      },
+      {
+       "label": "Breach and attack simulation",
+       "cells": [
+        "Are controls still blocking known techniques?",
+        "Library scenarios only"
+       ],
+       "detail": "Continuous evidence between tests."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Penetration test phases",
+     "caption": "Tap each phase. Order challenge: put the phases in sequence.",
+     "ordered": true,
+     "steps": [
+      {
+       "label": "Plan and authorise",
+       "sub": "Scope, rules of engagement",
+       "detail": "Written authorisation from the accountable owner; contacts and stop conditions."
+      },
+      {
+       "label": "Reconnaissance",
+       "sub": "Gather information",
+       "detail": "Passive and active information gathering about targets."
+      },
+      {
+       "label": "Scan and enumerate",
+       "sub": "Find services and weaknesses",
+       "detail": "Identify hosts, ports, versions, accounts and vulnerabilities."
+      },
+      {
+       "label": "Exploit",
+       "sub": "Gain access",
+       "detail": "Use vulnerabilities to gain a foothold, within the rules."
+      },
+      {
+       "label": "Post-exploitation",
+       "sub": "Escalate and pivot",
+       "detail": "Show impact: privilege escalation, lateral movement, data access as agreed."
+      },
+      {
+       "label": "Report and clean up",
+       "sub": "Findings and removal",
+       "detail": "Risk-rated findings for management; remove tools and test accounts."
+      }
+     ]
+    }
+   ],
+   "examiner": {
+    "tests": [
+     "Vulnerability assessment versus penetration test.",
+     "Black, grey and white box; blind and double-blind.",
+     "Synthetic transactions versus real user monitoring.",
+     "Misuse case testing for business logic.",
+     "Fuzzing types and SAST versus DAST.",
+     "Compliance versus security."
+    ],
+    "traps": [
+     {
+      "trap": "A vulnerability scan proves a vulnerability can be exploited.",
+      "truth": "Scans identify likely weaknesses; penetration testing proves exploitability and impact."
+     },
+     {
+      "trap": "False positives are the most dangerous scan error.",
+      "truth": "False negatives are worse: real vulnerabilities go unreported."
+     },
+     {
+      "trap": "Double-blind means the tester knows nothing.",
+      "truth": "Double-blind means the tester has little knowledge and the defenders are not told either."
+     },
+     {
+      "trap": "Synthetic transactions monitor real users.",
+      "truth": "They are scripted, artificial transactions. Real user monitoring observes actual users."
+     },
+     {
+      "trap": "100% code coverage proves the code is secure.",
+      "truth": "Coverage shows what was exercised, not that the tests looked for the right flaws."
+     },
+     {
+      "trap": "A compliant system is a secure system.",
+      "truth": "Compliance is a minimum. A compliant system can still be breached."
+     }
+    ],
+    "mindset": "Choose the test that answers the question being asked, at the frequency the risk needs, and remember that every test has blind spots that another technique covers."
+   },
+   "memory": "Scan = could be. Pen test = can be. Red team = would we notice. Synthetic = fake user, real check.",
+   "recall": [
+    {
+     "q": "Credentialed versus non-credentialed scan?",
+     "a": "Credentialed logs in and sees patches and configuration accurately; non-credentialed shows the outsider's view."
+    },
+    {
+     "q": "What does a double-blind test assess?",
+     "a": "The defenders' detection and response, since they are not told about the test."
+    },
+    {
+     "q": "What is a synthetic transaction?",
+     "a": "A scripted, artificial transaction run to check a system works and performs."
+    },
+    {
+     "q": "What is misuse case testing good at finding?",
+     "a": "Business logic flaws, by testing how attackers might abuse features."
+    },
+    {
+     "q": "Formula for test coverage?",
+     "a": "Use cases tested divided by total use cases."
+    },
+    {
+     "q": "Mutation versus generation fuzzing?",
+     "a": "Mutation alters valid input; generation builds input from a model of the format."
+    },
+    {
+     "q": "What is a clipping level?",
+     "a": "A threshold that filters routine events so only significant ones are logged or alerted."
+    },
+    {
+     "q": "Most common API flaw in the OWASP API Top 10?",
+     "a": "Broken object-level authorisation."
+    },
+    {
+     "q": "What does BAS do?",
+     "a": "Continuously and safely simulates attacker techniques against production controls."
+    }
+   ],
+   "board": {
+    "title": "The e-commerce launch",
+    "brief": "Your company launches online ordering with click-and-collect in four weeks. The development team has run unit tests, and the supplier says its platform is PCI DSS compliant. You must decide what testing happens before go-live.",
+    "stages": [
+     {
+      "prompt": "The development manager says the supplier's PCI DSS compliance means no further security testing is needed. Your response?",
+      "options": [
+       {
+        "text": "Agree, compliance means the platform is secure",
+        "verdict": "wrong",
+        "feedback": "Compliance is a minimum and covers the supplier's scope, not your configuration and code."
+       },
+       {
+        "text": "Rely on the attestation for the platform; test our config, code and integrations",
+        "verdict": "best",
+        "feedback": "Rely on the attestation for their part and test what you built and configured."
+       },
+       {
+        "text": "Insist on a full red team exercise against the whole business before the launch",
+        "verdict": "defensible",
+        "feedback": "Valuable later, but costly and slow; targeted testing fits four weeks better."
+       },
+       {
+        "text": "Ask the supplier to email a statement that the system is secure",
+        "verdict": "wrong",
+        "feedback": "A self-declaration adds no independent evidence."
+       }
+      ]
+     },
+     {
+      "prompt": "A tester notices that changing the quantity to -1 at checkout creates a refund. Which testing found this, and why did scans miss it?",
+      "options": [
+       {
+        "text": "Misuse case testing; scanners do not understand business logic",
+        "verdict": "best",
+        "feedback": "Logic flaws need test cases built from how an attacker would abuse the feature."
+       },
+       {
+        "text": "A vulnerability scan; it was missed because the scanner was out of date",
+        "verdict": "wrong",
+        "feedback": "No scanner signature exists for this business logic flaw."
+       },
+       {
+        "text": "Synthetic transactions; they run every five minutes against the live checkout",
+        "verdict": "wrong",
+        "feedback": "Synthetic transactions follow normal scripted paths."
+       },
+       {
+        "text": "Fuzzing; random input happened to include a negative number",
+        "verdict": "defensible",
+        "feedback": "Fuzzing could stumble on it, but deliberate misuse cases find such flaws reliably."
+       }
+      ]
+     },
+     {
+      "prompt": "After launch, how do you get ongoing assurance that checkout works and controls still block attacks?",
+      "options": [
+       {
+        "text": "Annual penetration testing by an independent firm, and nothing in between",
+        "verdict": "defensible",
+        "feedback": "Necessary, but leaves eleven months without evidence."
+       },
+       {
+        "text": "Synthetic transactions, BAS and log review, plus annual pen tests",
+        "verdict": "best",
+        "feedback": "Continuous evidence from complementary techniques, with periodic deep testing."
+       },
+       {
+        "text": "Rely on customer complaints to detect problems with the checkout",
+        "verdict": "wrong",
+        "feedback": "Reactive, and customers cannot see control failures."
+       },
+       {
+        "text": "Run the full vulnerability scan every hour against the live site",
+        "verdict": "wrong",
+        "feedback": "Excessive load and noise; it also does not test availability or detection."
+       }
+      ]
+     }
+    ],
+    "debrief": "Compliance and attestations cover only their scope. Use misuse cases for logic, and combine continuous techniques (synthetic transactions, BAS, log review) with periodic deep tests."
+   }
+  },
+  {
+   "id": "6.3",
+   "title": "Collecting security process data",
+   "hook": "Controls are not just technology. Processes produce evidence too: who approved access, whether backups restore, who was trained, whether the DR plan worked. Collect it, and you can prove the programme works.",
+   "sections": [
+    {
+     "heading": "Account management",
+     "topic": "Account management",
+     "body": [
+      "Account management data shows whether access is controlled: accounts created and removed against HR records, time from leaving date to disablement, number of orphaned and dormant accounts, privileged accounts and their changes, failed and successful logons, and exceptions. Sampling joiners and leavers against tickets and HR records is a classic audit test."
+     ]
+    },
+    {
+     "heading": "Management review and approval",
+     "topic": "Management review and approval",
+     "body": [
+      "Management review shows governance working: evidence that managers approved access, changes and exceptions; that policies were reviewed on schedule; that the ISMS management review (an ISO/IEC 27001 requirement) took place with minutes, decisions and actions; and that leadership received and acted on security reports. Missing approvals or reviews show a control on paper only."
+     ]
+    },
+    {
+     "heading": "Key performance and risk indicators",
+     "topic": "Key performance and risk indicators",
+     "body": [
+      "Key performance indicators (KPIs) measure how well a control or process performs against a target, looking back (patching within SLA: 92% against a target of 95%). Key risk indicators (KRIs) signal rising risk, looking forward, with thresholds that trigger action (number of internet-facing critical vulnerabilities older than 14 days). Good metrics are specific, measurable, relevant to a decision, and trended over time. Avoid vanity metrics such as the number of blocked attacks, which says little about risk."
+     ]
+    },
+    {
+     "heading": "Backup verification data",
+     "topic": "Backup verification data",
+     "body": [
+      "Backups are only useful if they restore. Evidence includes job success rates, coverage (which systems are backed up against the inventory), test restore results, achieved recovery times against RTOs and recovery points against RPOs, immutability and offline copies, and integrity checks. A successful backup job log does not prove a restore will work; regular restore tests do."
+     ]
+    },
+    {
+     "heading": "Training and awareness",
+     "topic": "Training and awareness",
+     "body": [
+      "Training data includes completion rates by role, assessment scores, phishing simulation click and report rates, time to report, and role-based training for privileged users and developers. Completion shows attendance; behaviour change is better shown by rising report rates, falling click rates and fewer incidents caused by user error."
+     ]
+    },
+    {
+     "heading": "Disaster recovery and business continuity",
+     "topic": "Disaster recovery and business continuity",
+     "body": [
+      "DR and BC data shows whether the organisation can recover: plan review dates, test types and results (checklist, tabletop, simulation, parallel, full interruption), RTO and RPO achieved in tests, issues found and their remediation, and contact list currency. A plan that has never been tested provides little assurance."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "matrix",
+    "title": "Process data that proves controls work",
+    "caption": "Test me hides the cells.",
+    "corner": "Process",
+    "cols": [
+     "Weak evidence",
+     "Strong evidence"
+    ],
+    "rows": [
+     {
+      "label": "Account management",
+      "cells": [
+       "A leaver policy exists",
+       "Sampled leavers disabled within 24 hours"
+      ],
+      "detail": "Test against HR records, not tickets alone."
+     },
+     {
+      "label": "Management review",
+      "cells": [
+       "Review meeting in the calendar",
+       "Minutes with decisions and tracked actions"
+      ],
+      "detail": "Shows governance actually operating."
+     },
+     {
+      "label": "KPIs and KRIs",
+      "cells": [
+       "Count of blocked attacks",
+       "Trended metrics against targets and thresholds"
+      ],
+      "detail": "Metrics must drive decisions."
+     },
+     {
+      "label": "Backups",
+      "cells": [
+       "Backup jobs succeeded",
+       "Restores tested within RTO and RPO"
+      ],
+      "detail": "Only a restore proves a backup."
+     },
+     {
+      "label": "Training",
+      "cells": [
+       "Completion percentage",
+       "Report rate up, click rate down"
+      ],
+      "detail": "Behaviour, not attendance."
+     },
+     {
+      "label": "DR and BC",
+      "cells": [
+       "Plan document updated",
+       "Test achieved RTO; issues fixed"
+      ],
+      "detail": "Test results and remediation."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "KPI versus KRI.",
+     "What proves a backup works.",
+     "Meaningful training metrics.",
+     "Evidence of management review.",
+     "Choosing a metric that informs a decision."
+    ],
+    "traps": [
+     {
+      "trap": "Successful backup job logs prove recoverability.",
+      "truth": "Only test restores prove data can be recovered within RTO and RPO."
+     },
+     {
+      "trap": "A KRI measures how well a process performed last quarter.",
+      "truth": "That is a KPI. A KRI is forward-looking and signals rising risk."
+     },
+     {
+      "trap": "100% training completion shows the programme is effective.",
+      "truth": "Completion shows attendance. Behaviour metrics show effect."
+     },
+     {
+      "trap": "The number of blocked attacks is a good board metric.",
+      "truth": "It is a vanity metric; it says little about residual risk."
+     }
+    ],
+    "mindset": "Evidence should show a control operating and achieving its purpose, over time, in terms someone can act on."
+   },
+   "memory": "KPI = Performance, looking back. KRI = Risk, looking ahead. Backups: no restore, no proof.",
+   "recall": [
+    {
+     "q": "KPI versus KRI?",
+     "a": "KPI measures past performance against a target; KRI signals rising risk with action thresholds."
+    },
+    {
+     "q": "What proves a backup is useful?",
+     "a": "A successful test restore within RTO and RPO."
+    },
+    {
+     "q": "Better training metric than completion?",
+     "a": "Phishing report rate rising and click rate falling."
+    },
+    {
+     "q": "Classic audit test for account management?",
+     "a": "Sample leavers and check accounts were disabled against HR dates."
+    },
+    {
+     "q": "Which standard requires an ISMS management review?",
+     "a": "ISO/IEC 27001."
+    },
+    {
+     "q": "What makes a metric useful?",
+     "a": "Specific, measurable, trended and tied to a decision."
+    }
+   ],
+   "board": {
+    "title": "The quarterly security report",
+    "brief": "Your quarterly report to the executive committee currently shows: 1.2 million blocked attacks, 98% training completion, and 100% of backup jobs successful. The CFO asks whether the company is any safer than last quarter.",
+    "stages": [
+     {
+      "prompt": "Why can't the current report answer the CFO?",
+      "options": [
+       {
+        "text": "It shows activity, not whether risk has gone up or down",
+        "verdict": "best",
+        "feedback": "None of the figures connects to residual risk or a decision."
+       },
+       {
+        "text": "The numbers are not large enough to impress the committee",
+        "verdict": "wrong",
+        "feedback": "Bigger activity numbers do not show risk either."
+       },
+       {
+        "text": "It lacks charts and colour, so executives will not read it",
+        "verdict": "defensible",
+        "feedback": "Presentation matters, but the metrics themselves are the problem."
+       },
+       {
+        "text": "It should include more technical detail about each attack",
+        "verdict": "wrong",
+        "feedback": "Executives need risk and decisions, not attack detail."
+       }
+      ]
+     },
+     {
+      "prompt": "Which backup measure should replace '100% of jobs successful'?",
+      "options": [
+       {
+        "text": "The number of backup jobs run per day across the estate",
+        "verdict": "wrong",
+        "feedback": "Volume says nothing about recoverability."
+       },
+       {
+        "text": "Share of critical systems restored within RTO in tests",
+        "verdict": "best",
+        "feedback": "Directly measures the outcome that matters to the business."
+       },
+       {
+        "text": "Total terabytes of data backed up across all systems each month",
+        "verdict": "wrong",
+        "feedback": "Size is not recoverability; it says nothing about restores."
+       },
+       {
+        "text": "Percentage of systems covered by backup against the asset inventory",
+        "verdict": "defensible",
+        "feedback": "A good coverage KPI, but still does not prove restores work."
+       }
+      ]
+     },
+     {
+      "prompt": "Which indicator best warns the committee of rising risk?",
+      "options": [
+       {
+        "text": "Training completion percentage for the whole company",
+        "verdict": "wrong",
+        "feedback": "A performance measure of attendance, not a risk signal."
+       },
+       {
+        "text": "Number of firewall rules changed last quarter",
+        "verdict": "defensible",
+        "feedback": "Could flag change risk, but is not tied to a threshold or exposure."
+       },
+       {
+        "text": "Critical internet-facing vulnerabilities open over 14 days",
+        "verdict": "best",
+        "feedback": "A forward-looking KRI linked to exposure, with a trigger for action."
+       },
+       {
+        "text": "Total number of security tools deployed across the organisation",
+        "verdict": "wrong",
+        "feedback": "Tool count is not a risk indicator."
+       }
+      ]
+     }
+    ],
+    "debrief": "Report outcomes and risk, not activity. Measure recoverability by restores, behaviour by reporting rates, and warn with KRIs tied to thresholds."
+   }
+  },
+  {
+   "id": "6.4",
+   "title": "Analysing test and audit results and reporting",
+   "hook": "A finding nobody acts on is wasted money. Validate it, rate it by business risk, give it an owner and a date, and when it cannot be fixed, make the right person accept the risk on the record.",
+   "sections": [
+    {
+     "heading": "Analysing and reporting results",
+     "body": [
+      "Analysis turns raw results into findings: remove false positives, confirm impact, find root causes and patterns (the same missing patch on 200 servers is one process failure, not 200 findings), and rate risk in business terms (likelihood and impact on this organisation, not only CVSS). Reports are written for their audience: an executive summary with overall risk, key themes and decisions needed; detailed findings with evidence, risk rating, affected assets and recommended remediation for technical teams; and methodology and scope so readers know what was and was not tested.",
+      "Report distribution must be controlled: test reports are a map of your weaknesses and should be classified and shared on a need-to-know basis."
+     ]
+    },
+    {
+     "heading": "Remediation",
+     "topic": "Remediation",
+     "body": [
+      "Each finding gets an owner, a priority and a due date based on risk, tracked to closure in a register or ticketing system with escalation of overdue items. Fix root causes where possible (a patching process, a configuration baseline) rather than only the instance. Verify fixes by retesting; a finding is closed on evidence, not on a statement. Where a full fix takes time, apply compensating controls in the meantime."
+     ]
+    },
+    {
+     "heading": "Exception handling",
+     "topic": "Exception handling",
+     "body": [
+      "Some findings cannot be fixed on time: legacy systems, vendor dependencies, business constraints. An exception is a formal, documented decision to accept a deviation from policy or a known risk for a defined period. It should record the risk, the business reason, compensating controls, the residual risk, an expiry or review date, and approval by the risk owner with the authority to accept that level of risk, not by the IT team that wants the exception. Exceptions are tracked, reported and reviewed; permanent exceptions are a sign that policy or architecture needs to change."
+     ]
+    },
+    {
+     "heading": "Ethical (responsible) disclosure",
+     "topic": "Ethical (responsible) disclosure",
+     "body": [
+      "When a vulnerability is found in someone else's product or service, responsible (coordinated) disclosure means telling the vendor privately first, giving reasonable time to fix (commonly 90 days), then publishing details once a fix is available or the deadline passes. Full disclosure publishes immediately; non-disclosure never publishes. Organisations should publish a vulnerability disclosure policy and a security.txt file (RFC 9116) so researchers know how to report safely, may run bug bounty programmes, and should handle reports without threatening good-faith researchers. ISO/IEC 29147 covers vulnerability disclosure and ISO/IEC 30111 vulnerability handling."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "flow",
+    "title": "From finding to closure",
+    "caption": "Tap each step. Order challenge: put the steps in sequence.",
+    "ordered": true,
+    "steps": [
+     {
+      "label": "Validate",
+      "sub": "Remove false positives",
+      "detail": "Confirm the finding is real and in scope."
+     },
+     {
+      "label": "Rate risk",
+      "sub": "Business likelihood and impact",
+      "detail": "Context matters more than raw CVSS."
+     },
+     {
+      "label": "Assign owner and date",
+      "sub": "Accountable person",
+      "detail": "Priority and due date set by risk."
+     },
+     {
+      "label": "Remediate or except",
+      "sub": "Fix, compensate, or accept formally",
+      "detail": "Exceptions need risk owner approval and expiry."
+     },
+     {
+      "label": "Retest and close",
+      "sub": "Evidence of the fix",
+      "detail": "Closed on evidence; report trends to management."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "What goes in an executive summary versus detailed findings.",
+     "Who approves an exception.",
+     "Elements of a valid exception.",
+     "Responsible versus full disclosure.",
+     "Closing findings on evidence."
+    ],
+    "traps": [
+     {
+      "trap": "The IT manager can approve an exception for their own system.",
+      "truth": "The risk owner with authority for that level of risk approves, not the team that benefits."
+     },
+     {
+      "trap": "Exceptions can be open-ended if the system is legacy.",
+      "truth": "Exceptions need expiry or review dates and compensating controls."
+     },
+     {
+      "trap": "A finding is closed when the team says it is fixed.",
+      "truth": "Close on evidence from a retest."
+     },
+     {
+      "trap": "Responsible disclosure means never publishing.",
+      "truth": "It means private notice first, a reasonable fix period, then publication."
+     },
+     {
+      "trap": "Penetration test reports should be shared widely so everyone learns.",
+      "truth": "They map your weaknesses; classify and share on a need-to-know basis."
+     }
+    ],
+    "mindset": "Every finding ends in one of two places: fixed and proven, or accepted on the record by someone with the authority to accept it, for a limited time."
+   },
+   "memory": "Finding fate: Fix it (prove it) or Formally accept it (owner, reason, controls, expiry).",
+   "recall": [
+    {
+     "q": "Who approves a security exception?",
+     "a": "The risk owner with authority to accept that level of risk."
+    },
+    {
+     "q": "Name four elements of an exception record.",
+     "a": "Risk and reason, compensating controls, residual risk, expiry date and approver."
+    },
+    {
+     "q": "How is a finding closed?",
+     "a": "On evidence from retesting."
+    },
+    {
+     "q": "What is responsible disclosure?",
+     "a": "Private notice to the vendor, a reasonable fix period, then publication."
+    },
+    {
+     "q": "What does security.txt (RFC 9116) do?",
+     "a": "Tells researchers how to report vulnerabilities to an organisation."
+    },
+    {
+     "q": "What should an executive summary contain?",
+     "a": "Overall risk, key themes and the decisions needed."
+    }
+   ],
+   "board": {
+    "title": "The finding that will not close",
+    "brief": "A penetration test found that the branch back-office application runs on an unsupported database version with critical vulnerabilities. The supplier says an upgrade needs a new version of their software, due in nine months. The IT manager wants to mark the finding as accepted.",
+    "stages": [
+     {
+      "prompt": "Who should accept this risk?",
+      "options": [
+       {
+        "text": "The IT manager, as the system administrator",
+        "verdict": "wrong",
+        "feedback": "The person who wants the exception should not approve it, and may lack authority."
+       },
+       {
+        "text": "The business owner of the application, with authority for that level of risk",
+        "verdict": "best",
+        "feedback": "Risk acceptance sits with the accountable owner who bears the impact."
+       },
+       {
+        "text": "The penetration testing firm that found the issue",
+        "verdict": "wrong",
+        "feedback": "Testers report; they cannot accept your risk."
+       },
+       {
+        "text": "The CISO, on behalf of the whole organisation",
+        "verdict": "defensible",
+        "feedback": "The CISO advises and may approve within delegated limits, but the business owner should own it."
+       }
+      ]
+     },
+     {
+      "prompt": "What must the exception include?",
+      "options": [
+       {
+        "text": "Controls, residual risk, a nine-month expiry and owner sign-off",
+        "verdict": "best",
+        "feedback": "A complete, time-bound decision that can be tracked and reviewed."
+       },
+       {
+        "text": "A statement that the supplier, not the company, is responsible for the risk",
+        "verdict": "wrong",
+        "feedback": "Accountability for your data stays with you."
+       },
+       {
+        "text": "A note in the ticket saying the issue is known and accepted",
+        "verdict": "wrong",
+        "feedback": "No owner, controls or expiry: not a real risk decision."
+       },
+       {
+        "text": "A description of the vulnerability and the supplier's upgrade date",
+        "verdict": "defensible",
+        "feedback": "Useful context, but missing controls, residual risk and approval."
+       }
+      ]
+     },
+     {
+      "prompt": "Which compensating controls fit best while waiting?",
+      "options": [
+       {
+        "text": "None, because the exception has been formally approved by the owner",
+        "verdict": "wrong",
+        "feedback": "Approval does not reduce risk; controls do."
+       },
+       {
+        "text": "Isolate the database, restrict access to it, monitor it, test backups",
+        "verdict": "best",
+        "feedback": "Reduces reachability and improves detection and recovery while the flaw remains."
+       },
+       {
+        "text": "Ask staff to be careful when using the application",
+        "verdict": "wrong",
+        "feedback": "Users cannot mitigate a database vulnerability."
+       },
+       {
+        "text": "Run a vulnerability scan against it every week and report the results",
+        "verdict": "defensible",
+        "feedback": "Tracks the issue but does not reduce exposure."
+       }
+      ]
+     }
+    ],
+    "debrief": "Exceptions are risk decisions, not paperwork. The accountable owner approves, the record is time-bound, and compensating controls actually reduce exposure until the fix lands."
+   }
+  },
+  {
+   "id": "6.5",
+   "title": "Security audits",
+   "hook": "An audit gives an independent opinion against criteria. Know who performs it, who relies on it, what kind of report you get, and how location changes what can be examined.",
+   "sections": [
+    {
+     "heading": "Audit fundamentals",
+     "body": [
+      "An audit compares evidence against criteria (ISO/IEC 27001, PCI DSS, SOC trust services criteria, laws, contracts or internal policy) and reports an opinion. Auditors must be independent of what they audit, plan the audit (scope, criteria, sampling), gather sufficient and appropriate evidence (inspection, observation, inquiry, re-performance), and report findings with their significance. Management responds with action plans. Auditors do not design or operate the controls they audit.",
+      "SOC reports under the AICPA's SSAE 18 standard: SOC 1 covers controls relevant to financial reporting; SOC 2 covers the trust services criteria (security, availability, processing integrity, confidentiality, privacy) and is restricted to informed users; SOC 3 is a general-use summary of SOC 2. Type I reports on control design at a point in time; Type II reports on design and operating effectiveness over a period (usually six to twelve months) and gives much stronger assurance. ISAE 3402 is the international equivalent of SOC 1."
+     ]
+    },
+    {
+     "heading": "Internal",
+     "topic": "Internal",
+     "body": [
+      "Internal audits are performed by the organisation's internal audit function, which should report functionally to the board's audit committee to stay independent of management. They test whether controls operate as designed, prepare for external audits, and give the board assurance between external audits. ISO/IEC 27001 requires internal audits of the ISMS at planned intervals."
+     ]
+    },
+    {
+     "heading": "External",
+     "topic": "External",
+     "body": [
+      "External audits are performed by independent firms engaged by the organisation, often because law, regulators or shareholders require them: the financial statement audit (which includes IT general controls), certification audits for ISO/IEC 27001 by an accredited certification body, or a PCI DSS Report on Compliance by a Qualified Security Assessor. They carry the most weight with outside parties."
+     ]
+    },
+    {
+     "heading": "Third-party",
+     "topic": "Third-party",
+     "body": [
+      "Third-party audits examine a service organisation for the benefit of its customers, or are performed by one organisation on another, such as a customer auditing its supplier under a right-to-audit clause, or a regulator inspecting a licensed firm. Service providers commission SOC 2 Type II reports so they can satisfy many customers with one audit instead of hosting each customer's auditors. When relying on such a report, check its scope, period, exceptions noted, and complementary user entity controls (the controls you, the customer, must operate for the report's conclusions to hold)."
+     ]
+    },
+    {
+     "heading": "Location: on-premises, cloud, hybrid",
+     "topic": "Location: on-premises, cloud, hybrid",
+     "body": [
+      "On-premises audits can inspect facilities and systems directly. Cloud providers rarely allow individual customer audits of their data centres, so assurance comes from their attestations (SOC 2 Type II, ISO/IEC 27001, 27017 and 27018, CSA STAR, PCI DSS) and your own audit of your configuration and use. Hybrid audits must cover both plus the integration points. Consider data location, jurisdiction and the audit rights in the contract."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "matrix",
+    "title": "SOC reports at a glance",
+    "caption": "Test me hides the cells.",
+    "corner": "Report",
+    "cols": [
+     "Covers",
+     "Audience"
+    ],
+    "rows": [
+     {
+      "label": "SOC 1",
+      "cells": [
+       "Controls over financial reporting",
+       "Customers' auditors"
+      ],
+      "detail": "Supports customers' financial statement audits."
+     },
+     {
+      "label": "SOC 2",
+      "cells": [
+       "Security, availability, processing integrity, confidentiality, privacy",
+       "Informed users under NDA"
+      ],
+      "detail": "The usual supplier security report."
+     },
+     {
+      "label": "SOC 3",
+      "cells": [
+       "SOC 2 criteria, summary only",
+       "General public"
+      ],
+      "detail": "Marketing-friendly seal; little detail."
+     },
+     {
+      "label": "Type I",
+      "cells": [
+       "Design at a point in time",
+       "Weaker assurance"
+      ],
+      "detail": "Shows controls exist, not that they work over time."
+     },
+     {
+      "label": "Type II",
+      "cells": [
+       "Design and operating effectiveness over a period",
+       "Stronger assurance"
+      ],
+      "detail": "Usually six to twelve months of evidence."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "SOC 1 versus 2 versus 3; Type I versus Type II.",
+     "Independence of internal audit.",
+     "Complementary user entity controls.",
+     "Audit evidence types.",
+     "Cloud audit rights versus attestations."
+    ],
+    "traps": [
+     {
+      "trap": "A SOC 2 Type I report proves controls worked all year.",
+      "truth": "Type I covers design at a point in time. Type II covers operating effectiveness over a period."
+     },
+     {
+      "trap": "SOC 1 reports cover security controls generally.",
+      "truth": "SOC 1 covers controls relevant to financial reporting. SOC 2 covers security and the other trust criteria."
+     },
+     {
+      "trap": "A clean SOC 2 report means you have nothing to do.",
+      "truth": "Complementary user entity controls must be operated by you."
+     },
+     {
+      "trap": "Internal audit should report to the CIO.",
+      "truth": "It should report to the audit committee to stay independent of management."
+     }
+    ],
+    "mindset": "Ask what the opinion covers, for what period, against which criteria, and what it expects you to do. Read the exceptions and the user entity controls, not just the summary."
+   },
+   "memory": "SOC 1 = finance, SOC 2 = security detail, SOC 3 = public summary. Type I = snapshot, Type II = film.",
+   "recall": [
+    {
+     "q": "Which SOC report covers security, availability and confidentiality in detail?",
+     "a": "SOC 2."
+    },
+    {
+     "q": "Type I versus Type II?",
+     "a": "Type I: design at a point in time; Type II: design and operating effectiveness over a period."
+    },
+    {
+     "q": "Who is SOC 3 for?",
+     "a": "The general public."
+    },
+    {
+     "q": "What are complementary user entity controls?",
+     "a": "Controls the customer must operate for the service provider's report conclusions to hold."
+    },
+    {
+     "q": "Where should internal audit report?",
+     "a": "To the board's audit committee."
+    },
+    {
+     "q": "Name two audit evidence methods.",
+     "a": "Inspection and re-performance (also observation and inquiry)."
+    }
+   ],
+   "board": {
+    "title": "The payroll provider",
+    "brief": "Your company is selecting a cloud payroll provider. Procurement has two finalists. Provider A offers a SOC 3 report and an ISO/IEC 27001 certificate. Provider B offers a SOC 2 Type II report covering the last twelve months, with two exceptions noted.",
+    "stages": [
+     {
+      "prompt": "Which evidence gives stronger assurance about operating security controls?",
+      "options": [
+       {
+        "text": "Provider A, because its report has no exceptions",
+        "verdict": "wrong",
+        "feedback": "A SOC 3 is a summary and would not show the detail; no visible exceptions is not proof of none."
+       },
+       {
+        "text": "Provider B's SOC 2 Type II, tested over twelve months",
+        "verdict": "best",
+        "feedback": "Detailed testing over a period, with exceptions disclosed, is the stronger evidence."
+       },
+       {
+        "text": "They are equivalent, since both providers have been independently audited",
+        "verdict": "wrong",
+        "feedback": "The scope, detail and period of the assurance differ greatly."
+       },
+       {
+        "text": "Provider A, because ISO/IEC 27001 is an international standard",
+        "verdict": "defensible",
+        "feedback": "The certificate shows a managed ISMS, but not detailed control operation."
+       }
+      ]
+     },
+     {
+      "prompt": "What do you do about Provider B's two exceptions?",
+      "options": [
+       {
+        "text": "Assess the exceptions' impact and ask how they were fixed",
+        "verdict": "best",
+        "feedback": "Exceptions are information; judge their relevance and the remediation."
+       },
+       {
+        "text": "Reject Provider B outright because its report contains exceptions",
+        "verdict": "wrong",
+        "feedback": "Exceptions disclosed honestly can be minor and remediated."
+       },
+       {
+        "text": "Ignore them, since the overall opinion was positive",
+        "verdict": "wrong",
+        "feedback": "An exception may affect exactly the control you rely on."
+       },
+       {
+        "text": "Ask Provider A whether it has similar exceptions",
+        "verdict": "defensible",
+        "feedback": "A fair question, but does not address B's exceptions."
+       }
+      ]
+     },
+     {
+      "prompt": "The SOC 2 lists complementary user entity controls, including reviewing user access to the payroll system each quarter. What does this mean for you?",
+      "options": [
+       {
+        "text": "The provider will carry out the reviews for you",
+        "verdict": "wrong",
+        "feedback": "They are your controls; the provider assumes you perform them."
+       },
+       {
+        "text": "Nothing, since these are just recommendations",
+        "verdict": "wrong",
+        "feedback": "The report's conclusions depend on them."
+       },
+       {
+        "text": "You must operate and evidence them, or the assurance fails",
+        "verdict": "best",
+        "feedback": "Shared responsibility: the provider's controls assume yours are in place."
+       },
+       {
+        "text": "You should add them to the contract as obligations that the provider must carry out",
+        "verdict": "defensible",
+        "feedback": "Some may be negotiable, but most must be operated by you."
+       }
+      ]
+     }
+    ],
+    "debrief": "Prefer Type II detail over summaries, read the exceptions, and operate the complementary user entity controls. Supplier assurance is shared responsibility."
+   }
+  }
+ ]
+}

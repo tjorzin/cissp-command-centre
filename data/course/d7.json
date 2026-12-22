@@ -1,0 +1,3513 @@
+{
+ "domain": 7,
+ "overview": {
+  "summary": [
+   "Domain 7 is the operational heart of security: investigating incidents, logging and monitoring, configuration and change, the foundational operating principles, protecting resources, handling incidents, detective and preventive tools, patching, recovery and continuity, and the safety of people and premises. It is 13% of the 2024 outline and 12.8% in 2027, and has the most objectives of any domain.",
+   "Expect scenario questions that ask what to do first, or next: preserve evidence before analysis, contain before eradicating, protect life before property, test before deploying, and follow the approved plan rather than improvising.",
+   "The 2027 outline adds SOAR, DLP for egress, defence in depth, data states during incidents, DDoS scrubbing and MSSPs, EDR and XDR, immutable and encrypted backups, warm sites, communications prioritisation and DR metrics, and moves multiple processing sites and resilience from 7.11 into 7.10. It drops SLAs from 7.4, data at rest and in transit from 7.5, and the insider threat topic from 7.15."
+  ],
+  "mindset": "Operate by plan and by evidence. Protect people first, keep evidence intact, contain before you clean, change nothing without approval and a rollback, and recover in priority order set by the business.",
+  "map": {
+   "type": "hub",
+   "title": "Domain 7 at a glance",
+   "caption": "Tap each area.",
+   "centre": "Security operations",
+   "centreDetail": "Keeping the organisation running securely, every day, and recovering when things go wrong.",
+   "spokes": [
+    {
+     "label": "Investigate (7.1)",
+     "detail": "Evidence, forensics, artefacts and reporting."
+    },
+    {
+     "label": "Monitor (7.2)",
+     "detail": "IDPS, SIEM, SOAR, UEBA, threat intelligence, egress monitoring."
+    },
+    {
+     "label": "Configure and change (7.3, 7.8, 7.9)",
+     "detail": "Baselines, automation, patching and change control."
+    },
+    {
+     "label": "Operate by principle (7.4, 7.5)",
+     "detail": "Least privilege, separation of duties, PAM, media protection."
+    },
+    {
+     "label": "Respond (7.6, 7.7)",
+     "detail": "Incident management and detective and preventive tools."
+    },
+    {
+     "label": "Recover (7.10 to 7.13)",
+     "detail": "Backups, sites, DR processes, testing and business continuity."
+    },
+    {
+     "label": "Protect people and places (7.14, 7.15)",
+     "detail": "Physical security, travel, emergencies, duress and training."
+    }
+   ]
+  }
+ },
+ "modules": [
+  {
+   "id": "7.1",
+   "title": "Investigations",
+   "hook": "An investigation is only as good as its evidence. Collect it so a court, a regulator or a disciplinary panel will accept it: complete, unaltered, and with a chain of custody nobody can break.",
+   "sections": [
+    {
+     "heading": "Types of investigation",
+     "body": [
+      "Administrative (operational) investigations look at internal matters such as policy breaches and outages, with a low standard of proof. Criminal investigations are run by law enforcement and need proof beyond reasonable doubt. Civil investigations concern disputes between parties, decided on the balance of probabilities (preponderance of evidence). Regulatory investigations are run by or for regulators. Industry standards investigations check compliance with standards such as PCI DSS. Decide early which kind it may become: if criminal or civil action is possible, handle everything to the higher standard from the start, and involve legal counsel and HR."
+     ]
+    },
+    {
+     "heading": "Evidence collection and handling",
+     "topic": "Evidence collection and handling",
+     "body": [
+      "Evidence must be relevant, reliable (unaltered) and legally obtained to be admissible. Types: real (physical objects), documentary (records, logs), testimonial (witnesses), demonstrative (charts that explain). The best evidence rule prefers originals; for digital evidence, a verified bit-for-bit forensic image is accepted. Hearsay rules may limit second-hand evidence, though business records made in the normal course of business are usually admissible.",
+      "Collect in order of volatility, most volatile first: CPU registers and cache, memory (RAM), network state and running processes, temporary files, disk, remote logs, and archived media (RFC 3227). Use write blockers, hash images (SHA-256) before and after, work only on copies, and document every step. The chain of custody records who collected, handled, transferred and stored each item, when, where and why; gaps can make evidence inadmissible. Locard's exchange principle: every contact leaves a trace."
+     ]
+    },
+    {
+     "heading": "Reporting and documentation",
+     "topic": "Reporting and documentation",
+     "body": [
+      "Document throughout: notes made at the time, photographs of screens and scenes, timestamps with time zones, tools and versions used, hashes, and decisions with reasons. The final report states the scope, the facts found, the method, the evidence relied on, the conclusions and their limits, written so that a non-technical reader (a manager, judge or regulator) can follow it. Keep opinions separate from facts, and expect the report to be challenged."
+     ]
+    },
+    {
+     "heading": "Investigative techniques",
+     "topic": "Investigative techniques",
+     "body": [
+      "Techniques include interviews (by trained staff, with HR or legal present where needed; interrogation is for law enforcement), timeline analysis correlating logs from many sources, log and network traffic analysis, malware analysis (static and dynamic in a sandbox), open-source intelligence, and surveillance within legal limits. Motive, opportunity and means (MOM) help focus on likely suspects. Entrapment (inducing someone to commit a crime they would not otherwise commit) is unlawful; enticement (leaving an opportunity, such as a honeypot, for someone already intending harm) is generally acceptable."
+     ]
+    },
+    {
+     "heading": "Digital forensics tools, tactics and procedures",
+     "topic": "Digital forensics tools, tactics and procedures",
+     "body": [
+      "Forensic procedure: identify, preserve, collect, examine, analyse, present. Tools include write blockers, disk imaging tools, memory capture tools, forensic suites for file system and registry analysis, network capture tools, and mobile forensic kits. Use validated tools whose output can be reproduced. Live response captures volatile data from running systems before shutdown when memory matters (for example fileless malware or encryption keys); pulling the plug preserves disk state but loses memory. Cloud forensics depends on the provider's logs, snapshots and contract terms, so plan collection before an incident."
+     ]
+    },
+    {
+     "heading": "Artefacts",
+     "topic": "Artefacts: data, computer, network, mobile",
+     "body": [
+      "Data artefacts: files, metadata (timestamps, authors), deleted files, slack space, databases, email headers. Computer artefacts: memory, running processes, registry, event logs, prefetch files, browser history, user profiles, scheduled tasks. Network artefacts: firewall, proxy and DNS logs, NetFlow, packet captures, DHCP leases mapping IPs to devices. Mobile artefacts: call and message logs, app data, location history, cloud backups; mobile devices need isolation (Faraday bags) to prevent remote wiping and changes."
+     ]
+    }
+   ],
+   "diagrams": [
+    {
+     "type": "layers",
+     "title": "Order of volatility",
+     "caption": "Collect from the top down. Order challenge: most volatile first.",
+     "ordered": true,
+     "pyramid": false,
+     "layers": [
+      {
+       "label": "Registers and cache",
+       "sub": "Nanoseconds",
+       "detail": "Lost almost immediately; rarely captured outside specialist cases."
+      },
+      {
+       "label": "Memory (RAM)",
+       "sub": "Lost at power-off",
+       "detail": "Running processes, keys, fileless malware, network connections."
+      },
+      {
+       "label": "Network state and processes",
+       "sub": "Changes constantly",
+       "detail": "Open connections, ARP cache, routing tables, logged-on users."
+      },
+      {
+       "label": "Temporary files and swap",
+       "sub": "Overwritten in use",
+       "detail": "Page files and temporary data."
+      },
+      {
+       "label": "Disk",
+       "sub": "Persistent",
+       "detail": "Image with a write blocker and verify by hash."
+      },
+      {
+       "label": "Remote logs and monitoring",
+       "sub": "Rotated over time",
+       "detail": "SIEM, firewall and cloud logs, subject to retention."
+      },
+      {
+       "label": "Archives and backups",
+       "sub": "Least volatile",
+       "detail": "Backup media and archives."
+      }
+     ]
+    },
+    {
+     "type": "flow",
+     "title": "Forensic process",
+     "caption": "Order challenge: put the stages in sequence.",
+     "ordered": true,
+     "steps": [
+      {
+       "label": "Identify",
+       "detail": "Recognise the incident and the potential evidence sources."
+      },
+      {
+       "label": "Preserve",
+       "detail": "Stop changes: isolate, protect, start the chain of custody."
+      },
+      {
+       "label": "Collect",
+       "detail": "Acquire images and data in order of volatility, with hashes."
+      },
+      {
+       "label": "Examine",
+       "detail": "Extract relevant data from the copies with validated tools."
+      },
+      {
+       "label": "Analyse",
+       "detail": "Reconstruct events and draw conclusions from the evidence."
+      },
+      {
+       "label": "Present",
+       "detail": "Report clearly and defend the findings."
+      }
+     ]
+    }
+   ],
+   "examiner": {
+    "tests": [
+     "Types of investigation and their standards of proof.",
+     "Order of volatility.",
+     "Chain of custody and hashing.",
+     "Entrapment versus enticement.",
+     "When to capture live memory."
+    ],
+    "traps": [
+     {
+      "trap": "Analyse the original drive to save time.",
+      "truth": "Work only on verified copies; the original is preserved."
+     },
+     {
+      "trap": "Shut down a compromised server immediately to stop the attack.",
+      "truth": "Shutting down loses memory evidence. Isolate from the network and capture volatile data first, unless life or major harm is at stake."
+     },
+     {
+      "trap": "Collect the disk first because it holds the most data.",
+      "truth": "Collect the most volatile evidence first: memory before disk."
+     },
+     {
+      "trap": "Placing a honeypot is entrapment.",
+      "truth": "A honeypot is enticement; entrapment induces someone to commit a crime they did not intend."
+     },
+     {
+      "trap": "An internal investigation can ignore evidence rules.",
+      "truth": "It may become a legal matter; handle evidence to the higher standard from the start."
+     }
+    ],
+    "mindset": "Assume every investigation could end in court. Preserve first, collect in order of volatility, work on copies, and document everything."
+   },
+   "memory": "Volatility from fast to slow: Registers, RAM, Network, Temp, Disk, Logs, Archives. Forensics: I Prefer Coffee Every Afternoon, Promptly.",
+   "recall": [
+    {
+     "q": "Standard of proof in a civil case?",
+     "a": "The balance of probabilities (preponderance of evidence)."
+    },
+    {
+     "q": "What is collected first under the order of volatility?",
+     "a": "CPU registers and cache, then memory."
+    },
+    {
+     "q": "What does a chain of custody record?",
+     "a": "Who handled each item, when, where, why and how, from collection to court."
+    },
+    {
+     "q": "Why hash a forensic image?",
+     "a": "To prove it matches the original and has not changed."
+    },
+    {
+     "q": "Entrapment versus enticement?",
+     "a": "Entrapment induces a crime not otherwise intended (unlawful); enticement offers an opportunity to someone already intent (generally lawful)."
+    },
+    {
+     "q": "Why put a seized phone in a Faraday bag?",
+     "a": "To block signals and prevent remote wiping or changes."
+    },
+    {
+     "q": "What are the three requirements for admissible evidence?",
+     "a": "Relevant, reliable and legally obtained."
+    }
+   ],
+   "board": {
+    "title": "The cash office laptop",
+    "brief": "A cash office supervisor is suspected of altering banking records on a company laptop. The laptop is switched on and logged in at the supervisor's desk. HR wants the matter handled quickly and quietly, and may involve the police.",
+    "stages": [
+     {
+      "prompt": "What do you do with the laptop first?",
+      "options": [
+       {
+        "text": "Switch it off and lock it in a cupboard until the IT team has time to look at it",
+        "verdict": "wrong",
+        "feedback": "Loses volatile evidence and no chain of custody has been started."
+       },
+       {
+        "text": "Capture memory, image the disk with hashes, start custody",
+        "verdict": "best",
+        "feedback": "Preserves volatile and persistent evidence to a standard a court will accept."
+       },
+       {
+        "text": "Let the IT manager browse the files to see what was changed",
+        "verdict": "wrong",
+        "feedback": "Changes timestamps and taints the evidence."
+       },
+       {
+        "text": "Disconnect it from the network and leave it running",
+        "verdict": "defensible",
+        "feedback": "Stops remote tampering, but collection still needs to happen properly."
+       }
+      ]
+     },
+     {
+      "prompt": "HR wants to interview the supervisor today. What do you advise?",
+      "options": [
+       {
+        "text": "Interview them immediately and ask them to show you what they did",
+        "verdict": "wrong",
+        "feedback": "Risks tipping off the subject and compromising a possible criminal case."
+       },
+       {
+        "text": "Agree the approach with legal first and decide if police lead",
+        "verdict": "best",
+        "feedback": "Protects the case, the employee's rights and the organisation."
+       },
+       {
+        "text": "Wait for the police to decide everything, doing nothing in the meantime",
+        "verdict": "defensible",
+        "feedback": "Respects their role, but you still need to preserve evidence and protect systems now."
+       },
+       {
+        "text": "Offer the supervisor a deal to resign quietly in exchange for no further action being taken",
+        "verdict": "wrong",
+        "feedback": "May obstruct justice and ignores regulatory and insurance duties."
+       }
+      ]
+     },
+     {
+      "prompt": "The evidence will be handed to the police. What makes the hand-over defensible?",
+      "options": [
+       {
+        "text": "Signed custody records, matching hashes and notes",
+        "verdict": "best",
+        "feedback": "Proves the evidence is the same as collected and who held it at every point."
+       },
+       {
+        "text": "An email from the IT manager stating that nothing was changed",
+        "verdict": "wrong",
+        "feedback": "An assertion, not proof of integrity or custody."
+       },
+       {
+        "text": "Hand over the original laptop on its own, without making or keeping any copies",
+        "verdict": "defensible",
+        "feedback": "The original matters, but without custody records and hashes it can be challenged."
+       },
+       {
+        "text": "A summary report of conclusions without the underlying data",
+        "verdict": "wrong",
+        "feedback": "Conclusions without evidence and method cannot be tested."
+       }
+      ]
+     }
+    ],
+    "debrief": "Treat it as a potential court case from minute one: capture volatile data, image and hash, keep custody records, and coordinate with legal before anyone is interviewed."
+   }
+  },
+  {
+   "id": "7.2",
+   "title": "Logging and monitoring",
+   "hook": "You cannot respond to what you cannot see. Collect the right logs, keep them safe, correlate them, and tune detection until alerts mean something.",
+   "sections": [
+    {
+     "heading": "Intrusion detection and prevention (IDPS)",
+     "topic": "Intrusion detection and prevention (IDPS)",
+     "body": [
+      "An IDS detects and alerts; an IPS sits inline and can block. Network-based systems (NIDS, NIPS) inspect traffic; host-based systems (HIDS, HIPS) watch a host's files, logs and processes. Detection methods: signature-based (known patterns; accurate for known attacks, blind to new ones), anomaly or behaviour-based (deviation from a baseline; finds new attacks but produces more false positives), and stateful protocol analysis. Encrypted traffic limits network inspection, which is one reason host-based detection and EDR matter."
+     ]
+    },
+    {
+     "heading": "SIEM",
+     "topic": "SIEM",
+     "body": [
+      "A security information and event management system collects logs from many sources, normalises them, correlates events across sources (a failed VPN logon from abroad followed by a successful one and a mass download), alerts, supports investigation and retains logs for compliance. Its value depends on coverage of the right sources, accurate time, good use cases mapped to threats (for example MITRE ATT&CK), and analysts to act on alerts."
+     ]
+    },
+    {
+     "heading": "SOAR",
+     "topic": "SOAR",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "Security orchestration, automation and response (SOAR), named in 2027, connects security tools and runs playbooks automatically or with analyst approval: enrich an alert with threat intelligence, check the user and device, isolate a host through EDR, disable an account, open a ticket. It speeds response and makes it consistent, but bad automation can amplify mistakes, so playbooks need testing, approval steps for disruptive actions, and logging."
+     ]
+    },
+    {
+     "heading": "Continuous monitoring and tuning",
+     "topic": "Continuous monitoring and tuning",
+     "body": [
+      "Continuous monitoring keeps ongoing awareness of threats, vulnerabilities and control effectiveness (NIST SP 800-137). Tuning reduces false positives (alerts on benign activity, which cause alert fatigue) without creating false negatives (missed attacks, the more dangerous error). Tune by adding context, suppressing known-good patterns, adjusting thresholds and retiring noisy rules, and review regularly as the environment changes."
+     ]
+    },
+    {
+     "heading": "Egress monitoring",
+     "topic": "Egress monitoring",
+     "body": [
+      "Egress monitoring watches traffic leaving the organisation to detect data exfiltration and command-and-control: unusual volumes, uploads to personal cloud storage, traffic to newly registered or known-bad domains, DNS tunnelling, beaconing at regular intervals, and steganography. Proxies, DNS logs, firewalls and NetFlow are the main sources."
+     ]
+    },
+    {
+     "heading": "DLP for egress monitoring",
+     "topic": "DLP for egress monitoring",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "Data loss prevention, named for egress in 2027, inspects content leaving through email, web, cloud apps and endpoints (USB, print) for sensitive data such as card numbers, ID numbers or labelled documents, and can block, encrypt, quarantine or alert. It works best with data classification and labels, and needs tuning to avoid blocking business. Encrypted traffic needs TLS inspection or endpoint agents."
+     ]
+    },
+    {
+     "heading": "Log management",
+     "topic": "Log management",
+     "body": [
+      "Log management covers what to log (authentication, privilege use, access to sensitive data, changes, security tool events), synchronised time (NTP), central collection, protection from tampering (write-once storage, restricted access, hashing), retention to meet legal and investigative needs, and disposal. Logs may contain personal data, so they fall under privacy law. Attackers often clear logs, so forward them off the host quickly."
+     ]
+    },
+    {
+     "heading": "Threat intelligence",
+     "topic": "Threat intelligence: feeds, hunting",
+     "body": [
+      "Threat intelligence is evidence-based knowledge about threats that informs decisions. Levels: strategic (trends for leaders), operational (campaigns and actors), tactical (tactics, techniques and procedures) and technical (indicators of compromise such as hashes, IPs and domains). Feeds come from commercial providers, ISACs, government (national CERTs) and open sources, shared in formats such as STIX over TAXII. Indicators age quickly; TTPs last longer (the pyramid of pain).",
+      "Threat hunting is proactive: analysts form a hypothesis (an attacker may be using stolen service account credentials) and search for evidence that alerts have missed, then turn findings into new detections."
+     ]
+    },
+    {
+     "heading": "User and entity behaviour analytics (UEBA)",
+     "topic": "User and entity behaviour analytics (UEBA)",
+     "body": [
+      "UEBA baselines normal behaviour for users and entities (hosts, service accounts, applications) and flags deviations: logons at unusual times, access to unusual data, impossible travel, a service account logging on interactively. It is good at insider threats and compromised accounts, which signature rules miss, but needs time to learn and careful handling of privacy."
+     ]
+    }
+   ],
+   "diagrams": [
+    {
+     "type": "quadrant",
+     "title": "Detection outcomes",
+     "caption": "Tap each cell. False negatives are the dangerous ones.",
+     "x": "Alert raised?",
+     "y": "Attack real?",
+     "cells": [
+      {
+       "label": "False negative",
+       "sub": "Real attack, no alert",
+       "detail": "The most dangerous error: the attack goes unseen."
+      },
+      {
+       "label": "True positive",
+       "sub": "Real attack, alert",
+       "detail": "Detection working as intended."
+      },
+      {
+       "label": "True negative",
+       "sub": "No attack, no alert",
+       "detail": "Normal, quiet operation."
+      },
+      {
+       "label": "False positive",
+       "sub": "No attack, alert",
+       "detail": "Wastes analyst time and causes alert fatigue."
+      }
+     ]
+    },
+    {
+     "type": "hub",
+     "title": "Feeding detection",
+     "caption": "Tap each source.",
+     "centre": "SIEM",
+     "centreDetail": "Collects, correlates, alerts and retains. SOAR acts on its alerts.",
+     "spokes": [
+      {
+       "label": "Identity logs",
+       "detail": "Sign-ins, MFA, privilege changes."
+      },
+      {
+       "label": "Endpoint and EDR",
+       "detail": "Processes, files, isolation actions."
+      },
+      {
+       "label": "Network and IDPS",
+       "detail": "Firewall, proxy, DNS, NetFlow, IDS alerts."
+      },
+      {
+       "label": "Cloud and SaaS",
+       "detail": "Control-plane and application audit logs."
+      },
+      {
+       "label": "Threat intelligence",
+       "detail": "Indicators and TTPs that enrich and drive rules."
+      },
+      {
+       "label": "UEBA",
+       "detail": "Behaviour anomalies for users and entities."
+      }
+     ]
+    }
+   ],
+   "examiner": {
+    "tests": [
+     "IDS versus IPS; signature versus anomaly detection.",
+     "Why false negatives are worse than false positives.",
+     "SIEM correlation versus SOAR automation.",
+     "Egress signs of exfiltration and command-and-control.",
+     "Threat intelligence levels and hunting."
+    ],
+    "traps": [
+     {
+      "trap": "An IDS blocks attacks.",
+      "truth": "An IDS detects and alerts; an IPS sits inline and blocks."
+     },
+     {
+      "trap": "Anomaly detection has fewer false positives than signatures.",
+      "truth": "Anomaly detection usually produces more false positives, but can find new attacks."
+     },
+     {
+      "trap": "Tuning means turning off noisy rules.",
+      "truth": "Tuning reduces false positives without creating false negatives; disabling rules can blind you."
+     },
+     {
+      "trap": "Logs can stay on each server; the SIEM can fetch them later.",
+      "truth": "Attackers clear local logs. Forward them centrally and protect them."
+     },
+     {
+      "trap": "Threat hunting waits for an alert.",
+      "truth": "Hunting is proactive and hypothesis-driven, looking for what alerts missed."
+     }
+    ],
+    "mindset": "Collect what you need to answer the questions an investigator will ask, protect it, and tune detections so analysts trust them."
+   },
+   "memory": "IDS tells, IPS stops. False negative = fooled. Pyramid of pain: hashes are trivial to change, TTPs are hard.",
+   "recall": [
+    {
+     "q": "Difference between IDS and IPS?",
+     "a": "An IDS detects and alerts; an IPS is inline and can block."
+    },
+    {
+     "q": "Which detection method finds novel attacks?",
+     "a": "Anomaly or behaviour-based detection."
+    },
+    {
+     "q": "What does SOAR add to a SIEM?",
+     "a": "Orchestration and automated playbooks to respond."
+    },
+    {
+     "q": "Name two egress signs of compromise.",
+     "a": "Regular beaconing to an unusual domain and large uploads to personal cloud storage (also DNS tunnelling)."
+    },
+    {
+     "q": "What is threat hunting?",
+     "a": "Proactive, hypothesis-driven searching for threats that evaded detection."
+    },
+    {
+     "q": "What does UEBA detect well?",
+     "a": "Insider threats and compromised accounts acting abnormally."
+    },
+    {
+     "q": "Why is NTP important for logging?",
+     "a": "Correlation and evidence need accurate, consistent timestamps."
+    }
+   ],
+   "board": {
+    "title": "The drowning SOC",
+    "brief": "Your two-person security team receives about 4,000 SIEM alerts a day. Most are false positives, and a real ransomware precursor was missed last month because it was buried in the noise. Leadership asks whether to buy another tool.",
+    "stages": [
+     {
+      "prompt": "What is the core problem?",
+      "options": [
+       {
+        "text": "Untuned alert volume, so real signals are missed",
+        "verdict": "best",
+        "feedback": "Alert fatigue produced the false negative; more tools would add more noise."
+       },
+       {
+        "text": "The SIEM product is too old and needs to be replaced with a newer one",
+        "verdict": "wrong",
+        "feedback": "A new SIEM with the same rules would produce the same noise."
+       },
+       {
+        "text": "The team is simply too small to handle the number of alerts that the SIEM generates",
+        "verdict": "defensible",
+        "feedback": "Probably true, but more people triaging bad alerts is not efficient."
+       },
+       {
+        "text": "Attackers are using techniques that no product can possibly detect",
+        "verdict": "wrong",
+        "feedback": "The precursor was detected; it was missed in triage."
+       }
+      ]
+     },
+     {
+      "prompt": "Which change gives the fastest improvement?",
+      "options": [
+       {
+        "text": "Disable every rule that fired more than 100 times last week",
+        "verdict": "wrong",
+        "feedback": "Crude suppression can create new blind spots."
+       },
+       {
+        "text": "Tune the noisiest rules and prioritise by asset risk",
+        "verdict": "best",
+        "feedback": "Cuts noise where it is greatest and gets context to analysts faster."
+       },
+       {
+        "text": "Buy a UEBA product and connect it to the SIEM before the end of this quarter",
+        "verdict": "defensible",
+        "feedback": "Useful later, but adds a new source before the basics are fixed."
+       },
+       {
+        "text": "Ask analysts to work weekends until the backlog is cleared",
+        "verdict": "wrong",
+        "feedback": "Unsustainable and does not fix the cause."
+       }
+      ]
+     },
+     {
+      "prompt": "Leadership wants 24/7 coverage but cannot hire. What do you propose?",
+      "options": [
+       {
+        "text": "A managed detection and response service with SLAs",
+        "verdict": "best",
+        "feedback": "Buys round-the-clock coverage with defined responsibilities."
+       },
+       {
+        "text": "Accept that nights and weekends will not be monitored and record it as a risk decision",
+        "verdict": "defensible",
+        "feedback": "Possible as a recorded risk decision, but ransomware often strikes out of hours."
+       },
+       {
+        "text": "Email all alerts to the IT team's shared mailbox after hours",
+        "verdict": "wrong",
+        "feedback": "Nobody owns them; alerts will be missed."
+       },
+       {
+        "text": "Configure the SIEM to shut down servers automatically on any alert",
+        "verdict": "wrong",
+        "feedback": "Automated disruption on noisy alerts would cause outages."
+       }
+      ]
+     }
+    ],
+    "debrief": "More alerts are not more security. Tune and prioritise first, automate enrichment, and buy coverage you cannot staff with clear responsibilities."
+   }
+  },
+  {
+   "id": "7.3",
+   "title": "Configuration management",
+   "hook": "Every secure system starts from a known-good configuration and stays there. Provision from it, measure drift against it, and let automation keep thousands of systems consistent.",
+   "sections": [
+    {
+     "heading": "Provisioning",
+     "topic": "Provisioning",
+     "body": [
+      "Provisioning builds and deploys systems: servers, endpoints, network devices, cloud resources. Secure provisioning uses approved images or templates, hardened from the start, applies patches before connecting to production networks, enrols devices in management and monitoring, records them in the asset inventory and configuration management database (CMDB), and assigns owners. Unprovisioned or shadow systems built outside the process are common weak points."
+     ]
+    },
+    {
+     "heading": "Baselining",
+     "topic": "Baselining",
+     "body": [
+      "A baseline is the approved, documented configuration for a type of system, based on standards such as CIS Benchmarks, vendor guides or DISA STIGs and adapted to the organisation. It covers services, accounts, ports, permissions, logging and security settings. Changes to the baseline go through change management, and systems are scanned for drift (configuration that has moved from the baseline). Baselines also give a known-good reference for incident response: what changed?"
+     ]
+    },
+    {
+     "heading": "Automation",
+     "topic": "Automation",
+     "body": [
+      "Automation applies configuration consistently at scale: configuration management tools and group policy, infrastructure as code (templates kept in version control, reviewed and tested like software), and policy as code that blocks non-compliant deployments. Immutable infrastructure replaces systems from a new image rather than changing them in place. Benefits: consistency, speed and an audit trail. Risks: a bad change spreads everywhere at once, and the automation platform and its credentials become critical assets."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "cycle",
+    "title": "Configuration lifecycle",
+    "caption": "Order challenge: go round from defining the baseline.",
+    "ordered": true,
+    "centre": "CMDB",
+    "centreDetail": "The record of each item, its owner, baseline and relationships.",
+    "steps": [
+     {
+      "label": "Define baseline",
+      "detail": "Approved, hardened configuration for each system type."
+     },
+     {
+      "label": "Provision",
+      "detail": "Build from the baseline image or template."
+     },
+     {
+      "label": "Monitor drift",
+      "detail": "Scan regularly for deviations from the baseline."
+     },
+     {
+      "label": "Remediate",
+      "detail": "Return drifted systems to the baseline or approve the change."
+     },
+     {
+      "label": "Update baseline",
+      "detail": "Approved changes and new guidance update the standard."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "What a baseline is and where it comes from.",
+     "Detecting and handling drift.",
+     "Infrastructure as code benefits and risks.",
+     "Linking configuration to change management and the CMDB."
+    ],
+    "traps": [
+     {
+      "trap": "Baselines are set once at build time.",
+      "truth": "Baselines are maintained and systems are checked against them continuously."
+     },
+     {
+      "trap": "Automation removes the need for change control.",
+      "truth": "Automated changes still need review, testing and approval; they spread faster."
+     },
+     {
+      "trap": "Drift should always be reversed immediately.",
+      "truth": "Investigate first: drift may be an approved change, an error or an attacker."
+     },
+     {
+      "trap": "A CMDB is just an asset list.",
+      "truth": "It records configuration items, their settings, owners and relationships."
+     }
+    ],
+    "mindset": "Know what good looks like, build to it, detect when reality moves away from it, and treat unexplained drift as a possible incident."
+   },
+   "memory": "Baseline = known good. Drift = departure. IaC = config you can review like code.",
+   "recall": [
+    {
+     "q": "What is a security baseline?",
+     "a": "The approved, documented minimum configuration for a type of system."
+    },
+    {
+     "q": "Name two sources for baselines.",
+     "a": "CIS Benchmarks and vendor guides (also DISA STIGs)."
+    },
+    {
+     "q": "What is configuration drift?",
+     "a": "A system's configuration moving away from its baseline."
+    },
+    {
+     "q": "What is immutable infrastructure?",
+     "a": "Replacing systems from new images rather than changing them in place."
+    },
+    {
+     "q": "Main risk of configuration automation?",
+     "a": "A bad change spreads everywhere at once; the platform becomes a critical asset."
+    }
+   ],
+   "board": {
+    "title": "The 400 branch servers",
+    "brief": "Your company has about 400 branch servers built by hand over ten years by different engineers. An audit found inconsistent settings, local admin accounts with old passwords, and SMBv1 enabled on many.",
+    "stages": [
+     {
+      "prompt": "What do you establish first?",
+      "options": [
+       {
+        "text": "Agree a hardened baseline and measure every server against it",
+        "verdict": "best",
+        "feedback": "You cannot fix drift without a defined standard and a measured gap."
+       },
+       {
+        "text": "Rebuild all 400 servers this month",
+        "verdict": "wrong",
+        "feedback": "Disruptive and risky without a baseline or plan."
+       },
+       {
+        "text": "Disable SMBv1 everywhere by group policy tonight, without testing it on any branch first",
+        "verdict": "defensible",
+        "feedback": "The right goal, but untested changes can break branch applications."
+       },
+       {
+        "text": "Ask each engineer to document the servers they built over the years",
+        "verdict": "wrong",
+        "feedback": "Slow, incomplete and unverifiable."
+       }
+      ]
+     },
+     {
+      "prompt": "How do you keep the servers consistent after remediation?",
+      "options": [
+       {
+        "text": "Annual manual checks by the infrastructure team",
+        "verdict": "wrong",
+        "feedback": "Too infrequent and too manual for 400 servers."
+       },
+       {
+        "text": "Automated configuration management and drift reports",
+        "verdict": "best",
+        "feedback": "Applies the baseline continuously and reports drift for investigation."
+       },
+       {
+        "text": "Lock down the servers so that no changes can ever be made to them",
+        "verdict": "wrong",
+        "feedback": "Prevents patching and legitimate change."
+       },
+       {
+        "text": "Document the baseline in a policy and remind engineers to follow it",
+        "verdict": "defensible",
+        "feedback": "Necessary but not sufficient; nothing enforces or measures it."
+       }
+      ]
+     },
+     {
+      "prompt": "The drift report shows a new local admin account on one server, not in any change record. What do you do?",
+      "options": [
+       {
+        "text": "Delete it automatically as drift, and move on",
+        "verdict": "wrong",
+        "feedback": "Destroys evidence of a possible intrusion."
+       },
+       {
+        "text": "Add it to the baseline because it might be needed by an application on that server",
+        "verdict": "wrong",
+        "feedback": "Legitimises an unexplained privileged account."
+       },
+       {
+        "text": "Treat it as a possible incident and investigate first",
+        "verdict": "best",
+        "feedback": "Unexplained privileged changes can be attacker persistence."
+       },
+       {
+        "text": "Email the branch to ask who created it",
+        "verdict": "defensible",
+        "feedback": "May help, but preserve evidence and investigate properly first."
+       }
+      ]
+     }
+    ],
+    "debrief": "Define the baseline, measure against it, enforce it with automation, and treat unexplained drift, especially in privileged accounts, as a potential incident."
+   }
+  },
+  {
+   "id": "7.4",
+   "title": "Foundational security operations concepts",
+   "hook": "A handful of principles run through all of security operations: give the least access needed, split critical tasks, control privileged accounts tightly, rotate people, and layer defences.",
+   "sections": [
+    {
+     "heading": "Need-to-know and least privilege",
+     "topic": "Need-to-know and least privilege",
+     "body": [
+      "Least privilege grants only the rights needed to perform a job, for the time needed. Need to know restricts access to the specific information required, even among people with the right clearance or role. Together they limit both accidents and the blast radius of compromise. Aggregation (collecting many low-value items into something sensitive) and privilege creep work against them, so reviews are needed."
+     ]
+    },
+    {
+     "heading": "Separation of duties and responsibilities",
+     "topic": "Separation of duties and responsibilities",
+     "body": [
+      "Separation of duties splits a critical task so no single person can complete it alone, preventing fraud and error: the person who creates a supplier cannot approve payments to it; the developer cannot deploy their own code to production. Defeating it requires collusion, which is less likely. Related controls: dual control (two people act together, such as two keys for a vault) and two-person integrity. In small teams where separation is impractical, compensate with monitoring and independent review."
+     ]
+    },
+    {
+     "heading": "Privileged account management",
+     "topic": "Privileged account management",
+     "body": [
+      "Privileged accounts (domain and cloud administrators, root, database administrators, service accounts with high rights) are the main target of attackers. Manage them with an inventory, separate admin accounts, MFA, a privileged access management platform that vaults credentials, rotates them and records sessions, just-in-time elevation, privileged access workstations, and monitoring of every privileged action. Emergency break-glass accounts need extra controls and alerts on use."
+     ]
+    },
+    {
+     "heading": "Job rotation",
+     "topic": "Job rotation",
+     "body": [
+      "Job rotation moves people between roles periodically. It reduces the risk of long-running fraud (a successor may spot irregularities), builds cross-training and resilience, and reduces key-person dependency. Mandatory vacations serve a similar detective purpose: while someone is away, others do their work and may uncover hidden activity."
+     ]
+    },
+    {
+     "heading": "Service-level agreements",
+     "topic": "Service-level agreements",
+     "tags": [
+      "2024"
+     ],
+     "body": [
+      "An SLA is a contract or agreement defining the service level a provider commits to: availability, response and resolution times, support hours, and penalties or service credits if missed. Operational level agreements (OLAs) are internal agreements between teams that support the SLA. Security matters in SLAs: incident notification times, patching timelines, backup and recovery commitments, and the right to audit. Monitor achievement against the SLA, not just the contract wording. This topic is named in 2024 and dropped from 7.4 in 2027."
+     ]
+    },
+    {
+     "heading": "Defence in depth",
+     "topic": "Defence in depth",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "Defence in depth, named in 7.4 in 2027, layers independent controls so that the failure of one does not expose the asset: administrative, technical and physical controls, across identity, endpoint, network, application and data, with preventive, detective and corrective functions. The layers should fail independently; five controls that all rely on the same directory or the same admin account are one layer, not five."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "hub",
+    "title": "Operating principles",
+    "caption": "Tap each principle.",
+    "centre": "Secure operations",
+    "centreDetail": "Principles that limit damage from error, fraud and compromise.",
+    "spokes": [
+     {
+      "label": "Least privilege",
+      "detail": "Only the rights needed, only for as long as needed."
+     },
+     {
+      "label": "Need to know",
+      "detail": "Only the information required for the task."
+     },
+     {
+      "label": "Separation of duties",
+      "detail": "No one person completes a critical task alone."
+     },
+     {
+      "label": "Privileged account management",
+      "detail": "Vault, rotate, record and elevate just in time."
+     },
+     {
+      "label": "Job rotation and vacations",
+      "detail": "Detects fraud and builds resilience."
+     },
+     {
+      "label": "Defence in depth",
+      "detail": "Independent layers of control."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "Least privilege versus need to know.",
+     "Separation of duties versus dual control.",
+     "Purpose of job rotation and mandatory vacations.",
+     "PAM controls.",
+     "Defence in depth that is truly independent (2027)."
+    ],
+    "traps": [
+     {
+      "trap": "Separation of duties and dual control are the same.",
+      "truth": "Separation splits a process between people; dual control requires two people to act together at the same step."
+     },
+     {
+      "trap": "Job rotation is mainly for career development.",
+      "truth": "In security it detects fraud and reduces key-person dependency."
+     },
+     {
+      "trap": "Senior administrators can keep permanent domain admin rights for convenience.",
+      "truth": "Standing privilege should be minimised with JIT elevation and separate admin accounts."
+     },
+     {
+      "trap": "Need to know is satisfied by having the right clearance.",
+      "truth": "Clearance allows access in principle; need to know limits it to what the task requires."
+     }
+    ],
+    "mindset": "Assume people make mistakes and some act badly. Design operations so that no single person or control can cause serious harm unnoticed."
+   },
+   "memory": "Separation = split the steps. Dual control = two hands on one step. Rotation and vacation = fresh eyes find fraud.",
+   "recall": [
+    {
+     "q": "What does separation of duties prevent?",
+     "a": "One person completing a critical task alone, reducing fraud and error."
+    },
+    {
+     "q": "What defeats separation of duties?",
+     "a": "Collusion."
+    },
+    {
+     "q": "Purpose of mandatory vacations?",
+     "a": "Detect fraud while others perform the absent person's work."
+    },
+    {
+     "q": "Least privilege versus need to know?",
+     "a": "Least privilege limits rights; need to know limits information access to what the task requires."
+    },
+    {
+     "q": "What does a PAM platform do?",
+     "a": "Vaults and rotates privileged credentials, controls elevation and records sessions."
+    },
+    {
+     "q": "What is an OLA?",
+     "a": "An internal operational level agreement between teams supporting an SLA."
+    }
+   ],
+   "board": {
+    "title": "The payments clerk",
+    "brief": "In a small finance team, one clerk sets up new suppliers, enters invoices and releases payment runs. She has not taken leave in three years. An anomaly shows payments to a supplier with no purchase orders.",
+    "stages": [
+     {
+      "prompt": "Which control failure made this possible?",
+      "options": [
+       {
+        "text": "No separation between supplier set-up and payment",
+        "verdict": "best",
+        "feedback": "One person controlled the whole cycle, so fraud needed no collusion."
+       },
+       {
+        "text": "The finance system's passwords were not complex enough",
+        "verdict": "wrong",
+        "feedback": "The clerk used her own legitimate access."
+       },
+       {
+        "text": "Lack of mandatory vacations: she had not taken any leave in three years",
+        "verdict": "defensible",
+        "feedback": "A detective gap, but the root issue is that one person controlled every step."
+       },
+       {
+        "text": "No antivirus on the finance PCs in the team",
+        "verdict": "wrong",
+        "feedback": "Irrelevant to an insider abusing legitimate access."
+       }
+      ]
+     },
+     {
+      "prompt": "The team is too small to fully separate every duty. What do you recommend?",
+      "options": [
+       {
+        "text": "Accept the risk because the team is small and trusted",
+        "verdict": "wrong",
+        "feedback": "Ignores a fraud path that has already been used once."
+       },
+       {
+        "text": "Split supplier set-up from payments; add independent review",
+        "verdict": "best",
+        "feedback": "Separates the key step and compensates with independent oversight where separation is impossible."
+       },
+       {
+        "text": "Hire three more clerks so that every finance task can be fully separated between different people",
+        "verdict": "defensible",
+        "feedback": "Effective but costly; compensating controls achieve much of it cheaply."
+       },
+       {
+        "text": "Install CCTV in the finance office to watch the clerks",
+        "verdict": "wrong",
+        "feedback": "Cameras do not show what is entered into the system."
+       }
+      ]
+     },
+     {
+      "prompt": "What detective control would most likely have found this sooner?",
+      "options": [
+       {
+        "text": "Mandatory leave, with others covering the role",
+        "verdict": "best",
+        "feedback": "Someone else doing the work would likely notice payments without purchase orders."
+       },
+       {
+        "text": "Annual security awareness training for the finance team",
+        "verdict": "wrong",
+        "feedback": "Training does not detect deliberate fraud."
+       },
+       {
+        "text": "A stronger firewall at the internet edge",
+        "verdict": "wrong",
+        "feedback": "The activity never crossed the perimeter."
+       },
+       {
+        "text": "An exception report of payments without purchase orders, reviewed monthly",
+        "verdict": "defensible",
+        "feedback": "Good detection too, but only if reviewed by someone independent."
+       }
+      ]
+     }
+    ],
+    "debrief": "Separate the steps that matter, compensate with independent review where you cannot, and use leave and rotation to bring fresh eyes to sensitive roles."
+   }
+  },
+  {
+   "id": "7.5",
+   "title": "Resource protection",
+   "hook": "Media carries data out of the building, into storage and eventually into the bin. Track it, protect it on the way, and destroy it so nothing can be recovered.",
+   "sections": [
+    {
+     "heading": "Media management",
+     "topic": "Media management",
+     "body": [
+      "Media includes disks, tapes, USB drives, phones, paper and cloud storage. Media management covers labelling by classification, inventory and tracking (who has it, where it is), secure storage with environmental controls, controlled check-in and check-out (often by a media librarian), secure transport with sealed containers and trusted couriers, and restrictions on removable media (blocked, allowed only encrypted, or allowed only approved devices). Media should be handled at the level of the most sensitive data it holds."
+     ]
+    },
+    {
+     "heading": "Media protection: archiving, encryption, disposal and reuse",
+     "topic": "Media protection: archiving, encryption, disposal and reuse",
+     "body": [
+      "Archiving keeps data for its retention period in a readable form: migrate formats and media before they become obsolete, and keep the keys and software needed to read encrypted archives. Encryption protects media if lost or stolen; full-disk and removable-media encryption with keys managed centrally.",
+      "Disposal and reuse follow NIST SP 800-88 (Revision 2, 2025): clear (logical overwriting, protects against simple recovery, suitable for reuse inside the organisation), purge (cryptographic erase, block erase or degaussing for magnetic media, protects against laboratory recovery, for reuse outside or for sensitive data) and destroy (shredding, disintegration, incineration, when media will not be reused or is damaged). Degaussing does not work on SSDs or flash. Overwriting SSDs is unreliable because of wear levelling, so use built-in sanitise commands or cryptographic erase. Keep certificates of sanitisation and verify a sample. Data remanence is the residual data left after incomplete erasure."
+     ]
+    },
+    {
+     "heading": "Data at rest and in transit",
+     "topic": "Data at rest and in transit",
+     "tags": [
+      "2024"
+     ],
+     "body": [
+      "Data at rest (on disks, in databases, on backups) is protected by encryption (full-disk, database transparent encryption, file-level), access controls and physical security. Data in transit is protected by encryption in the channel (TLS, IPsec, SSH) and integrity checks. Data in use (in memory, being processed) is harder to protect; confidential computing and secure enclaves address it. This topic is named in 7.5 in the 2024 outline and moves to data states elsewhere in 2027."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "layers",
+    "title": "NIST SP 800-88 sanitisation levels",
+    "caption": "Tap each level. Order challenge: from least to most thorough.",
+    "ordered": true,
+    "pyramid": false,
+    "layers": [
+     {
+      "label": "Clear",
+      "sub": "Logical overwrite",
+      "detail": "Defeats simple recovery tools. Reuse within the organisation.",
+      "example": "Overwrite a hard disk before reissuing it to another employee."
+     },
+     {
+      "label": "Purge",
+      "sub": "Crypto erase, block erase, degauss",
+      "detail": "Defeats laboratory recovery. For sensitive data or reuse outside.",
+      "example": "Cryptographic erase of a self-encrypting SSD before resale."
+     },
+     {
+      "label": "Destroy",
+      "sub": "Shred, disintegrate, incinerate",
+      "detail": "Media cannot be reused. For the most sensitive data or failed media.",
+      "example": "Shredding failed drives from a card data server."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "Clear versus purge versus destroy.",
+     "Why degaussing fails on SSDs.",
+     "Media handling by classification.",
+     "Archiving: format and key availability.",
+     "Data states and their protections."
+    ],
+    "traps": [
+     {
+      "trap": "Degaussing sanitises SSDs.",
+      "truth": "Degaussing works only on magnetic media. Use sanitise commands, cryptographic erase or destruction for SSDs."
+     },
+     {
+      "trap": "Formatting a disk removes the data.",
+      "truth": "Formatting leaves recoverable data (remanence). Use clear, purge or destroy."
+     },
+     {
+      "trap": "Encrypted archives are safe if the keys are deleted at the end of the project.",
+      "truth": "Without keys the archive is unreadable; keep keys for the retention period."
+     },
+     {
+      "trap": "Media can be labelled by the least sensitive data on it.",
+      "truth": "Handle media at the level of the most sensitive data it contains."
+     }
+    ],
+    "mindset": "Know where every piece of media is, protect it according to its most sensitive content, and sanitise to a level that matches who gets it next."
+   },
+   "memory": "Clear = Casual attacker. Purge = Professional lab. Destroy = Done for good. Magnets don't wipe flash.",
+   "recall": [
+    {
+     "q": "Three NIST SP 800-88 sanitisation categories?",
+     "a": "Clear, purge and destroy."
+    },
+    {
+     "q": "Which method suits reuse inside the organisation?",
+     "a": "Clear."
+    },
+    {
+     "q": "Why not degauss an SSD?",
+     "a": "SSDs store data in flash, not magnetically; degaussing does not erase them."
+    },
+    {
+     "q": "What is data remanence?",
+     "a": "Residual data left on media after incomplete erasure."
+    },
+    {
+     "q": "What must you keep to read encrypted archives?",
+     "a": "The keys (and software) for the whole retention period."
+    },
+    {
+     "q": "At what level should media be handled?",
+     "a": "The classification of the most sensitive data it holds."
+    }
+   ],
+   "board": {
+    "title": "The laptop refresh",
+    "brief": "Your company is replacing 600 laptops with SSDs. A reseller offers to buy the old ones and says it will 'format them'. Some belonged to finance and HR. Disks are encrypted with BitLocker.",
+    "stages": [
+     {
+      "prompt": "Is the reseller's formatting acceptable?",
+      "options": [
+       {
+        "text": "No; formatting leaves the data recoverable",
+        "verdict": "best",
+        "feedback": "Formatting removes file tables, not data; you need a recognised method."
+       },
+       {
+        "text": "Yes, because the disks were already encrypted with BitLocker throughout their life",
+        "verdict": "defensible",
+        "feedback": "Encryption helps, but you need assurance the keys are gone and evidence of it."
+       },
+       {
+        "text": "Yes, if the reseller signs a confidentiality agreement",
+        "verdict": "wrong",
+        "feedback": "A contract does not remove data from the disks."
+       },
+       {
+        "text": "Only for laptops that did not belong to finance or HR",
+        "verdict": "wrong",
+        "feedback": "Any laptop may hold sensitive data; the method is the problem."
+       }
+      ]
+     },
+     {
+      "prompt": "Which method fits SSD laptops leaving the organisation?",
+      "options": [
+       {
+        "text": "Degauss each drive",
+        "verdict": "wrong",
+        "feedback": "Degaussing does not work on flash storage."
+       },
+       {
+        "text": "Overwrite each drive three times with random data using a disk wiping tool",
+        "verdict": "defensible",
+        "feedback": "Better than formatting, but wear levelling makes overwriting SSDs unreliable."
+       },
+       {
+        "text": "Purge by cryptographic erase or sanitise command",
+        "verdict": "best",
+        "feedback": "The right purge methods for SSDs before they leave your control."
+       },
+       {
+        "text": "Delete the user profiles and empty the recycle bin",
+        "verdict": "wrong",
+        "feedback": "Deleted files and profiles remain recoverable from the disk."
+       }
+      ]
+     },
+     {
+      "prompt": "What evidence should you keep?",
+      "options": [
+       {
+        "text": "Per-device certificates with method and date, sample-checked",
+        "verdict": "best",
+        "feedback": "Proves each device was sanitised and lets you verify the process."
+       },
+       {
+        "text": "The reseller's invoice for the laptops",
+        "verdict": "wrong",
+        "feedback": "Shows a sale, not sanitisation."
+       },
+       {
+        "text": "Nothing, once the laptops have left the building",
+        "verdict": "wrong",
+        "feedback": "You stay accountable for the data and may need to prove disposal."
+       },
+       {
+        "text": "A single letter from the reseller confirming that the whole batch was wiped properly",
+        "verdict": "defensible",
+        "feedback": "Some evidence, but not per device and not verified."
+       }
+      ]
+     }
+    ],
+    "debrief": "Formatting is not sanitisation. Purge SSDs with cryptographic erase or sanitise commands, and keep per-device certificates with sample verification."
+   }
+  },
+  {
+   "id": "7.6",
+   "title": "Incident management",
+   "hook": "An incident is a race between the attacker's next move and yours. A practised process wins it: detect, respond, mitigate, report, recover, remediate, learn.",
+   "sections": [
+    {
+     "heading": "Events, incidents and the process",
+     "body": [
+      "An event is any observable occurrence; an incident is an event that harms or threatens confidentiality, integrity or availability, or breaks policy. Incident management needs preparation before anything happens: a policy and plan, an incident response team with defined roles (including legal, HR, communications and management), playbooks, contact lists, tools, logging, and exercises. NIST SP 800-61 Revision 3 (2025) aligns incident response with the CSF 2.0 functions; the CISSP outline uses the steps detection, response, mitigation, reporting, recovery, remediation and lessons learned."
+     ]
+    },
+    {
+     "heading": "Detection",
+     "topic": "Detection",
+     "body": [
+      "Detection identifies that an incident may be happening, from alerts (SIEM, EDR, IDS), user reports, third parties (a customer, a bank, law enforcement) or threat hunting. Triage confirms whether it is real, classifies its type and severity, and decides who must be involved. Record the time of detection: it starts regulatory clocks such as notification deadlines."
+     ]
+    },
+    {
+     "heading": "Response",
+     "topic": "Response",
+     "body": [
+      "Response activates the team and the plan: assign an incident lead, open an incident record, start evidence preservation, and communicate through agreed (out-of-band if needed) channels. Decisions are made by the people with authority, and every action is logged with time and reason."
+     ]
+    },
+    {
+     "heading": "Mitigation",
+     "topic": "Mitigation",
+     "body": [
+      "Mitigation is containment: limit the damage and stop the spread, for example isolating hosts, disabling compromised accounts, blocking indicators, or segmenting networks. Short-term containment acts fast; long-term containment keeps the business running while a full fix is prepared. Contain before eradicating, and consider evidence: wiping a host too early destroys it, and alerting the attacker may cause them to destroy data or escalate."
+     ]
+    },
+    {
+     "heading": "Reporting",
+     "topic": "Reporting",
+     "body": [
+      "Report internally to management and the board as the plan requires, and externally where law, contracts or regulators demand: data protection authorities (GDPR requires notification within 72 hours of becoming aware of a reportable personal data breach), affected individuals, card brands and acquirers for payment data, insurers, and law enforcement where appropriate. Legal counsel should guide external reporting and wording."
+     ]
+    },
+    {
+     "heading": "Data states during incidents",
+     "topic": "Data states during incidents",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "The 2027 outline adds data states during incidents. Responders must consider data at rest (files and databases that may have been read, encrypted or altered), in transit (data that may have been intercepted or exfiltrated over the network) and in use (secrets, keys and credentials in memory that may have been captured). Each state affects evidence collection (memory capture for data in use, network logs for data in transit), impact assessment (was personal data actually taken?) and notification decisions."
+     ]
+    },
+    {
+     "heading": "Recovery",
+     "topic": "Recovery",
+     "body": [
+      "Recovery restores systems and services to normal operation: rebuild from known-good images, restore clean data from backups taken before the compromise, reset credentials, return systems to production in priority order, and monitor closely for signs that the attacker is back. Confirm with business owners that services work before closing."
+     ]
+    },
+    {
+     "heading": "Remediation",
+     "topic": "Remediation",
+     "body": [
+      "Remediation removes the root cause so the incident cannot recur: patch the exploited vulnerability, fix the misconfiguration, remove persistence, close the initial access path, and improve controls. Eradication of the attacker's presence (malware, accounts, backdoors) is part of it. Root cause analysis should look beyond the immediate technical flaw to the process gap that allowed it."
+     ]
+    },
+    {
+     "heading": "Lessons learned",
+     "topic": "Lessons learned",
+     "body": [
+      "A lessons-learned review, held soon after the incident, asks what happened, what worked, what did not, and what should change, without blame. Outputs: updated plans, playbooks, controls, training and metrics (time to detect, time to contain), with owners and dates. It is the step most often skipped and the one that makes the next incident smaller."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "flow",
+    "title": "Incident management steps (CISSP outline)",
+    "caption": "Order challenge: put the steps in sequence.",
+    "ordered": true,
+    "steps": [
+     {
+      "label": "Detection",
+      "sub": "Identify and triage",
+      "detail": "Confirm a real incident, classify severity, note the time."
+     },
+     {
+      "label": "Response",
+      "sub": "Activate team and plan",
+      "detail": "Incident lead, record, evidence preservation, communications."
+     },
+     {
+      "label": "Mitigation",
+      "sub": "Contain",
+      "detail": "Stop the spread and limit damage."
+     },
+     {
+      "label": "Reporting",
+      "sub": "Internal and external",
+      "detail": "Management, regulators, customers, as law and contracts require."
+     },
+     {
+      "label": "Recovery",
+      "sub": "Restore operations",
+      "detail": "Rebuild, restore clean data, monitor."
+     },
+     {
+      "label": "Remediation",
+      "sub": "Fix the root cause",
+      "detail": "Patch, reconfigure, remove persistence."
+     },
+     {
+      "label": "Lessons learned",
+      "sub": "Improve",
+      "detail": "Blameless review and tracked improvements."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "The order of incident steps.",
+     "Event versus incident.",
+     "Containment before eradication; evidence considerations.",
+     "External reporting duties and timing.",
+     "Purpose of lessons learned."
+    ],
+    "traps": [
+     {
+      "trap": "Wipe and rebuild the infected server immediately.",
+      "truth": "Contain first and preserve evidence; rebuilding is recovery after investigation."
+     },
+     {
+      "trap": "Every event is an incident.",
+      "truth": "An incident is an event that harms or threatens CIA or breaks policy."
+     },
+     {
+      "trap": "Lessons learned can be skipped if recovery went well.",
+      "truth": "It is where improvements come from, whatever the outcome."
+     },
+     {
+      "trap": "The security team decides on regulatory notification alone.",
+      "truth": "Legal counsel and management decide, guided by the facts the team provides."
+     },
+     {
+      "trap": "Recovery means restoring the latest backup.",
+      "truth": "Restore from a backup taken before the compromise, onto clean rebuilt systems."
+     }
+    ],
+    "mindset": "Follow the plan, contain before you clean, keep evidence, involve legal for external reporting, and never skip the review."
+   },
+   "memory": "DRM-R-RRL: Detect, Respond, Mitigate, Report, Recover, Remediate, Learn.",
+   "recall": [
+    {
+     "q": "Event versus incident?",
+     "a": "An event is any observable occurrence; an incident harms or threatens CIA or breaks policy."
+    },
+    {
+     "q": "Which comes first, containment or eradication?",
+     "a": "Containment (mitigation)."
+    },
+    {
+     "q": "GDPR deadline to notify the authority of a reportable breach?",
+     "a": "72 hours from becoming aware."
+    },
+    {
+     "q": "Why restore from a backup taken before the compromise?",
+     "a": "Later backups may contain the attacker's persistence or altered data."
+    },
+    {
+     "q": "What is the output of lessons learned?",
+     "a": "Tracked improvements to plans, controls, training and metrics."
+    },
+    {
+     "q": "Which NIST publication covers incident response?",
+     "a": "SP 800-61 (Revision 3, 2025)."
+    }
+   ],
+   "board": {
+    "title": "Ransomware on a Friday night",
+    "brief": "At 21:00 on a Friday, the night shift reports that files on the head office file server have a strange extension and a ransom note. Several branch POS servers are showing the same signs. Backups run nightly to a server on the same domain.",
+    "stages": [
+     {
+      "prompt": "What is your first priority?",
+      "options": [
+       {
+        "text": "Contain: isolate affected servers and block the paths it is spreading on",
+        "verdict": "best",
+        "feedback": "Stopping the spread limits damage; investigation and recovery follow."
+       },
+       {
+        "text": "Contact the attackers to ask how much they want and how quickly they can decrypt",
+        "verdict": "wrong",
+        "feedback": "Premature and may breach sanctions law; contain first."
+       },
+       {
+        "text": "Start restoring the file server from last night's backup right now",
+        "verdict": "wrong",
+        "feedback": "Restoring into an active compromise reinfects the data, and the backup may be affected."
+       },
+       {
+        "text": "Wake the CEO and wait for instructions before doing anything else",
+        "verdict": "defensible",
+        "feedback": "Escalation is needed, but the plan should let you contain without waiting."
+       }
+      ]
+     },
+     {
+      "prompt": "The backup server is on the same domain. What do you check before relying on it?",
+      "options": [
+       {
+        "text": "Nothing; backups are always safe",
+        "verdict": "wrong",
+        "feedback": "Ransomware groups target domain-joined backup servers first."
+       },
+       {
+        "text": "Whether the backups are intact and taken before the compromise",
+        "verdict": "best",
+        "feedback": "Only clean, pre-compromise backups are a safe recovery source."
+       },
+       {
+        "text": "Whether the backup software licence is still valid and paid up for this year",
+        "verdict": "wrong",
+        "feedback": "Irrelevant to whether the data is safe to restore."
+       },
+       {
+        "text": "Whether last night's backup job reported success in the backup console",
+        "verdict": "defensible",
+        "feedback": "A success message does not show the data is clean or untouched."
+       }
+      ]
+     },
+     {
+      "prompt": "Customer card data may have been taken before encryption. Who decides on notification?",
+      "options": [
+       {
+        "text": "The security team, as soon as possible",
+        "verdict": "defensible",
+        "feedback": "Speed matters, but the decision belongs to management with legal advice."
+       },
+       {
+        "text": "Nobody, until the investigation proves data was definitely taken",
+        "verdict": "wrong",
+        "feedback": "Regulatory clocks may already be running; waiting for certainty can breach duties."
+       },
+       {
+        "text": "Management, advised by legal, on the facts so far",
+        "verdict": "best",
+        "feedback": "Legal duties to regulators, card brands and customers need counsel and authority."
+       },
+       {
+        "text": "The IT supplier that manages the POS servers in the branches",
+        "verdict": "wrong",
+        "feedback": "The organisation is accountable for its customers' data, not the supplier."
+       }
+      ]
+     }
+    ],
+    "debrief": "Contain first, verify backups are clean and pre-compromise before restoring, and let management decide on notification with legal advice. Then fix the backup design that left you exposed."
+   }
+  },
+  {
+   "id": "7.7",
+   "title": "Detective and preventive measures",
+   "hook": "Each tool sees and stops different things. Know what each firewall inspects, when to allow-list, what a sandbox and a honeypot are for, and how EDR and XDR change endpoint defence.",
+   "sections": [
+    {
+     "heading": "Firewalls",
+     "topic": "Firewalls: next-generation, web application, network",
+     "body": [
+      "Network firewalls filter traffic between zones. Packet filters check addresses and ports statelessly; stateful firewalls track connections; proxy (application-level) firewalls terminate and inspect traffic for specific protocols. Next-generation firewalls (NGFW) add application awareness, user identity, intrusion prevention, TLS inspection and threat intelligence. Web application firewalls (WAF) sit in front of web applications and inspect HTTP to block attacks such as SQL injection and cross-site scripting; they compensate for, but do not replace, secure code. Firewall rules should deny by default, be reviewed regularly, and have owners and business justifications."
+     ]
+    },
+    {
+     "heading": "IDS and IPS",
+     "topic": "IDS and IPS",
+     "body": [
+      "An intrusion detection system observes and alerts; an intrusion prevention system sits inline and blocks. Network versions watch traffic; host versions watch the system. An IPS must be tuned carefully, because a false positive blocks legitimate business traffic. Many NGFWs include IPS functions."
+     ]
+    },
+    {
+     "heading": "Allow lists and deny lists",
+     "topic": "Allow lists and deny lists",
+     "body": [
+      "A deny list (block list) blocks known-bad items and allows everything else: easy to run but always behind new threats. An allow list permits only known-good items and blocks everything else: much stronger (default deny) but harder to maintain. Application allow-listing on servers, POS terminals and kiosks, where software rarely changes, is highly effective against malware and ransomware."
+     ]
+    },
+    {
+     "heading": "Third-party security services",
+     "topic": "Third-party security services",
+     "body": [
+      "Third-party security services include managed detection and response, managed firewalls, vulnerability management, email filtering, cloud access security brokers and incident response retainers. They bring skills and round-the-clock coverage, but accountability stays with the organisation. Define scope, SLAs, escalation, data handling, access controls and right to audit in the contract, and monitor performance."
+     ]
+    },
+    {
+     "heading": "DDoS scrubbing and managed security service providers",
+     "topic": "DDoS scrubbing and managed security service providers",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "Named in 2027: DDoS scrubbing services divert traffic (by DNS or BGP routing) through provider scrubbing centres with huge capacity that filter attack traffic and forward clean traffic, since volumetric attacks exceed any single organisation's bandwidth. Always-on scrubbing protects continuously; on-demand scrubbing is activated during an attack. Managed security service providers (MSSPs) operate security technology and monitoring for customers; choose them for capability and governance, and test escalation paths."
+     ]
+    },
+    {
+     "heading": "Sandboxing",
+     "topic": "Sandboxing",
+     "body": [
+      "A sandbox runs untrusted code or files in an isolated environment to observe behaviour without risking production: email gateways detonate attachments, browsers isolate web content, and analysts examine malware. Malware may detect sandboxes and stay dormant, so sandboxing complements other controls."
+     ]
+    },
+    {
+     "heading": "Honeypots and honeynets",
+     "topic": "Honeypots and honeynets",
+     "body": [
+      "A honeypot is a decoy system with no legitimate use, so any interaction is suspicious; a honeynet is a network of them. They detect intruders early, waste attackers' time and gather intelligence. Honey tokens (fake credentials or records) work the same way inside real systems. Keep them isolated so they cannot become a launch point, and avoid entrapment: they offer an opportunity to existing attackers rather than inducing an offence."
+     ]
+    },
+    {
+     "heading": "Anti-malware",
+     "topic": "Anti-malware",
+     "body": [
+      "Anti-malware uses signatures, heuristics and behaviour analysis to detect and block malicious code, on endpoints, servers, email and web gateways. Keep it updated, centrally managed and monitored, and protect it against tampering. Signature-only tools miss new and fileless malware, which is why behaviour-based protection and EDR are now standard."
+     ]
+    },
+    {
+     "heading": "EDR and XDR",
+     "topic": "EDR and XDR",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "Endpoint detection and response (EDR), named in 2027, records detailed endpoint activity (processes, files, registry, network connections), detects suspicious behaviour, and lets responders investigate and act remotely: isolate a host, kill a process, collect files. Extended detection and response (XDR) correlates telemetry across endpoints, identity, email, network and cloud in one platform for fuller detection and coordinated response."
+     ]
+    },
+    {
+     "heading": "Machine learning and AI-based tools",
+     "topic": "Machine learning and AI-based tools",
+     "body": [
+      "Machine learning powers anomaly detection, malware classification, phishing detection, UEBA and alert triage; AI assistants help analysts summarise incidents and write queries. Limits: models need good data, can produce false positives and negatives, can drift, and can be attacked (adversarial evasion, poisoning). Keep humans accountable for decisions and validate tools against your own environment."
+     ]
+    }
+   ],
+   "diagrams": [
+    {
+     "type": "matrix",
+     "title": "Firewall types",
+     "caption": "Test me hides the cells.",
+     "corner": "Type",
+     "cols": [
+      "Inspects",
+      "Best use"
+     ],
+     "rows": [
+      {
+       "label": "Packet filter",
+       "cells": [
+        "Addresses, ports, protocol",
+        "Simple router ACLs"
+       ],
+       "detail": "Stateless and fast; easy to fool."
+      },
+      {
+       "label": "Stateful",
+       "cells": [
+        "Connection state",
+        "General zone boundaries"
+       ],
+       "detail": "Allows return traffic for established sessions."
+      },
+      {
+       "label": "Proxy",
+       "cells": [
+        "Full application protocol",
+        "Controlled outbound web and mail"
+       ],
+       "detail": "Terminates and re-creates connections."
+      },
+      {
+       "label": "NGFW",
+       "cells": [
+        "Applications, users, threats",
+        "Modern perimeter and internal zones"
+       ],
+       "detail": "Adds IPS, TLS inspection and identity."
+      },
+      {
+       "label": "WAF",
+       "cells": [
+        "HTTP requests and responses",
+        "In front of web apps and APIs"
+       ],
+       "detail": "Blocks injection and XSS; does not replace secure code."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Allow list versus deny list",
+     "caption": "Tap each.",
+     "columns": [
+      {
+       "label": "Deny list",
+       "points": [
+        "Blocks known bad",
+        "Allows everything else",
+        "Always behind new threats"
+       ],
+       "detail": "Easy to run; weak against new malware."
+      },
+      {
+       "label": "Allow list",
+       "points": [
+        "Permits known good",
+        "Blocks everything else",
+        "Harder to maintain"
+       ],
+       "detail": "Default deny; ideal for POS terminals, kiosks and servers."
+      }
+     ]
+    }
+   ],
+   "examiner": {
+    "tests": [
+     "Which firewall type fits a requirement.",
+     "WAF versus secure code.",
+     "Allow-listing for fixed-function systems.",
+     "Honeypot purpose and entrapment.",
+     "EDR and XDR capabilities (2027)."
+    ],
+    "traps": [
+     {
+      "trap": "A WAF fixes SQL injection in the application.",
+      "truth": "A WAF can block many attacks, but the code remains vulnerable; fix the code."
+     },
+     {
+      "trap": "Deny lists are stronger than allow lists.",
+      "truth": "Allow lists are default deny and far stronger, though harder to maintain."
+     },
+     {
+      "trap": "Outsourcing to an MSSP transfers accountability.",
+      "truth": "Accountability stays with the organisation; manage the provider."
+     },
+     {
+      "trap": "Honeypots should hold real data to look convincing.",
+      "truth": "Honeypots should have no real data or business use and be isolated."
+     },
+     {
+      "trap": "Sandboxes catch all malware.",
+      "truth": "Some malware detects sandboxes and stays dormant."
+     }
+    ],
+    "mindset": "Layer complementary tools, prefer default-deny where systems are stable, and remember that every tool needs owners, tuning and monitoring."
+   },
+   "memory": "Allow list = guest list (only named people in). Deny list = banned list (everyone else in). Honeypot = bait with nothing real behind it.",
+   "recall": [
+    {
+     "q": "What does an NGFW add to a stateful firewall?",
+     "a": "Application awareness, user identity, IPS, TLS inspection and threat intelligence."
+    },
+    {
+     "q": "What does a WAF inspect?",
+     "a": "HTTP requests and responses to web applications."
+    },
+    {
+     "q": "Where is application allow-listing most effective?",
+     "a": "On fixed-function systems such as servers, POS terminals and kiosks."
+    },
+    {
+     "q": "What is a honey token?",
+     "a": "A fake credential or record that alerts when used."
+    },
+    {
+     "q": "What does EDR let responders do?",
+     "a": "Investigate endpoint activity and act remotely, such as isolating a host."
+    },
+    {
+     "q": "Why are DDoS scrubbing services needed?",
+     "a": "Volumetric attacks exceed a single organisation's bandwidth; providers filter at scale."
+    }
+   ],
+   "board": {
+    "title": "The POS malware",
+    "brief": "Card-scraping malware was found on several POS terminals across branches. The terminals run a fixed set of applications and are protected only by signature-based antivirus, which did not detect the malware.",
+    "stages": [
+     {
+      "prompt": "Why did the antivirus miss it?",
+      "options": [
+       {
+        "text": "Signatures only catch known malware; this was new or custom",
+        "verdict": "best",
+        "feedback": "Custom POS malware often has no signature when first used."
+       },
+       {
+        "text": "The antivirus licence had expired on the terminals in some of the branches",
+        "verdict": "defensible",
+        "feedback": "Worth checking, but signature tools miss new malware even when current."
+       },
+       {
+        "text": "POS terminals cannot run antivirus software at all",
+        "verdict": "wrong",
+        "feedback": "They can; it ran but did not detect this sample."
+       },
+       {
+        "text": "The malware was in a part of the disk that antivirus never scans",
+        "verdict": "wrong",
+        "feedback": "Speculation; the issue is detection method, not location."
+       }
+      ]
+     },
+     {
+      "prompt": "Which preventive control best fits fixed-function POS terminals?",
+      "options": [
+       {
+        "text": "A second antivirus product alongside the first on every terminal",
+        "verdict": "wrong",
+        "feedback": "Two signature engines still miss custom malware and slow the tills."
+       },
+       {
+        "text": "Application allow-listing, so only approved programs can run",
+        "verdict": "best",
+        "feedback": "Only approved programs run, so unknown malware cannot execute."
+       },
+       {
+        "text": "A stronger network firewall at the head office internet connection",
+        "verdict": "defensible",
+        "feedback": "Helps stop exfiltration, but does not prevent the malware running."
+       },
+       {
+        "text": "Daily full disk scans on every terminal during trading hours",
+        "verdict": "wrong",
+        "feedback": "Still signature-based and disrupts trading."
+       }
+      ]
+     },
+     {
+      "prompt": "How do you improve detection across the estate?",
+      "options": [
+       {
+        "text": "EDR on terminals and servers, monitored around the clock",
+        "verdict": "best",
+        "feedback": "Behaviour detection with a team that can isolate hosts at any hour."
+       },
+       {
+        "text": "Ask branch managers to report slow tills to the help desk",
+        "verdict": "wrong",
+        "feedback": "Malware rarely shows as slowness; this is not detection."
+       },
+       {
+        "text": "A honeypot POS terminal in one branch to see if attackers touch it",
+        "verdict": "defensible",
+        "feedback": "Could give early warning, but covers one point only."
+       },
+       {
+        "text": "Run quarterly external vulnerability scans of the head office website",
+        "verdict": "wrong",
+        "feedback": "Required for PCI DSS, but does not detect malware on terminals."
+       }
+      ]
+     }
+    ],
+    "debrief": "Signatures miss custom malware. On fixed-function systems, allow-listing prevents unknown code, and EDR with round-the-clock monitoring detects what gets through."
+   }
+  },
+  {
+   "id": "7.8",
+   "title": "Patch and vulnerability management",
+   "hook": "Most breaches exploit known flaws with available fixes. The job is not to patch everything at once; it is to patch the right things first, safely, and prove it was done.",
+   "sections": [
+    {
+     "heading": "The vulnerability management lifecycle",
+     "body": [
+      "Vulnerability management is a continuous cycle: maintain an accurate asset inventory, identify vulnerabilities (scanning, vendor advisories, threat intelligence, bug reports), assess and prioritise them, remediate (patch, reconfigure, or mitigate), verify, and report. Prioritise by severity (CVSS), exploitation in the wild (CISA's Known Exploited Vulnerabilities catalogue, EPSS probability), exposure (internet-facing first) and asset criticality. Set remediation timelines by risk (for example critical internet-facing within days), and track exceptions formally."
+     ]
+    },
+    {
+     "heading": "Patch management",
+     "body": [
+      "Patch management obtains, tests and deploys vendor fixes. Steps: monitor vendor releases, evaluate relevance, test in a representative environment (patches can break applications), approve through change management, deploy in stages (pilot group, then wider), verify installation, and have a rollback plan. Emergency patches for actively exploited flaws use an expedited change process. Track systems that cannot be patched (legacy, vendor-locked) and protect them with compensating controls such as isolation."
+     ]
+    },
+    {
+     "heading": "Zero-days and unsupported systems",
+     "body": [
+      "A zero-day has no patch yet: mitigate with vendor workarounds, configuration changes, virtual patching (IPS or WAF rules), segmentation and heightened monitoring. Unsupported systems will never get patches, so their risk grows over time; replace them, isolate them, and record the risk acceptance with an end date."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "cycle",
+    "title": "Vulnerability management cycle",
+    "caption": "Order challenge: go round from the inventory.",
+    "ordered": true,
+    "centre": "Risk",
+    "centreDetail": "Severity, exploitation, exposure and asset value decide priority.",
+    "steps": [
+     {
+      "label": "Inventory",
+      "detail": "You cannot patch what you do not know you have."
+     },
+     {
+      "label": "Identify",
+      "detail": "Scans, advisories, threat intelligence."
+     },
+     {
+      "label": "Prioritise",
+      "detail": "CVSS plus known exploitation, exposure and criticality."
+     },
+     {
+      "label": "Remediate",
+      "detail": "Test, approve through change, deploy in stages, or mitigate."
+     },
+     {
+      "label": "Verify",
+      "detail": "Rescan to confirm the fix."
+     },
+     {
+      "label": "Report",
+      "detail": "Trends, SLAs met, exceptions."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "Why inventory comes first.",
+     "Prioritising beyond CVSS.",
+     "Testing and change control for patches.",
+     "Handling zero-days and unpatchable systems."
+    ],
+    "traps": [
+     {
+      "trap": "Patch by CVSS score alone.",
+      "truth": "Weigh known exploitation, exposure and asset criticality too."
+     },
+     {
+      "trap": "Deploy critical patches to all systems immediately without testing.",
+      "truth": "Use an expedited but controlled process with testing and rollback, even in emergencies."
+     },
+     {
+      "trap": "A system that cannot be patched must be accepted as it is.",
+      "truth": "Apply compensating controls (isolation, virtual patching) and plan replacement."
+     },
+     {
+      "trap": "A clean scan proves there are no vulnerabilities.",
+      "truth": "Scans miss what they cannot see: unknown assets, zero-days and logic flaws."
+     }
+    ],
+    "mindset": "Know your assets, fix what attackers are actually exploiting first, change safely, and prove the result."
+   },
+   "memory": "Patch priority: Exploited, Exposed, Essential, then Everything else.",
+   "recall": [
+    {
+     "q": "First step of vulnerability management?",
+     "a": "An accurate asset inventory."
+    },
+    {
+     "q": "Name two inputs beyond CVSS for prioritising.",
+     "a": "Known exploitation (KEV, EPSS) and asset exposure or criticality."
+    },
+    {
+     "q": "What is virtual patching?",
+     "a": "Blocking exploitation with IPS or WAF rules while a real fix is pending."
+    },
+    {
+     "q": "Why deploy patches in stages?",
+     "a": "To catch breakages in a pilot before wide impact."
+    },
+    {
+     "q": "How do you handle an unsupported system?",
+     "a": "Isolate it, add compensating controls, record risk acceptance and plan replacement."
+    }
+   ],
+   "board": {
+    "title": "The exploited firewall flaw",
+    "brief": "On Tuesday morning, CISA adds a critical remote code execution flaw in your firewall brand's VPN service to its Known Exploited Vulnerabilities catalogue. You have 60 of these firewalls in branches. A patch exists. Change control usually takes two weeks.",
+    "stages": [
+     {
+      "prompt": "How do you treat this patch?",
+      "options": [
+       {
+        "text": "Wait for the normal monthly patch cycle in two weeks' time",
+        "verdict": "wrong",
+        "feedback": "Active exploitation of an internet-facing flaw cannot wait two weeks."
+       },
+       {
+        "text": "Raise an emergency change: test on a few, then deploy quickly",
+        "verdict": "best",
+        "feedback": "Speed with control: an expedited, tested change with a rollback path."
+       },
+       {
+        "text": "Patch all 60 firewalls at once tonight without any testing",
+        "verdict": "defensible",
+        "feedback": "Fast, but a bad patch could cut off every branch at once."
+       },
+       {
+        "text": "Ask the vendor whether patching is really necessary for your setup",
+        "verdict": "wrong",
+        "feedback": "Delays action on a known exploited flaw."
+       }
+      ]
+     },
+     {
+      "prompt": "Before the patch reaches every branch, what reduces exposure?",
+      "options": [
+       {
+        "text": "Restrict or disable the VPN portal and watch for exploitation",
+        "verdict": "best",
+        "feedback": "Shrinks the attack surface and looks for signs of prior compromise."
+       },
+       {
+        "text": "Change the firewall admin passwords on every device in the estate",
+        "verdict": "defensible",
+        "feedback": "Prudent, but does not block the remote code execution path."
+       },
+       {
+        "text": "Nothing; the patch will be done soon enough",
+        "verdict": "wrong",
+        "feedback": "Exposure during the rollout window is real while exploitation is active."
+       },
+       {
+        "text": "Email branch staff to warn them about the vulnerability",
+        "verdict": "wrong",
+        "feedback": "Branch staff cannot mitigate a firewall flaw."
+       }
+      ]
+     },
+     {
+      "prompt": "After patching, what else must you do?",
+      "options": [
+       {
+        "text": "Close the change ticket and move on to other work",
+        "verdict": "wrong",
+        "feedback": "The firewalls may already have been compromised before patching."
+       },
+       {
+        "text": "Check each firewall for signs of compromise and rescan",
+        "verdict": "best",
+        "feedback": "Exploitation may have happened before the patch; verify both fix and integrity."
+       },
+       {
+        "text": "Replace all 60 firewalls with a different vendor's product next quarter",
+        "verdict": "defensible",
+        "feedback": "May be worth considering later, but not the immediate need."
+       },
+       {
+        "text": "Disable automatic updates on the firewalls to avoid surprises",
+        "verdict": "wrong",
+        "feedback": "Reduces future patching speed."
+       }
+      ]
+     }
+    ],
+    "debrief": "Known exploitation of an exposed system demands an expedited but controlled change, interim mitigation, and a check for compromise that happened before the patch."
+   }
+  },
+  {
+   "id": "7.9",
+   "title": "Change management",
+   "hook": "Most outages are self-inflicted. Change management makes every change requested, assessed, approved, tested, recorded and reversible, so you control the risk instead of discovering it.",
+   "sections": [
+    {
+     "heading": "The change process",
+     "body": [
+      "A change process: request (what, why, who, when), impact and risk assessment including security, approval by the right authority (a change advisory board for significant changes), testing in a non-production environment, scheduling (often in a maintenance window), implementation with a documented rollback plan, verification, and closure with documentation updates (CMDB, diagrams, baselines). Separation of duties applies: the requester should not approve their own change, and developers should not deploy their own code to production.",
+      "Change types (ITIL 4 calls the process change enablement): standard changes are low-risk, pre-approved and repeatable; normal changes go through full assessment and approval; emergency changes are expedited to fix urgent issues, with retrospective review."
+     ]
+    },
+    {
+     "heading": "Security's role",
+     "body": [
+      "Security reviews changes for impact on controls, configuration baselines and attack surface; security changes (firewall rules, patches) go through the same process. Unauthorised changes are detected through configuration monitoring and file integrity monitoring, and investigated as possible incidents. Version control and audit trails make every change traceable."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "flow",
+    "title": "A normal change",
+    "caption": "Order challenge: put the steps in sequence.",
+    "ordered": true,
+    "steps": [
+     {
+      "label": "Request",
+      "detail": "What, why, who, when, and the business justification."
+     },
+     {
+      "label": "Assess",
+      "detail": "Impact, risk, security, dependencies, rollback."
+     },
+     {
+      "label": "Approve",
+      "detail": "The right authority, such as the change advisory board; not the requester."
+     },
+     {
+      "label": "Test",
+      "detail": "In a non-production environment that mirrors production."
+     },
+     {
+      "label": "Implement",
+      "detail": "In the approved window, with the rollback plan ready."
+     },
+     {
+      "label": "Verify and close",
+      "detail": "Confirm success, update documentation and the CMDB."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "Order of change steps.",
+     "Standard, normal and emergency changes.",
+     "Separation of duties in change.",
+     "Detecting unauthorised change."
+    ],
+    "traps": [
+     {
+      "trap": "Emergency changes skip documentation.",
+      "truth": "They are expedited and documented, with retrospective review."
+     },
+     {
+      "trap": "The engineer who wrote the change can approve it if senior enough.",
+      "truth": "Approval should be independent of the requester."
+     },
+     {
+      "trap": "A rollback plan is only needed for big changes.",
+      "truth": "Every change should have a way back."
+     },
+     {
+      "trap": "Standard changes need CAB approval each time.",
+      "truth": "Standard changes are pre-approved low-risk changes."
+     }
+    ],
+    "mindset": "No change without a reason, an assessment, an approval from someone else, a test and a way back."
+   },
+   "memory": "RAAT-IV: Request, Assess, Approve, Test, Implement, Verify.",
+   "recall": [
+    {
+     "q": "What is a standard change?",
+     "a": "A low-risk, repeatable, pre-approved change."
+    },
+    {
+     "q": "Who should not approve a change?",
+     "a": "The person who requested or built it."
+    },
+    {
+     "q": "How are emergency changes handled?",
+     "a": "Expedited approval, documented, with retrospective review."
+    },
+    {
+     "q": "What must every change include before implementation?",
+     "a": "A rollback plan (and test results and approval)."
+    },
+    {
+     "q": "How are unauthorised changes detected?",
+     "a": "Configuration and file integrity monitoring against baselines."
+    }
+   ],
+   "board": {
+    "title": "The Saturday outage",
+    "brief": "On a busy Saturday, all branch tills lost connection to the payment switch for two hours. It turns out an engineer changed a firewall rule on Friday evening to fix a reporting issue, without a change ticket, and has admin rights to do so.",
+    "stages": [
+     {
+      "prompt": "What is the root cause?",
+      "options": [
+       {
+        "text": "The engineer's poor knowledge of the firewall's rule base and syntax",
+        "verdict": "defensible",
+        "feedback": "Skill may be a factor, but the process allowed an untested, unapproved change."
+       },
+       {
+        "text": "Nothing stopped unapproved, untested changes without a rollback",
+        "verdict": "best",
+        "feedback": "The control failure is that nothing stopped an unreviewed production change."
+       },
+       {
+        "text": "The firewall vendor's software has a bug that dropped the payment traffic",
+        "verdict": "wrong",
+        "feedback": "The rule change caused the outage, not a vendor defect."
+       },
+       {
+        "text": "The payment switch provider was overloaded on a busy trading day",
+        "verdict": "wrong",
+        "feedback": "The evidence points to the internal firewall change."
+       }
+      ]
+     },
+     {
+      "prompt": "What do you change?",
+      "options": [
+       {
+        "text": "Remove the engineer's admin rights permanently and replace the engineer",
+        "verdict": "wrong",
+        "feedback": "Punishes one person; the process gap remains for everyone."
+       },
+       {
+        "text": "Enforce change control and alert on changes with no ticket",
+        "verdict": "best",
+        "feedback": "Makes the process the path of least resistance and detects bypasses."
+       },
+       {
+        "text": "Ban all firewall changes on Fridays and on weekends from now on",
+        "verdict": "defensible",
+        "feedback": "A sensible freeze rule, but does not stop unapproved changes on other days."
+       },
+       {
+        "text": "Ask engineers to be more careful with production systems",
+        "verdict": "wrong",
+        "feedback": "An exhortation, not a control."
+       }
+      ]
+     },
+     {
+      "prompt": "The reporting issue still needs fixing urgently. How should the change be made now?",
+      "options": [
+       {
+        "text": "Make the same change again, but more carefully this time",
+        "verdict": "wrong",
+        "feedback": "Repeats the risk without testing or approval."
+       },
+       {
+        "text": "Wait for the next monthly change advisory board meeting",
+        "verdict": "defensible",
+        "feedback": "Safe, but may be too slow if the reporting issue is urgent."
+       },
+       {
+        "text": "An emergency change: assess, approve, test and plan a rollback",
+        "verdict": "best",
+        "feedback": "Urgent but controlled, with a way back."
+       },
+       {
+        "text": "Let the payment switch provider make the change on their side instead",
+        "verdict": "wrong",
+        "feedback": "Moves the problem without controlling it."
+       }
+      ]
+     }
+    ],
+    "debrief": "Self-inflicted outages are process failures. Enforce change control technically, detect bypasses, and use the emergency route when speed matters, never the side door."
+   }
+  },
+  {
+   "id": "7.10",
+   "title": "Recovery strategies",
+   "hook": "Recovery is decided before the disaster: where the backups live, whether attackers can reach them, where you will run if the site is gone, and how much resilience the business is willing to pay for.",
+   "sections": [
+    {
+     "heading": "Backup types and rotation",
+     "body": [
+      "Full backups copy everything; incremental backups copy changes since the last backup of any kind (fast to back up, slow to restore: full plus every incremental); differential backups copy changes since the last full (slower to back up, faster to restore: full plus the latest differential). The archive bit records whether a file has changed. Rotation schemes such as grandfather-father-son keep daily, weekly and monthly sets. The 3-2-1 rule: three copies of data, on two different media, with one offsite; many now add one immutable or offline copy and zero restore errors (3-2-1-1-0)."
+     ]
+    },
+    {
+     "heading": "Backup storage",
+     "topic": "Backup storage: cloud, onsite, offsite",
+     "body": [
+      "Onsite backups restore fastest but share the site's disasters. Offsite backups (another building, a vault, a second data centre) survive site loss; they need secure transport and must be close enough to retrieve within the RTO. Cloud backups give offsite storage without moving media, but depend on bandwidth for large restores, on the provider, and on protecting the cloud account. Electronic vaulting transfers backups electronically in batches; remote journaling sends transaction logs continuously."
+     ]
+    },
+    {
+     "heading": "Immutable and encrypted backups",
+     "topic": "Immutable and encrypted backups",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "Named in 2027: immutable backups cannot be changed or deleted for a set retention period, even by administrators (object lock, write-once storage, hardened repositories), which defeats ransomware that targets backups. Air-gapped or offline copies achieve similar protection. Encrypted backups protect confidentiality if media or cloud storage is exposed; manage the keys separately and make sure they are recoverable in a disaster. Backup systems should be isolated from the production domain, with separate credentials and MFA."
+     ]
+    },
+    {
+     "heading": "Recovery sites",
+     "topic": "Recovery sites: cold, hot, resource capacity agreements",
+     "body": [
+      "A hot site is fully equipped with current data and can take over in minutes to hours, at the highest cost. A cold site has space, power and cooling but no equipment or data; recovery takes days to weeks, at the lowest cost. A mirrored site runs in parallel with real-time replication. Mobile sites are portable data centres. Resource capacity agreements (reciprocal or mutual assistance agreements) share facilities with another organisation; they are cheap but hard to enforce and test, and both parties may be hit by the same disaster. Choose by RTO and RPO, and keep alternate sites far enough away to avoid the same regional disaster."
+     ]
+    },
+    {
+     "heading": "Warm sites",
+     "topic": "Warm sites",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "Named separately in 2027: a warm site has equipment and connectivity but not current data or full readiness; recovery takes hours to days once data is restored. It balances cost and recovery time and is a common choice for systems with RTOs of a day or two."
+     ]
+    },
+    {
+     "heading": "Multiple processing sites",
+     "topic": "Multiple processing sites",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "In 2027 this sits in 7.10 (it was in 7.11 in 2024). Multiple processing sites run workloads in two or more locations at once (active-active) or keep a second ready to take over (active-passive), often across cloud regions or availability zones. They give the shortest recovery times but cost more and need data replication, consistent configuration, and testing of failover."
+     ]
+    },
+    {
+     "heading": "Resilience, high availability, QoS and fault tolerance",
+     "topic": "Resilience, high availability, QoS and fault tolerance",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "In 2027 this sits in 7.10. High availability keeps services running through component failure with redundancy and failover (clusters, load balancers). Fault tolerance continues operating with no interruption when a component fails (RAID 1 mirroring, RAID 5 and 6 parity, redundant power supplies, dual network paths). RAID 0 striping gives performance with no fault tolerance. Quality of service prioritises critical traffic so that it keeps working under load. Resilience is the broader ability to absorb, adapt and recover."
+     ]
+    }
+   ],
+   "diagrams": [
+    {
+     "type": "matrix",
+     "title": "Recovery sites compared",
+     "caption": "Test me hides the cells.",
+     "corner": "Site",
+     "cols": [
+      "Recovery time",
+      "Cost"
+     ],
+     "rows": [
+      {
+       "label": "Mirrored",
+       "cells": [
+        "Near zero",
+        "Highest"
+       ],
+       "detail": "Runs in parallel with real-time replication."
+      },
+      {
+       "label": "Hot",
+       "cells": [
+        "Minutes to hours",
+        "High"
+       ],
+       "detail": "Equipped with current or near-current data."
+      },
+      {
+       "label": "Warm",
+       "cells": [
+        "Hours to days",
+        "Medium"
+       ],
+       "detail": "Equipment ready; data must be restored."
+      },
+      {
+       "label": "Cold",
+       "cells": [
+        "Days to weeks",
+        "Low"
+       ],
+       "detail": "Space, power and cooling only."
+      },
+      {
+       "label": "Reciprocal agreement",
+       "cells": [
+        "Uncertain",
+        "Lowest"
+       ],
+       "detail": "Hard to enforce or test; both may be hit together."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "title": "Incremental versus differential",
+     "caption": "Tap each for the restore cost.",
+     "columns": [
+      {
+       "label": "Incremental",
+       "points": [
+        "Changes since last backup of any kind",
+        "Fastest, smallest backups",
+        "Restore: full plus every incremental"
+       ],
+       "detail": "Clears the archive bit."
+      },
+      {
+       "label": "Differential",
+       "points": [
+        "Changes since last full",
+        "Grows each day",
+        "Restore: full plus latest differential"
+       ],
+       "detail": "Does not clear the archive bit."
+      }
+     ]
+    }
+   ],
+   "examiner": {
+    "tests": [
+     "Incremental versus differential restore.",
+     "Hot, warm, cold and mirrored sites by RTO and cost.",
+     "Immutable backups against ransomware (2027).",
+     "Weaknesses of reciprocal agreements.",
+     "Fault tolerance and RAID levels."
+    ],
+    "traps": [
+     {
+      "trap": "Incremental backups are fastest to restore.",
+      "truth": "They are fastest to take; restoring needs the full plus every incremental."
+     },
+     {
+      "trap": "Reciprocal agreements are reliable because they are free.",
+      "truth": "They are hard to enforce and test, and both sites may suffer the same event."
+     },
+     {
+      "trap": "RAID 0 gives fault tolerance.",
+      "truth": "RAID 0 stripes for performance with no redundancy."
+     },
+     {
+      "trap": "Backups on a domain-joined server are safe from ransomware.",
+      "truth": "Attackers target them; use immutable or offline copies and separate credentials."
+     },
+     {
+      "trap": "A cold site suits a four-hour RTO.",
+      "truth": "Cold sites take days to weeks; a four-hour RTO needs hot or better."
+     }
+    ],
+    "mindset": "Let RTO and RPO choose the site and backup design, and assume attackers will go for the backups first."
+   },
+   "memory": "Incremental: quick to save, slow to restore. Differential: slower to save, two tapes to restore. 3-2-1-1-0.",
+   "recall": [
+    {
+     "q": "Restore set for differential backups?",
+     "a": "The last full plus the latest differential."
+    },
+    {
+     "q": "Restore set for incremental backups?",
+     "a": "The last full plus every incremental since."
+    },
+    {
+     "q": "What does 3-2-1 mean?",
+     "a": "Three copies, on two media types, one offsite."
+    },
+    {
+     "q": "What makes a backup immutable?",
+     "a": "It cannot be changed or deleted for a set period, even by administrators."
+    },
+    {
+     "q": "Which site has equipment but needs data restored?",
+     "a": "A warm site."
+    },
+    {
+     "q": "Which RAID level has no fault tolerance?",
+     "a": "RAID 0."
+    }
+   ],
+   "board": {
+    "title": "The backup redesign",
+    "brief": "After a near miss, your board approves a backup redesign. Today, nightly backups go to a domain-joined backup server in the same server room, with a weekly copy to tape that an employee takes home. The ERP has an RTO of 8 hours and an RPO of 1 hour.",
+    "stages": [
+     {
+      "prompt": "What is the biggest weakness of the current design?",
+      "options": [
+       {
+        "text": "Backups sit on-site and are reachable with domain admin rights",
+        "verdict": "best",
+        "feedback": "One compromise or one fire could destroy production and backups together."
+       },
+       {
+        "text": "Tape is an old technology that should no longer be used for backups",
+        "verdict": "wrong",
+        "feedback": "Tape can be a good offline copy; the handling is the problem."
+       },
+       {
+        "text": "The weekly tape is taken home by an employee in their own car",
+        "verdict": "defensible",
+        "feedback": "A real risk, but secondary to backups being reachable by attackers."
+       },
+       {
+        "text": "Nightly backups take too long to complete before the morning",
+        "verdict": "wrong",
+        "feedback": "No evidence of that; the issue is exposure and the RPO."
+       }
+      ]
+     },
+     {
+      "prompt": "Nightly backups cannot meet a 1-hour RPO. What fits?",
+      "options": [
+       {
+        "text": "Run full backups every hour throughout the day",
+        "verdict": "wrong",
+        "feedback": "Impractical load and storage for an ERP."
+       },
+       {
+        "text": "Hourly transaction log backups or journaling offsite",
+        "verdict": "best",
+        "feedback": "Captures changes frequently enough to meet the one-hour RPO."
+       },
+       {
+        "text": "Accept a 24-hour RPO and tell the business that is all that is possible",
+        "verdict": "defensible",
+        "feedback": "Only if the business owner formally accepts it; it fails the stated need."
+       },
+       {
+        "text": "Add a second backup server in the same room as the first one",
+        "verdict": "wrong",
+        "feedback": "Same site, same domain, same risks."
+       }
+      ]
+     },
+     {
+      "prompt": "Which protection most directly defeats ransomware that targets backups?",
+      "options": [
+       {
+        "text": "Encrypting the backups with a strong key held on the backup server",
+        "verdict": "defensible",
+        "feedback": "Protects confidentiality, but attackers can still delete or encrypt them."
+       },
+       {
+        "text": "Immutable copies isolated from the production domain",
+        "verdict": "best",
+        "feedback": "Even a domain admin cannot delete or alter them during retention."
+       },
+       {
+        "text": "Running antivirus scans on the backup server every night after the jobs",
+        "verdict": "wrong",
+        "feedback": "Does not stop an attacker with admin rights deleting backups."
+       },
+       {
+        "text": "Hiding the backup server's name from the network browse list",
+        "verdict": "wrong",
+        "feedback": "Obscurity; attackers find it quickly."
+       }
+      ]
+     }
+    ],
+    "debrief": "Design backups for the attacker as well as the fire: isolate them from the domain, keep immutable and offsite copies, and let RTO and RPO drive frequency and site choice."
+   }
+  },
+  {
+   "id": "7.11",
+   "title": "Disaster recovery processes",
+   "hook": "When the disaster comes, the plan runs the show: who is called, how they are reached, what is assessed, what is restored first, and what the organisation learns afterwards.",
+   "sections": [
+    {
+     "heading": "Response",
+     "topic": "Response",
+     "body": [
+      "Disaster response starts with life safety, then declaration: a defined authority decides that a disaster has occurred and invokes the DR plan, which moves operations onto recovery procedures. Clear criteria for declaration avoid both delay and false alarms. The DR team follows documented procedures rather than improvising, and logs decisions and actions."
+     ]
+    },
+    {
+     "heading": "Personnel",
+     "topic": "Personnel",
+     "body": [
+      "People come first: account for staff, support those affected, and remember that staff may be dealing with the same disaster at home. The plan names roles rather than individuals, with alternates for each, so it works when key people are unavailable. Teams typically include a crisis management team, damage assessment, recovery (technical restoration), salvage (returning to the primary site) and communications. Avoid single points of knowledge through cross-training and documentation."
+     ]
+    },
+    {
+     "heading": "Communications methods",
+     "topic": "Communications methods",
+     "body": [
+      "Plan several independent ways to reach people: mobile phones, SMS, messaging apps, mass notification systems, satellite phones, radios, and call trees, because normal email and phone systems may be down. Keep contact lists current and available offline. Agree pre-approved message templates and a single authoritative source of updates."
+     ]
+    },
+    {
+     "heading": "Communications prioritisation",
+     "topic": "Communications prioritisation",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "Named in 2027: decide in advance who is told what, in which order. Typically: emergency services and life safety first; then the crisis team and staff; then executives and the board; then regulators and others with legal deadlines; then customers, suppliers and partners; then the media and public through a designated spokesperson. Prioritisation prevents rumours, meets legal duties and keeps the message consistent."
+     ]
+    },
+    {
+     "heading": "Assessment",
+     "topic": "Assessment",
+     "body": [
+      "Damage assessment determines what has been affected, how badly and for how long: facilities, equipment, data, staff and suppliers. It informs whether to recover at the primary site or move to an alternate site, and the recovery order. Assessment is repeated as the situation changes."
+     ]
+    },
+    {
+     "heading": "Multiple processing sites",
+     "topic": "Multiple processing sites",
+     "tags": [
+      "2024"
+     ],
+     "body": [
+      "In the 2024 outline this sits in 7.11 (it moves to 7.10 in 2027). Running processing in more than one location, active-active or active-passive, gives quick recovery: the DR process becomes a controlled failover rather than a rebuild. The process must cover how failover is triggered, how data consistency is confirmed, and how and when to fail back."
+     ]
+    },
+    {
+     "heading": "Resilience, high availability, QoS and fault tolerance",
+     "topic": "Resilience, high availability, QoS and fault tolerance",
+     "tags": [
+      "2024"
+     ],
+     "body": [
+      "In the 2024 outline this sits in 7.11 (it moves to 7.10 in 2027). High availability, fault tolerance and quality of service reduce how often DR is needed by absorbing component failures: clusters, redundant links and power, RAID, and traffic prioritisation. DR processes should know which systems have these protections and which rely on restoration."
+     ]
+    },
+    {
+     "heading": "Restoration",
+     "topic": "Restoration",
+     "body": [
+      "Restoration brings systems back in the priority order set by the business impact analysis, at the alternate site or the repaired primary site, then returns to normal operations. Return to the primary site carefully: move the least critical systems first to test the site, keeping critical systems at the alternate site until the primary is proven. Verify data integrity and security controls before declaring recovery complete."
+     ]
+    },
+    {
+     "heading": "Training and awareness",
+     "topic": "Training and awareness",
+     "body": [
+      "Everyone with a DR role must be trained in it, and staff generally need awareness of what to do in an emergency. Train on joining, when roles or plans change, and regularly through exercises. Training is what turns a document into a capability."
+     ]
+    },
+    {
+     "heading": "Lessons learned",
+     "topic": "Lessons learned",
+     "body": [
+      "After every invocation or exercise, review what worked and what did not, update the plan, contacts and procedures, and track actions to completion. The plan is a living document: changes in systems, staff, suppliers and sites must flow into it."
+     ]
+    },
+    {
+     "heading": "Metrics: baseline, MTTR, MTBF",
+     "topic": "Metrics: baseline, MTTR, MTBF",
+     "tags": [
+      "2027"
+     ],
+     "body": [
+      "Named in 2027: a baseline records normal performance and availability so you know when service is degraded and when it is back to normal. Mean time to repair (MTTR) is the average time to restore a failed component or service; mean time between failures (MTBF) is the average operating time between failures. Availability can be estimated as MTBF divided by (MTBF plus MTTR). Lower MTTR and higher MTBF mean better availability. Also track achieved RTO and RPO in tests against the targets."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "flow",
+    "title": "Disaster recovery in motion",
+    "caption": "Order challenge: put the stages in sequence.",
+    "ordered": true,
+    "steps": [
+     {
+      "label": "Protect life",
+      "detail": "Evacuate, account for people, call emergency services."
+     },
+     {
+      "label": "Assess",
+      "detail": "What is damaged, how badly, for how long."
+     },
+     {
+      "label": "Declare",
+      "detail": "The named authority invokes the DR plan."
+     },
+     {
+      "label": "Communicate",
+      "detail": "In priority order, through planned channels."
+     },
+     {
+      "label": "Restore",
+      "detail": "Critical systems first, as the BIA dictates."
+     },
+     {
+      "label": "Return and learn",
+      "detail": "Back to the primary site, least critical first; review and update."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "Life safety first, then the plan.",
+     "Who declares a disaster.",
+     "Order of returning to the primary site.",
+     "MTTR, MTBF and availability (2027).",
+     "Communications prioritisation (2027)."
+    ],
+    "traps": [
+     {
+      "trap": "Move the most critical systems back to the primary site first.",
+      "truth": "Move the least critical first to prove the site, keeping critical systems at the alternate site."
+     },
+     {
+      "trap": "The plan should name specific people for each task.",
+      "truth": "Name roles with alternates, so the plan works when people are unavailable."
+     },
+     {
+      "trap": "Higher MTTR means better availability.",
+      "truth": "Lower MTTR (faster repair) and higher MTBF mean better availability."
+     },
+     {
+      "trap": "Email is the primary channel in a disaster.",
+      "truth": "Plan for email and phones being down; use several independent channels."
+     }
+    ],
+    "mindset": "People first, then a declared, practised plan run by roles, restoring in business priority order and returning cautiously."
+   },
+   "memory": "Return home: least critical first. MTBF high, MTTR low = available. Availability = MTBF / (MTBF + MTTR).",
+   "recall": [
+    {
+     "q": "What comes before everything in a disaster?",
+     "a": "Life safety."
+    },
+    {
+     "q": "Which systems return to the primary site first?",
+     "a": "The least critical."
+    },
+    {
+     "q": "Define MTTR.",
+     "a": "Mean time to repair: the average time to restore a failed component or service."
+    },
+    {
+     "q": "Define MTBF.",
+     "a": "Mean time between failures: average operating time between failures."
+    },
+    {
+     "q": "Formula for availability from MTBF and MTTR?",
+     "a": "MTBF / (MTBF + MTTR)."
+    },
+    {
+     "q": "Why name roles rather than people in the plan?",
+     "a": "So the plan works when specific people are unavailable."
+    }
+   ],
+   "board": {
+    "title": "The flooded data centre",
+    "brief": "Heavy rain floods the ground floor of head office overnight, including the main server room. The DR plan names a warm site 40 km away. It is 05:00; trading starts at 08:00 and branches depend on central systems.",
+    "stages": [
+     {
+      "prompt": "What is the first action?",
+      "options": [
+       {
+        "text": "Start moving servers out of the water to dry them before trading starts",
+        "verdict": "wrong",
+        "feedback": "Wading into flooded electrical rooms risks life; safety first."
+       },
+       {
+        "text": "Confirm everyone is safe and the flooded area is isolated",
+        "verdict": "best",
+        "feedback": "Life safety precedes every recovery action."
+       },
+       {
+        "text": "Call the warm site provider to prepare for failover immediately",
+        "verdict": "defensible",
+        "feedback": "Soon, but only after safety, and the plan's declaration step."
+       },
+       {
+        "text": "Tell the branches to open as normal and wait for news from head office",
+        "verdict": "wrong",
+        "feedback": "Premature; communications should follow assessment and the plan."
+       }
+      ]
+     },
+     {
+      "prompt": "Who decides to invoke the DR plan and move to the warm site?",
+      "options": [
+       {
+        "text": "The first engineer to arrive on site",
+        "verdict": "wrong",
+        "feedback": "Lacks the authority to commit the business to failover."
+       },
+       {
+        "text": "The authority named in the plan, after initial assessment",
+        "verdict": "best",
+        "feedback": "Declaration by the designated role on assessed facts."
+       },
+       {
+        "text": "The warm site provider, once it has looked at the damage photographs",
+        "verdict": "wrong",
+        "feedback": "The provider supports recovery; it does not decide for you."
+       },
+       {
+        "text": "The CEO, whether or not the plan names them, because it is a major decision",
+        "verdict": "defensible",
+        "feedback": "Executive involvement is right, but the plan's named authority should act."
+       }
+      ]
+     },
+     {
+      "prompt": "Two weeks later the server room is repaired. How do you return?",
+      "options": [
+       {
+        "text": "Move everything back in one weekend to end the disruption quickly",
+        "verdict": "defensible",
+        "feedback": "Fast, but risks a second outage if the repaired site has problems."
+       },
+       {
+        "text": "Least critical systems first, then critical ones once proven",
+        "verdict": "best",
+        "feedback": "Proves the site with low-impact systems before risking critical services."
+       },
+       {
+        "text": "Move the ERP and POS back first, because they matter most to the business",
+        "verdict": "wrong",
+        "feedback": "Exposes critical systems to an unproven site."
+       },
+       {
+        "text": "Stay at the warm site permanently to avoid any further disruption",
+        "verdict": "wrong",
+        "feedback": "A warm site is not designed or contracted as a permanent home."
+       }
+      ]
+     }
+    ],
+    "debrief": "People first, then a declaration by the named authority on assessed facts. When returning, prove the repaired site with the least critical systems before moving the crown jewels."
+   }
+  },
+  {
+   "id": "7.12",
+   "title": "Testing disaster recovery plans",
+   "hook": "An untested plan is a hope. Tests range from reading the document to switching off production, and each step up gives more confidence at more risk.",
+   "sections": [
+    {
+     "heading": "Read-through and tabletop",
+     "topic": "Read-through and tabletop",
+     "body": [
+      "A read-through (checklist) test has team members review the plan individually to check it is current and complete: contacts, procedures, inventories. A tabletop exercise gathers the team to talk through a scenario step by step, discussing decisions and finding gaps, with no systems touched. Both are cheap, safe and good for training and validating roles."
+     ]
+    },
+    {
+     "heading": "Walkthrough",
+     "topic": "Walkthrough",
+     "body": [
+      "A walkthrough (structured walkthrough) has the team walk through the plan together, step by step, often in the actual locations, confirming procedures, resources and dependencies. Terminology varies: some sources treat walkthrough and tabletop as the same. The key point is that no live systems are affected."
+     ]
+    },
+    {
+     "heading": "Simulation",
+     "topic": "Simulation",
+     "body": [
+      "A simulation acts out a realistic scenario with more depth: teams perform response actions, may travel to the alternate site and exercise communications, but production systems keep running. It tests people and procedures under time pressure without risking operations."
+     ]
+    },
+    {
+     "heading": "Parallel",
+     "topic": "Parallel",
+     "body": [
+      "A parallel test brings up systems at the alternate site and processes real or representative data there while the primary site continues normal operation. It proves the alternate site can do the work, with little risk to production, but costs more and must keep test transactions from affecting live data."
+     ]
+    },
+    {
+     "heading": "Full interruption",
+     "topic": "Full interruption",
+     "body": [
+      "A full interruption test shuts down the primary site and runs operations from the alternate site. It gives the highest confidence and the highest risk: if recovery fails, the test becomes a real disaster. It needs senior management approval, careful planning and a rollback, and is done rarely, if at all."
+     ]
+    },
+    {
+     "heading": "Communications during tests",
+     "topic": "Communications during tests",
+     "body": [
+      "Every test message must be clearly marked as an exercise (for example starting and ending with 'Exercise, exercise, exercise') so that staff, customers, suppliers, regulators and emergency services do not mistake it for a real event. Inform those who may notice the test in advance, keep a way to stop the exercise if a real incident occurs, and test the communication channels themselves."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "layers",
+    "title": "DR tests from safest to riskiest",
+    "caption": "Order challenge: from least to most disruptive.",
+    "ordered": true,
+    "pyramid": false,
+    "layers": [
+     {
+      "label": "Read-through",
+      "sub": "Individual document review",
+      "detail": "Checks currency and completeness. No disruption."
+     },
+     {
+      "label": "Tabletop or walkthrough",
+      "sub": "Team discusses a scenario",
+      "detail": "Finds gaps in roles and procedures. No systems touched."
+     },
+     {
+      "label": "Simulation",
+      "sub": "Act out the response",
+      "detail": "Tests people and procedures under pressure; production runs."
+     },
+     {
+      "label": "Parallel",
+      "sub": "Alternate site processes too",
+      "detail": "Proves recovery systems work; primary keeps running."
+     },
+     {
+      "label": "Full interruption",
+      "sub": "Primary shut down",
+      "detail": "Highest confidence, highest risk. Needs senior approval."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "Order of test types by disruption.",
+     "Parallel versus full interruption.",
+     "Which test fits a goal and a risk appetite.",
+     "Marking communications as exercises."
+    ],
+    "traps": [
+     {
+      "trap": "A full interruption test is best practice every year.",
+      "truth": "It is the riskiest test and needs strong justification and senior approval."
+     },
+     {
+      "trap": "A parallel test shuts down the primary site.",
+      "truth": "In a parallel test the primary keeps running; full interruption shuts it down."
+     },
+     {
+      "trap": "Tabletop exercises have no value because nothing runs.",
+      "truth": "They cheaply validate roles, decisions and gaps, and train people."
+     },
+     {
+      "trap": "Test messages can look real to make the exercise realistic.",
+      "truth": "All test communications must be clearly marked as exercises."
+     }
+    ],
+    "mindset": "Build up from safe tests to realistic ones, choose the test that gives the confidence needed at acceptable risk, and never let an exercise be mistaken for reality."
+   },
+   "memory": "Read, Talk, Act, Parallel, Pull the plug: each step riskier, each step more convincing.",
+   "recall": [
+    {
+     "q": "Which test runs the alternate site while the primary keeps working?",
+     "a": "A parallel test."
+    },
+    {
+     "q": "Which test shuts down the primary site?",
+     "a": "Full interruption."
+    },
+    {
+     "q": "What does a tabletop exercise involve?",
+     "a": "The team talks through a scenario without touching systems."
+    },
+    {
+     "q": "Least disruptive DR test?",
+     "a": "Read-through (checklist)."
+    },
+    {
+     "q": "How must test messages be marked?",
+     "a": "Clearly as an exercise, so nobody mistakes them for a real event."
+    }
+   ],
+   "board": {
+    "title": "Proving the warm site",
+    "brief": "Your DR plan relies on a warm site that has never been tested. The board wants confidence before peak season, but the operations director refuses any risk to trading.",
+    "stages": [
+     {
+      "prompt": "Where should testing start?",
+      "options": [
+       {
+        "text": "A full interruption test next weekend to prove the warm site properly",
+        "verdict": "wrong",
+        "feedback": "The riskiest test on an untested site, against the operations director's constraint."
+       },
+       {
+        "text": "A tabletop exercise to validate roles and the plan",
+        "verdict": "best",
+        "feedback": "Finds gaps safely before anything is touched."
+       },
+       {
+        "text": "A read-through of the plan by each team member",
+        "verdict": "defensible",
+        "feedback": "Useful, but a team tabletop finds more coordination gaps."
+       },
+       {
+        "text": "Skip testing until after peak season to avoid any risk",
+        "verdict": "wrong",
+        "feedback": "Leaves an unproven plan through the highest-impact period."
+       }
+      ]
+     },
+     {
+      "prompt": "Which test proves the warm site can process the workload without risking trading?",
+      "options": [
+       {
+        "text": "A parallel test, processing at the warm site while trading continues",
+        "verdict": "best",
+        "feedback": "Proves the site works while the primary keeps trading."
+       },
+       {
+        "text": "A full interruption test during a quiet Sunday night with no trading",
+        "verdict": "defensible",
+        "feedback": "Lower impact timing, but still risks a real outage if recovery fails."
+       },
+       {
+        "text": "A simulation where the team acts out the recovery steps at head office",
+        "verdict": "wrong",
+        "feedback": "Tests people, not whether the site's systems work."
+       },
+       {
+        "text": "A second tabletop exercise with a harder scenario than the first one",
+        "verdict": "wrong",
+        "feedback": "Discussion cannot prove technical capability."
+       }
+      ]
+     },
+     {
+      "prompt": "Customers receive an automated SMS from the test saying stores are closed. What went wrong?",
+      "options": [
+       {
+        "text": "Test messages were not marked as an exercise or kept from live recipients",
+        "verdict": "best",
+        "feedback": "Test communications must be marked and must not reach real audiences unplanned."
+       },
+       {
+        "text": "Nothing, it shows the notification system works correctly in a disaster",
+        "verdict": "wrong",
+        "feedback": "It misled customers and may harm trading and reputation."
+       },
+       {
+        "text": "The SMS provider made a mistake in how it routed the messages",
+        "verdict": "defensible",
+        "feedback": "Possible, but the test plan should have prevented live sends."
+       },
+       {
+        "text": "Customers should not have been in the contact list in the first place",
+        "verdict": "wrong",
+        "feedback": "They may need to be in it for real disasters; control the test."
+       }
+      ]
+     }
+    ],
+    "debrief": "Build confidence step by step, choose parallel testing when trading cannot be risked, and make sure no exercise message can be mistaken for the real thing."
+   }
+  },
+  {
+   "id": "7.13",
+   "title": "Business continuity planning and exercises",
+   "hook": "DR brings back the technology. Business continuity keeps the business running while it happens: people, premises, suppliers, workarounds and decisions.",
+   "sections": [
+    {
+     "heading": "BCP versus DRP",
+     "body": [
+      "Business continuity planning (BCP) keeps critical business functions operating during and after a disruption, covering people, processes, premises, suppliers and technology. Disaster recovery planning (DRP) is the part that restores IT systems and data. Continuity is strategic and business-led; DR is tactical and technology-led. Both follow the business impact analysis (Domain 1), which sets maximum tolerable downtime, RTO and RPO, and recovery priorities.",
+      "ISO 22301 specifies requirements for a business continuity management system; NIST SP 800-34 guides contingency planning for information systems."
+     ]
+    },
+    {
+     "heading": "Developing the plan",
+     "body": [
+      "Steps commonly taught: initiate the project with senior management support and a policy; conduct the BIA; identify preventive controls; develop recovery strategies (alternate sites, manual workarounds, supplier alternatives, remote working); develop the plan; test, train and exercise; and maintain the plan. Strategies must be realistic: a manual workaround such as recording sales on paper needs forms, training and a way to reconcile afterwards."
+     ]
+    },
+    {
+     "heading": "Exercises and maintenance",
+     "body": [
+      "Exercises test continuity arrangements: tabletop discussions with executives, functional exercises of specific capabilities (call trees, manual processing, relocation), and full-scale exercises. Exercise realistic scenarios such as a cyber attack, loss of a key supplier, a pandemic or a prolonged power outage. Maintain the plan through regular review and change triggers (new systems, reorganisation, new suppliers), and audit it. Senior management remains accountable and should take part in exercises."
+     ]
+    },
+    {
+     "heading": "Supply chain and people",
+     "body": [
+      "Continuity depends on suppliers: identify critical suppliers, assess their continuity arrangements, include continuity obligations in contracts, and plan alternatives. People are the hardest dependency: succession plans, cross-training, and arrangements for staff welfare, transport and remote working."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "flow",
+    "title": "Building a business continuity plan",
+    "caption": "Order challenge: put the steps in sequence.",
+    "ordered": true,
+    "steps": [
+     {
+      "label": "Initiate",
+      "detail": "Senior management support, policy, scope and team."
+     },
+     {
+      "label": "Business impact analysis",
+      "detail": "Critical functions, MTD, RTO, RPO, dependencies."
+     },
+     {
+      "label": "Preventive controls",
+      "detail": "Reduce the likelihood and impact of disruption."
+     },
+     {
+      "label": "Recovery strategies",
+      "detail": "Sites, workarounds, suppliers, people."
+     },
+     {
+      "label": "Develop the plan",
+      "detail": "Procedures, roles, contacts, decision criteria."
+     },
+     {
+      "label": "Test, train, exercise",
+      "detail": "Prove the plan and the people."
+     },
+     {
+      "label": "Maintain",
+      "detail": "Review on schedule and on change."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "BCP versus DRP.",
+     "The BIA as the foundation.",
+     "Order of BCP development.",
+     "Senior management accountability.",
+     "Supplier and people dependencies."
+    ],
+    "traps": [
+     {
+      "trap": "BCP and DRP are the same thing.",
+      "truth": "BCP keeps the business running; DRP restores IT. DRP is part of BCP."
+     },
+     {
+      "trap": "IT owns the business continuity plan.",
+      "truth": "The business owns continuity; senior management is accountable."
+     },
+     {
+      "trap": "Strategies can be chosen before the BIA.",
+      "truth": "The BIA sets priorities and targets that strategies must meet."
+     },
+     {
+      "trap": "Once written, the plan only needs an annual review.",
+      "truth": "Review on change triggers too: new systems, suppliers, sites and structures."
+     }
+    ],
+    "mindset": "Think business first: which functions must continue, how they will work without their usual tools, and who decides. Technology recovery serves that."
+   },
+   "memory": "BCP = keep the shop open. DRP = get the systems back. BIA comes before both.",
+   "recall": [
+    {
+     "q": "BCP versus DRP?",
+     "a": "BCP keeps critical business functions running; DRP restores IT systems and data."
+    },
+    {
+     "q": "Which analysis drives continuity strategies?",
+     "a": "The business impact analysis."
+    },
+    {
+     "q": "Which ISO standard covers business continuity management?",
+     "a": "ISO 22301."
+    },
+    {
+     "q": "Who is accountable for continuity?",
+     "a": "Senior management."
+    },
+    {
+     "q": "Give an example of a manual workaround.",
+     "a": "Recording sales on paper forms when POS is down, with reconciliation afterwards."
+    }
+   ],
+   "board": {
+    "title": "The tills are down",
+    "brief": "A cyber incident takes down central systems for a retailer for what may be three days. Branch tills can work offline for card payments for a limited period, but stock, pricing and promotions updates stop. The continuity plan was last updated four years ago.",
+    "stages": [
+     {
+      "prompt": "Who should lead decisions on which branches stay open?",
+      "options": [
+       {
+        "text": "The IT manager, since it is a cyber incident",
+        "verdict": "wrong",
+        "feedback": "IT leads recovery; trading decisions belong to the business."
+       },
+       {
+        "text": "The crisis team led by senior business executives",
+        "verdict": "best",
+        "feedback": "Continuity decisions weigh revenue, safety, customers and reputation."
+       },
+       {
+        "text": "Each branch manager independently, based on how their own branch is affected",
+        "verdict": "defensible",
+        "feedback": "Local judgement helps, but needs central direction and consistency."
+       },
+       {
+        "text": "The cyber insurer, which will be paying for most of the losses",
+        "verdict": "wrong",
+        "feedback": "Insurers advise and fund; they do not run your business."
+       }
+      ]
+     },
+     {
+      "prompt": "Offline card payment has limits and stock updates have stopped. Which continuity measure helps most?",
+      "options": [
+       {
+        "text": "Close every branch until all central systems are fully restored",
+        "verdict": "defensible",
+        "feedback": "Safe, but loses three days of trading if workarounds exist."
+       },
+       {
+        "text": "Pre-planned manual workarounds with limits and reconciliation",
+        "verdict": "best",
+        "feedback": "Keeps trading within risk limits and protects data integrity afterwards."
+       },
+       {
+        "text": "Tell branches to keep trading normally and sort it all out later",
+        "verdict": "wrong",
+        "feedback": "Uncontrolled trading creates fraud, pricing and reconciliation risk."
+       },
+       {
+        "text": "Ask customers to come back next week when the systems are working again",
+        "verdict": "wrong",
+        "feedback": "Loses customers when continuity options may exist."
+       }
+      ]
+     },
+     {
+      "prompt": "After recovery, what is the most important continuity improvement?",
+      "options": [
+       {
+        "text": "Buy a second set of central servers to fail over to",
+        "verdict": "defensible",
+        "feedback": "May help DR, but a cyber attack can hit both."
+       },
+       {
+        "text": "Update the BIA and plan, then exercise them",
+        "verdict": "best",
+        "feedback": "A four-year-old plan failed; refresh priorities, strategies and practice."
+       },
+       {
+        "text": "Send all staff on cyber awareness training this month",
+        "verdict": "wrong",
+        "feedback": "Useful, but does not fix continuity gaps."
+       },
+       {
+        "text": "Write a report blaming the attackers and file it with the incident",
+        "verdict": "wrong",
+        "feedback": "No improvement follows from blame."
+       }
+      ]
+     }
+    ],
+    "debrief": "Continuity is a business decision supported by IT. Plan realistic workarounds with reconciliation, and keep the BIA and plan current through regular exercises."
+   }
+  },
+  {
+   "id": "7.14",
+   "title": "Physical security",
+   "hook": "Operational physical security is about running the controls every day: gates, guards, badges, cameras and alarms, outside and in, monitored and maintained.",
+   "sections": [
+    {
+     "heading": "Perimeter (external) controls",
+     "topic": "Perimeter (external) controls",
+     "body": [
+      "Perimeter controls deter, delay and detect at the site boundary: fences and walls, gates and barriers, bollards against vehicles, lighting (continuous, standby or responsive, avoiding glare into cameras), CCTV covering approaches and entrances, perimeter intrusion detection (fence sensors, buried cable, microwave and infrared beams), signage, and guard patrols. Loading bays and service entrances need the same attention as the front door. Controls must be monitored and maintained: a broken light or a camera pointing at a wall gives a false sense of security."
+     ]
+    },
+    {
+     "heading": "Internal controls",
+     "topic": "Internal controls",
+     "body": [
+      "Internal controls govern movement within the building: reception and visitor management (sign-in, ID check, badges, escorts, sign-out), access control systems with badges, PINs or biometrics zoned by sensitivity, access control vestibules for secure areas, locked rooms and cabinets, CCTV inside, alarms on sensitive doors (door held open, forced), key and badge management (issue, return, revocation, audits), and clean desk rules. Watch for tailgating and piggybacking, and train staff to challenge people without badges. Badge logs should be reviewed and correlated with logical access logs."
+     ]
+    },
+    {
+     "heading": "Locks and their weaknesses",
+     "body": [
+      "Locks delay rather than prevent. Mechanical locks (warded, tumbler, combination) can be picked or bumped; electronic locks depend on power and software; master key systems create a high-value key that must be tightly controlled. Smart cards can be cloned if they use weak technology (older proximity cards), so prefer encrypted card types. Lock strength should match the value of what is protected and the delay needed for response."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "compare",
+    "title": "Perimeter versus internal controls",
+    "caption": "Tap each.",
+    "columns": [
+     {
+      "label": "Perimeter",
+      "points": [
+       "Fences, gates, bollards",
+       "Lighting and CCTV",
+       "Intrusion sensors and patrols"
+      ],
+      "detail": "Deter, delay and detect at the boundary."
+     },
+     {
+      "label": "Internal",
+      "points": [
+       "Visitor management and badges",
+       "Zoned access and vestibules",
+       "Alarms, locks, clean desk"
+      ],
+      "detail": "Control movement and protect sensitive areas inside."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "Choosing perimeter versus internal controls.",
+     "Tailgating and piggybacking controls.",
+     "Visitor management steps.",
+     "Lighting and CCTV effectiveness.",
+     "Badge and key management."
+    ],
+    "traps": [
+     {
+      "trap": "Locks prevent entry.",
+      "truth": "Locks delay; detection and response complete the control."
+     },
+     {
+      "trap": "Cameras alone secure an area.",
+      "truth": "Cameras deter and record; someone must monitor and respond."
+     },
+     {
+      "trap": "Visitors can be escorted only to sensitive areas.",
+      "truth": "Visitors should be escorted throughout non-public areas."
+     },
+     {
+      "trap": "Proximity cards cannot be copied.",
+      "truth": "Older proximity cards can be cloned; use encrypted smart cards."
+     }
+    ],
+    "mindset": "Every physical control needs someone watching and maintaining it. Delay must buy enough time for detection and response."
+   },
+   "memory": "Outside: deter, delay, detect. Inside: identify, escort, zone. Locks only buy time.",
+   "recall": [
+    {
+     "q": "Tailgating versus piggybacking?",
+     "a": "Tailgating is following without consent; piggybacking is entering with the authorised person's consent."
+    },
+    {
+     "q": "What stops tailgating into a secure room?",
+     "a": "An access control vestibule (mantrap) or turnstile, plus staff challenge."
+    },
+    {
+     "q": "What is the main purpose of a lock?",
+     "a": "To delay an intruder."
+    },
+    {
+     "q": "Name three visitor management steps.",
+     "a": "Sign-in with ID check, visitor badge and escort, sign-out and badge return."
+    },
+    {
+     "q": "Why correlate badge logs with logon logs?",
+     "a": "To spot impossible combinations, such as logons from inside by someone badged out."
+    }
+   ],
+   "board": {
+    "title": "The distribution centre break-in",
+    "brief": "Thieves entered a distribution centre at night through a loading bay door, stole high-value stock and a server from the IT room, and left. CCTV recorded them, but nobody was watching, and the alarm on the loading bay had been disabled weeks ago because of false alarms.",
+    "stages": [
+     {
+      "prompt": "What failed most fundamentally?",
+      "options": [
+       {
+        "text": "The cameras did not record in a high enough resolution to identify the thieves",
+        "verdict": "wrong",
+        "feedback": "Recording worked; nobody detected or responded in time."
+       },
+       {
+        "text": "Detection and response: the alarm was off and nobody watched",
+        "verdict": "best",
+        "feedback": "Without detection and response, barriers only delay."
+       },
+       {
+        "text": "The loading bay door was not strong enough to resist forced entry",
+        "verdict": "defensible",
+        "feedback": "More delay helps, but only if someone responds."
+       },
+       {
+        "text": "The IT room door had a cheap lock",
+        "verdict": "wrong",
+        "feedback": "A secondary issue; the attackers were already inside undetected."
+       }
+      ]
+     },
+     {
+      "prompt": "How do you deal with the false alarms that led to disabling the sensor?",
+      "options": [
+       {
+        "text": "Leave it disabled and add more cameras around the loading bay area",
+        "verdict": "wrong",
+        "feedback": "Removes detection again and leaves the same gap open."
+       },
+       {
+        "text": "Fix the cause, then re-enable with monitored response",
+        "verdict": "best",
+        "feedback": "Tuning restores trust in the alarm without losing detection."
+       },
+       {
+        "text": "Replace the alarm system with a different vendor's product",
+        "verdict": "defensible",
+        "feedback": "May help if the product is faulty, but the cause may be environmental."
+       },
+       {
+        "text": "Tell staff to ignore alarms from that door",
+        "verdict": "wrong",
+        "feedback": "Institutionalises the gap the thieves just used."
+       }
+      ]
+     },
+     {
+      "prompt": "A server was stolen. What is the immediate information security concern?",
+      "options": [
+       {
+        "text": "The cost of buying a replacement server and restoring the service",
+        "verdict": "defensible",
+        "feedback": "Real, but secondary to the data on it."
+       },
+       {
+        "text": "Whether its disks were encrypted, and what data it held",
+        "verdict": "best",
+        "feedback": "Determines whether this is a data breach with notification duties."
+       },
+       {
+        "text": "Whether the server was still under the manufacturer's warranty",
+        "verdict": "wrong",
+        "feedback": "Irrelevant to the information risk."
+       },
+       {
+        "text": "Who left the IT room unlocked",
+        "verdict": "wrong",
+        "feedback": "Matters later; the data exposure question comes first."
+       }
+      ]
+     }
+    ],
+    "debrief": "Barriers only delay. Keep detection working by tuning rather than disabling it, make sure someone responds, and treat stolen equipment as a possible data breach."
+   }
+  },
+  {
+   "id": "7.15",
+   "title": "Personnel safety and security",
+   "hook": "People are the organisation's most valuable asset. Keep them safe at work, on the road and under duress, and make them part of the defence.",
+   "sections": [
+    {
+     "heading": "Travel",
+     "topic": "Travel",
+     "body": [
+      "Travel risks include theft of devices, border searches, hostile surveillance, untrusted networks, and personal safety in high-risk locations. Controls: travel risk assessments and registration, loaner laptops and phones with minimal data for high-risk trips, full-disk encryption, VPN and MFA, avoiding public charging ports and untrusted Wi-Fi, keeping devices in personal possession, being aware of local laws on encryption and data, and checking or wiping devices on return. Provide 24/7 contact and evacuation support."
+     ]
+    },
+    {
+     "heading": "Emergency management",
+     "topic": "Emergency management",
+     "body": [
+      "Emergency management plans for fire, medical emergencies, severe weather, bomb threats, active threats and civil unrest: evacuation routes and assembly points, shelter-in-place procedures, fire wardens and first aiders, drills, accounting for staff and visitors, and communication with emergency services. Life safety overrides security: doors on escape routes fail safe, and nobody should go back for equipment."
+     ]
+    },
+    {
+     "heading": "Duress",
+     "topic": "Duress",
+     "body": [
+      "Duress is when someone is forced to act against their will, for example a cashier threatened during a robbery or an employee coerced at home. Controls: duress codes or PINs that appear to work normally while silently raising an alarm, panic buttons, time-delay safes, policies that tell staff to comply and not resist, training, and post-incident support. Staff safety comes before protecting cash or data."
+     ]
+    },
+    {
+     "heading": "Security training and awareness",
+     "topic": "Security training and awareness",
+     "body": [
+      "Awareness makes everyone recognise and report threats; training builds skills for specific roles; education builds deeper understanding. Topics: phishing, social engineering, safe handling of data, physical security (challenging strangers, tailgating), reporting incidents, travel and remote working. Make it regular, relevant to the role, engaging and measured by behaviour (report rates), not just completion."
+     ]
+    },
+    {
+     "heading": "Insider threat, social media and MFA fatigue",
+     "topic": "Insider threat, social media and MFA fatigue",
+     "tags": [
+      "2024"
+     ],
+     "body": [
+      "Named in 7.15 in the 2024 outline (dropped from this objective in 2027). Insider threats come from malicious, negligent or compromised employees and contractors; indicators include unusual access, financial stress, disgruntlement and attempts to bypass controls. Controls: screening, least privilege, separation of duties, monitoring (UEBA, DLP) within privacy law, a reporting route, and prompt deprovisioning. Social media oversharing helps attackers profile staff for phishing and pretexting; publish guidance on what not to share. MFA fatigue (push bombing) spams approval requests until a tired user accepts; counter it with number matching, limits on prompts, phishing-resistant MFA and training to report unexpected prompts."
+     ]
+    }
+   ],
+   "diagram": {
+    "type": "hub",
+    "title": "Keeping people safe and secure",
+    "caption": "Tap each area.",
+    "centre": "People",
+    "centreDetail": "Life safety always comes first.",
+    "spokes": [
+     {
+      "label": "Travel",
+      "detail": "Loaner devices, encryption, risk assessments, 24/7 support."
+     },
+     {
+      "label": "Emergencies",
+      "detail": "Evacuation, shelter-in-place, drills, wardens."
+     },
+     {
+      "label": "Duress",
+      "detail": "Duress codes, panic alarms, comply-don't-resist policy."
+     },
+     {
+      "label": "Awareness",
+      "detail": "Recognise and report threats; measured by behaviour."
+     },
+     {
+      "label": "Insiders and oversharing",
+      "detail": "Screening, monitoring within law, social media guidance."
+     }
+    ]
+   },
+   "examiner": {
+    "tests": [
+     "Life safety over assets.",
+     "Duress codes and comply-don't-resist.",
+     "Travel controls for high-risk destinations.",
+     "Awareness versus training versus education.",
+     "MFA fatigue and insider indicators (2024)."
+    ],
+    "traps": [
+     {
+      "trap": "Staff should resist robbers to protect cash.",
+      "truth": "Policy should tell staff to comply; life safety comes first."
+     },
+     {
+      "trap": "A duress code should visibly lock the system.",
+      "truth": "It should appear normal while silently raising an alarm."
+     },
+     {
+      "trap": "Travellers should take their normal laptop for convenience.",
+      "truth": "High-risk travel calls for loaner devices with minimal data."
+     },
+     {
+      "trap": "Awareness and training are the same.",
+      "truth": "Awareness changes attention; training builds role skills; education builds understanding."
+     }
+    ],
+    "mindset": "Protect people first, give them simple safe options under pressure, and make them confident reporters rather than the weakest link."
+   },
+   "memory": "Duress: look normal, alarm silently, comply. Travel light: loaner device, little data.",
+   "recall": [
+    {
+     "q": "What does a duress code do?",
+     "a": "Appears to work normally while silently raising an alarm."
+    },
+    {
+     "q": "What should robbery policy tell staff to do?",
+     "a": "Comply and not resist; life safety first."
+    },
+    {
+     "q": "Best device approach for high-risk travel?",
+     "a": "Loaner devices with minimal data, encrypted, checked or wiped on return."
+    },
+    {
+     "q": "Awareness versus training?",
+     "a": "Awareness makes people notice and report; training builds role-specific skills."
+    },
+    {
+     "q": "How do you counter MFA fatigue?",
+     "a": "Number matching, prompt limits, phishing-resistant MFA and training to report unexpected prompts."
+    }
+   ],
+   "board": {
+    "title": "The cash-in-transit robbery",
+    "brief": "Armed robbers forced a branch manager, at gunpoint, to open the safe and disable the alarm. Nobody was hurt. The manager entered the normal alarm code because they did not know a duress code existed.",
+    "stages": [
+     {
+      "prompt": "What is the first priority after the robbers leave?",
+      "options": [
+       {
+        "text": "Count the cash to establish exactly how much was taken from the safe",
+        "verdict": "wrong",
+        "feedback": "Staff welfare and police come before accounting."
+       },
+       {
+        "text": "Staff safety and welfare, then police and the scene",
+        "verdict": "best",
+        "feedback": "People first, then preserve the scene for investigation."
+       },
+       {
+        "text": "Reset the alarm and reopen the branch for trading as quickly as possible",
+        "verdict": "wrong",
+        "feedback": "Ignores staff trauma and destroys evidence."
+       },
+       {
+        "text": "Call head office security for instructions",
+        "verdict": "defensible",
+        "feedback": "Necessary soon, but safety and emergency services come first."
+       }
+      ]
+     },
+     {
+      "prompt": "What control gap does the manager's action reveal?",
+      "options": [
+       {
+        "text": "The manager should have refused to open the safe for the robbers",
+        "verdict": "wrong",
+        "feedback": "Resisting armed robbers risks lives; complying was right."
+       },
+       {
+        "text": "Staff had not been trained on the duress code",
+        "verdict": "best",
+        "feedback": "A control nobody knows about does not work."
+       },
+       {
+        "text": "The safe needs a time-delay lock",
+        "verdict": "defensible",
+        "feedback": "A good additional control, but the immediate gap was training."
+       },
+       {
+        "text": "The alarm system was faulty and needs replacing across all branches",
+        "verdict": "wrong",
+        "feedback": "The system worked; the person did not know the duress option."
+       }
+      ]
+     },
+     {
+      "prompt": "What should the training emphasise?",
+      "options": [
+       {
+        "text": "Comply, use the duress code only if it is safe, then report",
+        "verdict": "best",
+        "feedback": "Keeps people safe while still raising help silently."
+       },
+       {
+        "text": "Fight back if there is any chance of success against the robbers",
+        "verdict": "wrong",
+        "feedback": "Endangers staff and customers."
+       },
+       {
+        "text": "Always use the duress code even if the robbers are watching closely",
+        "verdict": "defensible",
+        "feedback": "Only when it can be done safely; safety overrides."
+       },
+       {
+        "text": "Hide the safe keys so that the robbers cannot find them anywhere",
+        "verdict": "wrong",
+        "feedback": "Provokes violence; compliance is safer."
+       }
+      ]
+     }
+    ],
+    "debrief": "Life safety first, always. Duress controls only work if people know them and can use them safely; train, then support staff afterwards."
+   }
+  }
+ ]
+}
